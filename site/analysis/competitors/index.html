@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="КЛИКАЙ AI — демонстрационный прототип модуля анализа конкурентов.">
+  <title>КЛИКАЙ AI — демонстрация анализа конкурентов</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#202020;--line:#343434;--text:#f4f1eb;--muted:#aaa49a;--accent:#f28a28;--accent2:#ffb45f;--good:#8dc7a2;--warn:#e8c17b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#302013 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+    .wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:44px}
+    .brand{font-weight:800;letter-spacing:.08em;font-size:19px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:30px;padding:7px 12px}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.04em;margin:0 0 16px;max-width:760px}h1 em{font-style:normal;color:var(--accent)}
+    .lead{color:#c3bdb3;max-width:680px;margin:0 0 30px}.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(280px,.72fr);gap:20px;align-items:start}
+    .panel{background:linear-gradient(145deg,#1d1d1d,#151515);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0004}
+    h2{font-size:19px;margin:0 0 18px}h3{font-size:14px;color:var(--accent2);margin:22px 0 10px}
+    label{display:block;color:#ddd6cb;font-size:13px;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #414141;background:#101010;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:84px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#17120c}
+    button.secondary{background:#292929;color:var(--text);border:1px solid #444}button:hover{filter:brightness(1.08)}
+    .side-note{color:var(--muted);font-size:13px}.steps{display:grid;gap:13px;margin-top:20px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3b2818;color:var(--accent2);font-weight:800}
+    .report{margin-top:22px;display:none}.report-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.report h2{margin-bottom:4px}.meta{font-size:12px;color:var(--muted)}.report-section{border-top:1px solid var(--line);padding:15px 0}.report-section h3{margin:0 0 8px}.entry{white-space:pre-wrap;color:#e5dfd5}.empty{color:var(--muted);font-style:italic}.pill{display:inline-block;font-size:11px;border:1px solid #55402a;color:var(--accent2);border-radius:30px;padding:3px 8px;margin-right:6px}
+    .notice{border-left:3px solid var(--warn);padding:10px 12px;background:#282116;color:#d9c9ad;border-radius:0 8px 8px 0;font-size:12px;margin-top:16px}
+    footer{margin-top:30px;color:#777;font-size:12px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.top{margin-bottom:34px}.grid2{grid-template-columns:1fr}}
+    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.intro,.layout,.actions,.notice,footer{display:none!important}.report{display:block!important}.panel{background:#fff;color:#111;border:0;box-shadow:none;padding:0}.report-section{border-color:#ddd}.entry,.meta{color:#222}.report h2,.report-section h3{color:#111}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="brand" href="/CLICKAI/" style="color:inherit;text-decoration:none">КЛИКАЙ <span>AI</span></a><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="/CLICKAI/" style="color:#f4f1eb;text-decoration:none;font-size:13px">← На главную</a><div class="tag">ДЕМО МОДУЛЯ · MVP 0.1</div></div></div>
+    <section class="intro">
+      <h1>Изучайте конкурентов.<br><em>Принимайте решения</em> на фактах.</h1>
+      <p class="lead">Демонстрационный интерфейс первого аналитического модуля КЛИКАЙ AI. Добавьте сведения и ссылки на открытые источники — прототип соберёт их в структурированный отчёт и отделит факты от наблюдений и гипотез.</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2>Данные для анализа</h2>
+        <form id="analysisForm">
+          <div class="grid2">
+            <div><label for="company">Компания / конкурент *</label><input id="company" required placeholder="Название компании"></div>
+            <div><label for="site">Официальный сайт</label><input id="site" type="url" placeholder="https://example.ru"></div>
+          </div>
+          <div class="grid2">
+            <div><label for="region">Регион / рынок</label><input id="region" placeholder="Например, Россия"></div>
+            <div><label for="industry">Отрасль / категория</label><input id="industry" placeholder="Например, услуги для бизнеса"></div>
+          </div>
+          <label for="products">Продукты и услуги</label><textarea id="products" placeholder="Что компания предлагает? Укажите только то, что удалось проверить."></textarea>
+          <label for="audience">Целевая аудитория</label><textarea id="audience" placeholder="Какие сегменты аудитории компания называет или на какие указывают материалы?"></textarea>
+          <label for="prices">Цены и условия</label><textarea id="prices" placeholder="Публичные цены, тарифы, условия — либо укажите, что информации нет."></textarea>
+          <label for="positioning">Позиционирование и преимущества</label><textarea id="positioning" placeholder="Какие обещания и отличия заявлены самой компанией?"></textarea>
+          <label for="siteux">Сайт и клиентский путь</label><textarea id="siteux" placeholder="Структура сайта, ясность предложения, формы заявки, контакты, путь до покупки."></textarea>
+          <label for="channels">Каналы продвижения и контент</label><textarea id="channels" placeholder="Публичные соцсети, блог, публикации, другие обнаруженные каналы."></textarea>
+          <h3>Проверка достоверности</h3>
+          <label for="facts">Факты — подтверждены источником</label><textarea id="facts" placeholder="Формулировка факта и что именно подтверждает источник."></textarea>
+          <label for="observations">Наблюдения — непосредственно видно</label><textarea id="observations" placeholder="Например: на главной странице размещена форма заявки."></textarea>
+          <label for="hypotheses">Гипотезы — требуют проверки</label><textarea id="hypotheses" placeholder="Предположения и почему их стоит проверить."></textarea>
+          <label for="unknowns">Нет данных / ограничения</label><textarea id="unknowns" placeholder="Какие сведения не удалось найти или проверить?"></textarea>
+          <label for="sources">Источники (каждую ссылку с новой строки)</label><textarea id="sources" placeholder="https://...
+https://..."></textarea>
+          <div class="hint">* Обязательное поле. Ссылки и сведения добавляются вручную в этой демонстрационной версии.</div>
+          <div class="actions"><button type="submit">Сформировать отчёт</button><button type="button" class="secondary" id="clearBtn">Очистить</button></div>
+        </form>
+      </section>
+      <aside class="panel">
+        <h2>Как работает прототип</h2>
+        <p class="side-note">Первая версия проверяет пользовательский сценарий и структуру аналитического результата. Она не выдаёт непроверенные предположения за факты.</p>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><b>Ввод информации</b><div class="side-note">Название, сайт, рынок и доступные сведения о компании.</div></div></div>
+          <div class="step"><div class="num">2</div><div><b>Разделение данных</b><div class="side-note">Факты, наблюдения, гипотезы и пробелы фиксируются отдельно.</div></div></div>
+          <div class="step"><div class="num">3</div><div><b>Структурированный отчёт</b><div class="side-note">Сводка по компании, дата подготовки и перечень источников.</div></div></div>
+          <div class="step"><div class="num">4</div><div><b>Проверка специалистом</b><div class="side-note">Выводы сверяются с первоисточниками до использования в решениях.</div></div></div>
+        </div>
+        <div class="notice">Важно: это локальный демонстрационный прототип. Автоматический сбор сайтов и подключение ИИ пока не реализованы. Не вводите конфиденциальные данные.</div>
+      </aside>
+    </div>
+    <section class="panel report" id="report" aria-live="polite">
+      <div class="report-head"><div><h2>Аналитический отчёт</h2><div class="meta" id="reportMeta"></div></div><button type="button" class="secondary" id="printBtn">Печать / PDF</button></div>
+      <div id="reportBody"></div>
+    </section>
+    <footer>КЛИКАЙ AI · Поставь задачу. Получи готовый результат. · Демонстрационная версия 0.1</footer>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const fields = [
+      ["Профиль компании", ["company","site","region","industry"]],
+      ["Продукты и услуги", ["products"]],
+      ["Целевая аудитория", ["audience"]],
+      ["Цены и условия", ["prices"]],
+      ["Позиционирование", ["positioning"]],
+      ["Сайт и клиентский путь", ["siteux"]],
+      ["Продвижение и контент", ["channels"]],
+      ["Факты", ["facts"]],
+      ["Наблюдения", ["observations"]],
+      ["Гипотезы для проверки", ["hypotheses"]],
+      ["Нет данных и ограничения", ["unknowns"]],
+      ["Источники", ["sources"]]
+    ];
+    function value(id){return $(id).value.trim()}
+    function safe(text){return text.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    $("analysisForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const company=value("company");
+      $("reportMeta").textContent = company + " · Подготовлено: " + new Date().toLocaleString("ru-RU");
+      $("reportBody").innerHTML = fields.map(([title,ids])=>{
+        const lines=ids.map(id=>{
+          const v=value(id); if(!v)return "";
+          const label=({company:"Компания",site:"Сайт",region:"Регион",industry:"Отрасль",sources:"Ссылки"})[id];
+          if(id==="sources") return v.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>/^https?:\/\//i.test(s)?'<a href="'+safe(s)+'" target="_blank" rel="noopener noreferrer">'+safe(s)+'</a>':safe(s)).join("<br>");
+          return (label?'<b>'+label+':</b> ':"")+safe(v).replace(/\n/g,"<br>");
+        }).filter(Boolean);
+        return '<section class="report-section"><h3>'+safe(title)+'</h3><div class="entry">'+(lines.length?lines.join("<br>"):'<span class="empty">Информация не добавлена.</span>')+'</div></section>';
+      }).join("");
+      $("report").style.display="block";
+      $("report").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    $("clearBtn").addEventListener("click",()=>{$("analysisForm").reset();$("report").style.display="none";});
+    $("printBtn").addEventListener("click",()=>window.print());
+  </script>
+</body>
+</html>
