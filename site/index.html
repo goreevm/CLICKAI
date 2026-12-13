@@ -36,10 +36,10 @@
     .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:55px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.phase{padding:24px 22px 27px 0;position:relative}.phase+.phase{padding-left:22px;border-left:1px solid var(--line)}.phase b{font-size:12px;color:var(--orange);letter-spacing:.1em}.phase h3{font-size:18px;margin:17px 0 9px}.phase p{font-size:13px;color:#aaa49c;margin:0}
     .proof{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.proof-art{background:#202020;border:1px solid #45413d;min-height:300px;padding:28px;position:relative;overflow:hidden}.proof-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ff762e66;border-radius:50%;right:-55px;top:-65px;box-shadow:0 0 60px #ff762e15}.proof-line{height:1px;background:#ffffff20;margin:24px 0}.proof-row{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#b9b3aa}.proof-row strong{color:var(--paper);font-weight:650}.proof-label{font-size:10px;letter-spacing:.15em;color:var(--orange)}
     .proof-copy p{color:#bcb7af}.proof-copy .button{margin-top:16px}
-    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}.principle{padding-top:18px;border-top:2px solid var(--orange)}.principle h3{font-size:18px;margin:0 0 9px}.principle p{font-size:13px;color:#aaa49c;margin:0}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}.principle{padding-top:18px;border-top:2px solid var(--orange)}.principle h3{font-size:18px;margin:0 0 9px}.principle p{font-size:13px;color:#aaa49c;margin:0}.simple-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}.simple-card{padding:22px;border:1px solid var(--line);background:#202020;border-radius:8px}.simple-card span{font-size:10px;color:var(--orange);letter-spacing:.13em;font-weight:750}.simple-card h3{font-size:20px;line-height:1.2;margin:16px 0 10px}.simple-card p{font-size:13px;color:#b8b2aa;margin:0}.plain-note{margin-top:18px;padding:17px 20px;border-left:3px solid var(--orange);background:#24211e;color:#c9c2b9;font-size:13px}.plain-note strong{color:var(--paper)}
     .cta{padding:85px 0;background:var(--paper);color:var(--black)}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}.cta h2{max-width:700px;margin:13px 0}.cta p{color:#5e5a54;max-width:560px}.cta .button{white-space:nowrap}
     footer{padding:30px 0;color:#89847d;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{color:var(--paper);font-weight:800;letter-spacing:.08em}.footer-brand span{color:var(--orange)}
-    @media(max-width:850px){.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:15px;padding-top:60px}.visual{min-height:410px}.statement,.proof{grid-template-columns:1fr;gap:25px}.process{grid-template-columns:1fr 1fr}.phase:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.phase:nth-child(4){border-top:1px solid var(--line)}.direction{grid-template-columns:42px 1fr 25px;gap:12px}.direction p{grid-column:2;grid-row:2}.direction .arrow{grid-column:3;grid-row:1/3}.principles{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:850px){.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:15px;padding-top:60px}.visual{min-height:410px}.statement,.proof{grid-template-columns:1fr;gap:25px}.process{grid-template-columns:1fr 1fr}.phase:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.phase:nth-child(4){border-top:1px solid var(--line)}.direction{grid-template-columns:42px 1fr 25px;gap:12px}.direction p{grid-column:2;grid-row:2}.direction .arrow{grid-column:3;grid-row:1/3}.principles{grid-template-columns:1fr}.simple-grid{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}}
     @media(max-width:520px){.shell{padding:0 19px}.header{height:70px}.hero{padding-top:46px}.visual{min-height:340px}.visual:before{width:300px;height:300px}.visual:after{width:235px;height:235px}.orbit{width:330px;height:155px}.dash{padding:15px}.metric b{font-size:16px}.section{padding:75px 0}.process{grid-template-columns:1fr}.phase,.phase+.phase{padding:20px 0;border-left:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}.footer-inner{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
@@ -48,7 +48,7 @@
     <a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#about">О подходе</a><a href="#directions">Направления</a><a href="#process">Как работаем</a><a href="#demo">Демо</a>
-      <a class="nav-cta" href="mailto:hello@clickai.ru">Обсудить задачу ↗</a>
+      <a class="nav-cta" href="#demo">Посмотреть первый модуль ↗</a>
     </nav>
   </header>
   <main>
@@ -56,7 +56,7 @@
       <div>
         <div class="eyebrow">Бизнес-аналитика · ИИ · Технологии</div>
         <h1>Увидеть главное.<br><em>Понять, что делать.</em></h1>
-        <p class="hero-copy">КЛИКАЙ AI — гибридная модель профессиональной бизнес-аналитики, усиленная искусственным интеллектом и технологиями. Помогаем увидеть целостную картину бизнеса, найти точки роста и принимать решения на основе данных.</p>
+        <p class="hero-copy">КЛИКАЙ AI помогает владельцам и руководителям понять, что происходит в их бизнесе. Мы собираем информацию, разбираем её с помощью аналитических методов и ИИ, проверяем выводы и объясняем простым языком, что можно улучшить.</p>
         <div class="hero-actions"><a class="button" href="#directions">Изучить возможности ↗</a><a class="button-ghost" href="#about">Как мы работаем</a></div>
         <div class="hero-note">НЕ ИИ РАДИ ИИ. ТЕХНОЛОГИИ РАДИ ПОНЯТНОГО РЕЗУЛЬТАТА.</div>
       </div>
@@ -77,6 +77,19 @@
         <div class="statement-text"><h2>Сначала разобраться. Потом предлагать решения.</h2><p>Мы рассматриваем бизнес как систему: процессы, продукты, рынок, конкурентов, продвижение и показатели связаны между собой. Поэтому анализ не должен сводиться к одному красивому отчёту или набору случайных советов.</p><p>КЛИКАЙ AI объединяет профессиональную проверку, аналитическую методологию и возможности ИИ. Технологии помогают ускорять работу с информацией, а специалист проверяет контекст и качество выводов.</p></div>
       </div>
     </section>
+    <section class="section" id="simple">
+      <div class="shell">
+        <div class="section-kicker">Объясняем простыми словами</div>
+        <h2>Что такое КЛИКАЙ AI и зачем он нужен?</h2>
+        <p class="section-intro">Представьте, что в бизнесе много разрозненных кусочков информации: продажи, расходы, клиенты, конкуренты, реклама и работа сотрудников. По отдельности они мало что объясняют. Мы помогаем собрать эти кусочки в понятную картину.</p>
+        <div class="simple-grid">
+          <article class="simple-card"><span>01 / ЧТО ЭТО</span><h3>Помощник для понимания бизнеса</h3><p>КЛИКАЙ AI — это аналитическая система. Она помогает не гадать, почему дела идут именно так, а разбираться в причинах на основе информации и данных.</p></article>
+          <article class="simple-card"><span>02 / ЧТО ДЕЛАЕТ</span><h3>Ищет важное и объясняет</h3><p>Помогает сравнить компании, увидеть сильные и слабые стороны, заметить проблемы и возможности. Не просто показывает цифры, а помогает понять, что они означают.</p></article>
+          <article class="simple-card"><span>03 / ЧТО ПОЛУЧИТЕ</span><h3>Понятный результат</h3><p>Вы получаете структурированный разбор: что известно точно, что заметили, что пока является предположением, чего не хватает и какие шаги стоит рассмотреть.</p></article>
+        </div>
+        <div class="plain-note"><strong>Важно:</strong> КЛИКАЙ AI не обещает волшебную кнопку, которая сама исправит бизнес. Система помогает разобраться и подготовить обоснованные решения. Решение о действиях остаётся за человеком.</div>
+      </div>
+    </section>
     <section class="section" id="directions">
       <div class="shell">
         <div class="section-kicker">02 / Направления анализа</div>
@@ -95,12 +108,12 @@
       <div class="shell">
         <div class="section-kicker">03 / Принцип работы</div>
         <h2>От вопроса — к обоснованному решению.</h2>
-        <p class="section-intro">Не обещаем выводы до изучения исходных данных. Сначала формулируем задачу и определяем, какая информация действительно нужна.</p>
+        <p class="section-intro">Процесс устроен так, чтобы человеку не приходилось разбираться в сложной аналитике самостоятельно. Мы задаём вопросы по порядку, объясняем, зачем нужна информация, а затем готовим разбор.</p>
         <div class="process">
-          <div class="phase"><b>ШАГ 01</b><h3>Постановка задачи</h3><p>Уточняем цель, контекст бизнеса и вопрос, на который нужно ответить.</p></div>
-          <div class="phase"><b>ШАГ 02</b><h3>Сбор и анализ</h3><p>Работаем с предоставленными и доступными источниками, структурируем данные.</p></div>
-          <div class="phase"><b>ШАГ 03</b><h3>Проверка выводов</h3><p>Отделяем подтверждённые факты от наблюдений, гипотез и пробелов.</p></div>
-          <div class="phase"><b>ШАГ 04</b><h3>Результат и действия</h3><p>Формируем понятный отчёт и практические следующие шаги.</p></div>
+          <div class="phase"><b>ШАГ 01</b><h3>Вы рассказываете</h3><p>Отвечаете на простые вопросы. Не знаете ответ — так и указываете, это нормально.</p></div>
+          <div class="phase"><b>ШАГ 02</b><h3>Мы собираем картину</h3><p>Собираем сведения из ваших ответов и доступных источников, приводим их в порядок.</p></div>
+          <div class="phase"><b>ШАГ 03</b><h3>Проверяем</h3><p>Смотрим, где факт, где наблюдение, а где только предположение. Отмечаем, чего не хватает.</p></div>
+          <div class="phase"><b>ШАГ 04</b><h3>Объясняем результат</h3><p>Показываем, что удалось выяснить и какие дальнейшие действия можно рассмотреть.</p></div>
         </div>
       </div>
     </section>
@@ -117,8 +130,8 @@
         </div>
         <div class="proof-copy">
           <div class="section-kicker">04 / Первый прототип</div><h2>Посмотрите, как устроен аналитический результат.</h2>
-          <p>Открыта демонстрационная версия модуля анализа конкурентов. В ней можно вручную внести сведения и источники, разделить факты, наблюдения и гипотезы, а затем сформировать структурированный отчёт.</p>
-          <p>Это ранний прототип интерфейса, а не готовая автоматическая аналитическая платформа: сбор данных с сайтов, подключение ИИ и личные кабинеты ещё не реализованы.</p>
+          <p>Открыта демонстрационная версия модуля анализа конкурентов. Она ведёт пользователя шаг за шагом: сначала спрашивает, кого изучаем, затем — что компания продаёт, сколько это стоит, как привлекает клиентов и что удалось подтвердить.</p>
+          <p>Это ранний прототип интерфейса. Пока человек сам вносит сведения, а страница собирает ответы в отчёт. Автоматический сбор информации с сайтов, подключение ИИ, экспертная проверка и личные кабинеты ещё находятся в планах разработки.</p>
           <a class="button" href="/CLICKAI/analysis/competitors/">Открыть демо анализа конкурентов ↗</a>
         </div>
       </div>
@@ -134,7 +147,7 @@
       </div>
     </section>
     <section class="cta">
-      <div class="shell cta-inner"><div><div class="section-kicker">КЛИКАЙ AI</div><h2>Поставь задачу.<br>Получи готовый результат.</h2><p>Расскажите, что хотите понять или улучшить в бизнесе. Начнём с постановки задачи и определим, какой анализ будет полезен.</p></div><a class="button" href="mailto:hello@clickai.ru">Обсудить задачу ↗</a></div>
+      <div class="shell cta-inner"><div><div class="section-kicker">КЛИКАЙ AI</div><h2>Поставь задачу.<br>Получи готовый результат.</h2><p>Начать можно с небольшого шага — попробовать демонстрационный анализ конкурентов. Вопросы будут появляться по очереди, а каждый этап будет объяснён простыми словами.</p></div><a class="button" href="mailto:hello@clickai.ru">Обсудить задачу ↗</a></div>
     </section>
   </main>
   <footer><div class="shell footer-inner"><div class="footer-brand">КЛИКАЙ <span>AI</span></div><div>Гибридная бизнес-аналитика, усиленная ИИ и технологиями.</div><div>© КЛИКАЙ AI · Демонстрационная версия сайта</div></div></footer>
