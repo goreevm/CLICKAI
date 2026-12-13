@@ -3,120 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="КЛИКАЙ AI — демонстрационный прототип модуля анализа конкурентов.">
-  <title>КЛИКАЙ AI — анализ конкурентов</title>
+  <meta name="description" content="КЛИКАЙ AI — гибридная бизнес-аналитика, усиленная искусственным интеллектом и технологиями. Помогаем увидеть картину бизнеса и принимать решения на основе данных.">
+  <meta name="theme-color" content="#171717">
+  <title>КЛИКАЙ AI — бизнес-аналитика нового уровня</title>
   <style>
-    :root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#202020;--line:#343434;--text:#f4f1eb;--muted:#aaa49a;--accent:#f28a28;--accent2:#ffb45f;--good:#8dc7a2;--warn:#e8c17b}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#302013 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
-    .wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:44px}
-    .brand{font-weight:800;letter-spacing:.08em;font-size:19px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:30px;padding:7px 12px}
-    h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.04em;margin:0 0 16px;max-width:760px}h1 em{font-style:normal;color:var(--accent)}
-    .lead{color:#c3bdb3;max-width:680px;margin:0 0 30px}.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(280px,.72fr);gap:20px;align-items:start}
-    .panel{background:linear-gradient(145deg,#1d1d1d,#151515);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0004}
-    h2{font-size:19px;margin:0 0 18px}h3{font-size:14px;color:var(--accent2);margin:22px 0 10px}
-    label{display:block;color:#ddd6cb;font-size:13px;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #414141;background:#101010;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}
-    input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:84px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-    button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#17120c}
-    button.secondary{background:#292929;color:var(--text);border:1px solid #444}button:hover{filter:brightness(1.08)}
-    .side-note{color:var(--muted);font-size:13px}.steps{display:grid;gap:13px;margin-top:20px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3b2818;color:var(--accent2);font-weight:800}
-    .report{margin-top:22px;display:none}.report-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.report h2{margin-bottom:4px}.meta{font-size:12px;color:var(--muted)}.report-section{border-top:1px solid var(--line);padding:15px 0}.report-section h3{margin:0 0 8px}.entry{white-space:pre-wrap;color:#e5dfd5}.empty{color:var(--muted);font-style:italic}.pill{display:inline-block;font-size:11px;border:1px solid #55402a;color:var(--accent2);border-radius:30px;padding:3px 8px;margin-right:6px}
-    .notice{border-left:3px solid var(--warn);padding:10px 12px;background:#282116;color:#d9c9ad;border-radius:0 8px 8px 0;font-size:12px;margin-top:16px}
-    footer{margin-top:30px;color:#777;font-size:12px}
-    @media(max-width:800px){.layout{grid-template-columns:1fr}.top{margin-bottom:34px}.grid2{grid-template-columns:1fr}}
-    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.intro,.layout,.actions,.notice,footer{display:none!important}.report{display:block!important}.panel{background:#fff;color:#111;border:0;box-shadow:none;padding:0}.report-section{border-color:#ddd}.entry,.meta{color:#222}.report h2,.report-section h3{color:#111}}
+    :root{--black:#171717;--charcoal:#303030;--orange:#FF762E;--paper:#F5F3EF;--muted:#aaa69f;--line:#3a3937}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--paper);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
+    a{color:inherit}.shell{max-width:1180px;margin:auto;padding:0 28px}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{font-weight:850;letter-spacing:.08em;font-size:20px;text-decoration:none}.brand span{color:var(--orange)}.nav{display:flex;gap:28px;align-items:center}.nav a{font-size:13px;color:#c7c2ba;text-decoration:none}.nav a:hover{color:var(--orange)}
+    .nav .nav-cta,.button{background:var(--orange);color:#171717;padding:12px 19px;border-radius:4px;text-decoration:none;font-weight:750;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+    .button:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .hero{min-height:660px;display:grid;grid-template-columns:1.04fr .96fr;gap:50px;align-items:center;padding-top:74px;padding-bottom:86px}
+    .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:750;display:flex;gap:12px;align-items:center}.eyebrow:before{content:"";width:32px;height:1px;background:var(--orange)}
+    h1{font-size:clamp(44px,6.1vw,76px);line-height:1.02;letter-spacing:-.055em;margin:24px 0 25px;max-width:690px}h1 em{font-style:normal;color:var(--orange)}
+    .hero-copy{font-size:17px;color:#c3beb6;max-width:590px;margin:0 0 34px}.hero-actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.button-ghost{padding:11px 16px;text-decoration:none;font-size:13px;color:#e8e4de;border-bottom:1px solid #777}
+    .hero-note{margin-top:42px;color:#8f8b84;font-size:11px;letter-spacing:.04em}
+    .visual{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center}
+    .visual:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ff762e42;border-radius:50%;box-shadow:0 0 90px #ff762e12,inset 0 0 80px #ff762e0b}
+    .visual:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff1b;border-radius:50%;transform:rotate(-28deg) scaleX(1.35)}
+    .orbit{position:absolute;width:455px;height:210px;border:1px solid #ff762e80;border-radius:50%;transform:rotate(-32deg)}
+    .orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 22px var(--orange);top:25px;right:42px}
+    .dash{z-index:2;width:min(100%,440px);background:linear-gradient(145deg,#292929,#1e1e1e);border:1px solid #55514c;border-radius:9px;padding:22px;box-shadow:0 35px 100px #0009;transform:rotate(-3deg)}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid #ffffff19;font-size:11px;color:#b9b3aa;letter-spacing:.08em}
+    .live{color:#ff9a65;font-size:10px}.dash-title{font-size:20px;font-weight:750;margin:20px 0 5px}.dash-sub{font-size:11px;color:#9e9991}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}.metric{background:#171717;border:1px solid #ffffff13;padding:12px 10px}.metric b{display:block;font-size:20px;color:var(--paper)}.metric small{font-size:9px;color:#a6a097}
+    .bars{height:92px;display:flex;align-items:end;gap:9px;border-bottom:1px solid #ffffff28;padding:0 5px}.bars i{display:block;flex:1;background:linear-gradient(180deg,#ff8a4b,#b64c1d);border-radius:3px 3px 0 0;opacity:.9}.dash-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:9px;color:#8f8981}
+    .section{padding:105px 0;border-top:1px solid #ffffff13}.section-kicker{color:var(--orange);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:750}
+    h2{font-size:clamp(32px,4.5vw,52px);line-height:1.08;letter-spacing:-.04em;margin:16px 0 20px;max-width:760px}.section-intro{max-width:650px;color:#bcb7af;font-size:16px}
+    .statement{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}.statement-big{font-size:clamp(24px,3vw,36px);line-height:1.22;letter-spacing:-.03em}.statement-big span{color:var(--orange)}
+    .statement-text{color:#bcb7af;max-width:580px}.statement-text p{margin:0 0 16px}
+    .directions{margin-top:56px;border-top:1px solid var(--line)}.direction{display:grid;grid-template-columns:80px 1fr 1.1fr 30px;gap:24px;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);text-decoration:none}.direction .num{font-size:12px;color:var(--orange)}.direction h3{font-size:21px;margin:0;font-weight:650}.direction p{margin:0;color:#a9a49c;font-size:13px}.direction .arrow{color:var(--orange);font-size:24px;transition:.2s}.direction:hover .arrow{transform:translateX(5px)}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:55px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.phase{padding:24px 22px 27px 0;position:relative}.phase+.phase{padding-left:22px;border-left:1px solid var(--line)}.phase b{font-size:12px;color:var(--orange);letter-spacing:.1em}.phase h3{font-size:18px;margin:17px 0 9px}.phase p{font-size:13px;color:#aaa49c;margin:0}
+    .proof{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.proof-art{background:#202020;border:1px solid #45413d;min-height:300px;padding:28px;position:relative;overflow:hidden}.proof-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ff762e66;border-radius:50%;right:-55px;top:-65px;box-shadow:0 0 60px #ff762e15}.proof-line{height:1px;background:#ffffff20;margin:24px 0}.proof-row{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#b9b3aa}.proof-row strong{color:var(--paper);font-weight:650}.proof-label{font-size:10px;letter-spacing:.15em;color:var(--orange)}
+    .proof-copy p{color:#bcb7af}.proof-copy .button{margin-top:16px}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}.principle{padding-top:18px;border-top:2px solid var(--orange)}.principle h3{font-size:18px;margin:0 0 9px}.principle p{font-size:13px;color:#aaa49c;margin:0}
+    .cta{padding:85px 0;background:var(--paper);color:var(--black)}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}.cta h2{max-width:700px;margin:13px 0}.cta p{color:#5e5a54;max-width:560px}.cta .button{white-space:nowrap}
+    footer{padding:30px 0;color:#89847d;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{color:var(--paper);font-weight:800;letter-spacing:.08em}.footer-brand span{color:var(--orange)}
+    @media(max-width:850px){.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:15px;padding-top:60px}.visual{min-height:410px}.statement,.proof{grid-template-columns:1fr;gap:25px}.process{grid-template-columns:1fr 1fr}.phase:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.phase:nth-child(4){border-top:1px solid var(--line)}.direction{grid-template-columns:42px 1fr 25px;gap:12px}.direction p{grid-column:2;grid-row:2}.direction .arrow{grid-column:3;grid-row:1/3}.principles{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.shell{padding:0 19px}.header{height:70px}.hero{padding-top:46px}.visual{min-height:340px}.visual:before{width:300px;height:300px}.visual:after{width:235px;height:235px}.orbit{width:330px;height:155px}.dash{padding:15px}.metric b{font-size:16px}.section{padding:75px 0}.process{grid-template-columns:1fr}.phase,.phase+.phase{padding:20px 0;border-left:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}.footer-inner{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="top"><div class="brand">КЛИКАЙ <span>AI</span></div><div class="tag">ПРОТОТИП · MVP 0.1</div></div>
-    <section class="intro">
-      <h1>Изучайте конкурентов.<br><em>Принимайте решения</em> на фактах.</h1>
-      <p class="lead">Демонстрационный интерфейс первого аналитического модуля КЛИКАЙ AI. Добавьте сведения и ссылки на открытые источники — прототип соберёт их в структурированный отчёт и отделит факты от наблюдений и гипотез.</p>
-    </section>
-    <div class="layout">
-      <section class="panel">
-        <h2>Данные для анализа</h2>
-        <form id="analysisForm">
-          <div class="grid2">
-            <div><label for="company">Компания / конкурент *</label><input id="company" required placeholder="Название компании"></div>
-            <div><label for="site">Официальный сайт</label><input id="site" type="url" placeholder="https://example.ru"></div>
-          </div>
-          <div class="grid2">
-            <div><label for="region">Регион / рынок</label><input id="region" placeholder="Например, Россия"></div>
-            <div><label for="industry">Отрасль / категория</label><input id="industry" placeholder="Например, услуги для бизнеса"></div>
-          </div>
-          <label for="products">Продукты и услуги</label><textarea id="products" placeholder="Что компания предлагает? Укажите только то, что удалось проверить."></textarea>
-          <label for="audience">Целевая аудитория</label><textarea id="audience" placeholder="Какие сегменты аудитории компания называет или на какие указывают материалы?"></textarea>
-          <label for="prices">Цены и условия</label><textarea id="prices" placeholder="Публичные цены, тарифы, условия — либо укажите, что информации нет."></textarea>
-          <label for="positioning">Позиционирование и преимущества</label><textarea id="positioning" placeholder="Какие обещания и отличия заявлены самой компанией?"></textarea>
-          <label for="siteux">Сайт и клиентский путь</label><textarea id="siteux" placeholder="Структура сайта, ясность предложения, формы заявки, контакты, путь до покупки."></textarea>
-          <label for="channels">Каналы продвижения и контент</label><textarea id="channels" placeholder="Публичные соцсети, блог, публикации, другие обнаруженные каналы."></textarea>
-          <h3>Проверка достоверности</h3>
-          <label for="facts">Факты — подтверждены источником</label><textarea id="facts" placeholder="Формулировка факта и что именно подтверждает источник."></textarea>
-          <label for="observations">Наблюдения — непосредственно видно</label><textarea id="observations" placeholder="Например: на главной странице размещена форма заявки."></textarea>
-          <label for="hypotheses">Гипотезы — требуют проверки</label><textarea id="hypotheses" placeholder="Предположения и почему их стоит проверить."></textarea>
-          <label for="unknowns">Нет данных / ограничения</label><textarea id="unknowns" placeholder="Какие сведения не удалось найти или проверить?"></textarea>
-          <label for="sources">Источники (каждую ссылку с новой строки)</label><textarea id="sources" placeholder="https://...
-https://..."></textarea>
-          <div class="hint">* Обязательное поле. Ссылки и сведения добавляются вручную в этой демонстрационной версии.</div>
-          <div class="actions"><button type="submit">Сформировать отчёт</button><button type="button" class="secondary" id="clearBtn">Очистить</button></div>
-        </form>
-      </section>
-      <aside class="panel">
-        <h2>Как работает прототип</h2>
-        <p class="side-note">Первая версия проверяет пользовательский сценарий и структуру аналитического результата. Она не выдаёт непроверенные предположения за факты.</p>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><div><b>Ввод информации</b><div class="side-note">Название, сайт, рынок и доступные сведения о компании.</div></div></div>
-          <div class="step"><div class="num">2</div><div><b>Разделение данных</b><div class="side-note">Факты, наблюдения, гипотезы и пробелы фиксируются отдельно.</div></div></div>
-          <div class="step"><div class="num">3</div><div><b>Структурированный отчёт</b><div class="side-note">Сводка по компании, дата подготовки и перечень источников.</div></div></div>
-          <div class="step"><div class="num">4</div><div><b>Проверка специалистом</b><div class="side-note">Выводы сверяются с первоисточниками до использования в решениях.</div></div></div>
+  <header class="shell header">
+    <a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О подходе</a><a href="#directions">Направления</a><a href="#process">Как работаем</a><a href="#demo">Демо</a>
+      <a class="nav-cta" href="mailto:hello@clickai.ru">Обсудить задачу ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">Бизнес-аналитика · ИИ · Технологии</div>
+        <h1>Увидеть главное.<br><em>Понять, что делать.</em></h1>
+        <p class="hero-copy">КЛИКАЙ AI — гибридная модель профессиональной бизнес-аналитики, усиленная искусственным интеллектом и технологиями. Помогаем увидеть целостную картину бизнеса, найти точки роста и принимать решения на основе данных.</p>
+        <div class="hero-actions"><a class="button" href="#directions">Изучить возможности ↗</a><a class="button-ghost" href="#about">Как мы работаем</a></div>
+        <div class="hero-note">НЕ ИИ РАДИ ИИ. ТЕХНОЛОГИИ РАДИ ПОНЯТНОГО РЕЗУЛЬТАТА.</div>
+      </div>
+      <div class="visual" aria-label="Иллюстрация аналитической панели">
+        <div class="orbit"></div>
+        <div class="dash">
+          <div class="dash-top"><span>CLICKAI / BUSINESS INTELLIGENCE</span><span class="live">● ANALYTICS VIEW</span></div>
+          <div class="dash-title">Панель бизнес-анализа</div><div class="dash-sub">Демонстрационная визуализация структуры аналитики</div>
+          <div class="metric-row"><div class="metric"><b>01</b><small>ДАННЫЕ</small></div><div class="metric"><b>02</b><small>ИНСАЙТЫ</small></div><div class="metric"><b>03</b><small>РЕШЕНИЯ</small></div></div>
+          <div class="bars"><i style="height:34%"></i><i style="height:51%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:94%"></i></div>
+          <div class="dash-foot"><span>АНАЛИЗ → СТРУКТУРА → ВЫВОДЫ</span><span>CLICKAI</span></div>
         </div>
-        <div class="notice">Важно: это локальный демонстрационный прототип. Автоматический сбор сайтов и подключение ИИ пока не реализованы. Не вводите конфиденциальные данные.</div>
-      </aside>
-    </div>
-    <section class="panel report" id="report" aria-live="polite">
-      <div class="report-head"><div><h2>Аналитический отчёт</h2><div class="meta" id="reportMeta"></div></div><button type="button" class="secondary" id="printBtn">Печать / PDF</button></div>
-      <div id="reportBody"></div>
+      </div>
     </section>
-    <footer>КЛИКАЙ AI · Поставь задачу. Получи готовый результат. · Демонстрационная версия 0.1</footer>
+    <section class="section" id="about">
+      <div class="shell statement">
+        <div><div class="section-kicker">01 / Наш подход</div><div class="statement-big">Бизнесу нужна не ещё одна нейросеть. Ему нужна <span>ясная картина происходящего.</span></div></div>
+        <div class="statement-text"><h2>Сначала разобраться. Потом предлагать решения.</h2><p>Мы рассматриваем бизнес как систему: процессы, продукты, рынок, конкурентов, продвижение и показатели связаны между собой. Поэтому анализ не должен сводиться к одному красивому отчёту или набору случайных советов.</p><p>КЛИКАЙ AI объединяет профессиональную проверку, аналитическую методологию и возможности ИИ. Технологии помогают ускорять работу с информацией, а специалист проверяет контекст и качество выводов.</p></div>
+      </div>
+    </section>
+    <section class="section" id="directions">
+      <div class="shell">
+        <div class="section-kicker">02 / Направления анализа</div>
+        <h2>Разные задачи бизнеса.<br>Единая логика анализа.</h2>
+        <p class="section-intro">Система проектируется как набор взаимосвязанных аналитических направлений. Первый демонстрационный модуль уже показывает подход к исследованию конкурентов.</p>
+        <div class="directions">
+          <a class="direction" href="/CLICKAI/analysis/competitors/"><span class="num">01</span><h3>Анализ конкурентов</h3><p>Предложения, аудитория, цены, позиционирование, клиентский путь и открытые источники.</p><span class="arrow">↗</span></a>
+          <div class="direction"><span class="num">02</span><h3>Диагностика бизнеса</h3><p>Общая картина, процессы, показатели, слабые места и точки роста. Направление в разработке.</p><span class="arrow">↗</span></div>
+          <div class="direction"><span class="num">03</span><h3>Анализ бизнес-идеи</h3><p>Оценка идеи, рынка, целевой аудитории, рисков и условий запуска. Направление в разработке.</p><span class="arrow">↗</span></div>
+          <div class="direction"><span class="num">04</span><h3>Аналитика продвижения</h3><p>Разбор каналов, рекламных активностей, контента и эффективности коммуникаций. Направление в разработке.</p><span class="arrow">↗</span></div>
+          <div class="direction"><span class="num">05</span><h3>Индивидуальные аналитические задачи</h3><p>Исследования и разбор отдельных вопросов под конкретный запрос компании.</p><span class="arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="process">
+      <div class="shell">
+        <div class="section-kicker">03 / Принцип работы</div>
+        <h2>От вопроса — к обоснованному решению.</h2>
+        <p class="section-intro">Не обещаем выводы до изучения исходных данных. Сначала формулируем задачу и определяем, какая информация действительно нужна.</p>
+        <div class="process">
+          <div class="phase"><b>ШАГ 01</b><h3>Постановка задачи</h3><p>Уточняем цель, контекст бизнеса и вопрос, на который нужно ответить.</p></div>
+          <div class="phase"><b>ШАГ 02</b><h3>Сбор и анализ</h3><p>Работаем с предоставленными и доступными источниками, структурируем данные.</p></div>
+          <div class="phase"><b>ШАГ 03</b><h3>Проверка выводов</h3><p>Отделяем подтверждённые факты от наблюдений, гипотез и пробелов.</p></div>
+          <div class="phase"><b>ШАГ 04</b><h3>Результат и действия</h3><p>Формируем понятный отчёт и практические следующие шаги.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="demo">
+      <div class="shell proof">
+        <div class="proof-art">
+          <div class="proof-label">CLICKAI / DEMO REPORT STRUCTURE</div>
+          <div style="font-size:25px;font-weight:750;margin-top:17px">Анализ конкурентов</div>
+          <div class="proof-line"></div>
+          <div class="proof-row"><span>Профиль компании</span><strong>01 / Вводные данные</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Факты и источники</span><strong>02 / Проверяемое</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Наблюдения и гипотезы</span><strong>03 / Интерпретация</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Ограничения и пробелы</span><strong>04 / Что неизвестно</strong></div>
+        </div>
+        <div class="proof-copy">
+          <div class="section-kicker">04 / Первый прототип</div><h2>Посмотрите, как устроен аналитический результат.</h2>
+          <p>Открыта демонстрационная версия модуля анализа конкурентов. В ней можно вручную внести сведения и источники, разделить факты, наблюдения и гипотезы, а затем сформировать структурированный отчёт.</p>
+          <p>Это ранний прототип интерфейса, а не готовая автоматическая аналитическая платформа: сбор данных с сайтов, подключение ИИ и личные кабинеты ещё не реализованы.</p>
+          <a class="button" href="/CLICKAI/analysis/competitors/">Открыть демо анализа конкурентов ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="shell">
+        <div class="section-kicker">05 / Принципы КЛИКАЙ AI</div><h2>Технологичность — это средство.<br>Польза — критерий.</h2>
+        <div class="principles">
+          <div class="principle"><h3>Факты важнее догадок</h3><p>Показываем, на чём основан вывод, и честно обозначаем то, что пока нельзя подтвердить.</p></div>
+          <div class="principle"><h3>ИИ под задачу</h3><p>Используем технологии там, где они действительно ускоряют и улучшают анализ.</p></div>
+          <div class="principle"><h3>Понятно и применимо</h3><p>Переводим сложную информацию в ясные выводы и последовательные действия.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="shell cta-inner"><div><div class="section-kicker">КЛИКАЙ AI</div><h2>Поставь задачу.<br>Получи готовый результат.</h2><p>Расскажите, что хотите понять или улучшить в бизнесе. Начнём с постановки задачи и определим, какой анализ будет полезен.</p></div><a class="button" href="mailto:hello@clickai.ru">Обсудить задачу ↗</a></div>
+    </section>
   </main>
-  <script>
-    const $ = id => document.getElementById(id);
-    const fields = [
-      ["Профиль компании", ["company","site","region","industry"]],
-      ["Продукты и услуги", ["products"]],
-      ["Целевая аудитория", ["audience"]],
-      ["Цены и условия", ["prices"]],
-      ["Позиционирование", ["positioning"]],
-      ["Сайт и клиентский путь", ["siteux"]],
-      ["Продвижение и контент", ["channels"]],
-      ["Факты", ["facts"]],
-      ["Наблюдения", ["observations"]],
-      ["Гипотезы для проверки", ["hypotheses"]],
-      ["Нет данных и ограничения", ["unknowns"]],
-      ["Источники", ["sources"]]
-    ];
-    function value(id){return $(id).value.trim()}
-    function safe(text){return text.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-    $("analysisForm").addEventListener("submit",e=>{
-      e.preventDefault();
-      const company=value("company");
-      $("reportMeta").textContent = company + " · Подготовлено: " + new Date().toLocaleString("ru-RU");
-      $("reportBody").innerHTML = fields.map(([title,ids])=>{
-        const lines=ids.map(id=>{
-          const v=value(id); if(!v)return "";
-          const label=({company:"Компания",site:"Сайт",region:"Регион",industry:"Отрасль",sources:"Ссылки"})[id];
-          if(id==="sources") return v.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>/^https?:\/\//i.test(s)?'<a href="'+safe(s)+'" target="_blank" rel="noopener noreferrer">'+safe(s)+'</a>':safe(s)).join("<br>");
-          return (label?'<b>'+label+':</b> ':"")+safe(v).replace(/\n/g,"<br>");
-        }).filter(Boolean);
-        return '<section class="report-section"><h3>'+safe(title)+'</h3><div class="entry">'+(lines.length?lines.join("<br>"):'<span class="empty">Информация не добавлена.</span>')+'</div></section>';
-      }).join("");
-      $("report").style.display="block";
-      $("report").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-    $("clearBtn").addEventListener("click",()=>{$("analysisForm").reset();$("report").style.display="none";});
-    $("printBtn").addEventListener("click",()=>window.print());
-  </script>
+  <footer><div class="shell footer-inner"><div class="footer-brand">КЛИКАЙ <span>AI</span></div><div>Гибридная бизнес-аналитика, усиленная ИИ и технологиями.</div><div>© КЛИКАЙ AI · Демонстрационная версия сайта</div></div></footer>
 </body>
 </html>
