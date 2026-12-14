@@ -65,4 +65,4 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
-# Trigger preview refresh after redesign art direction v3 — neon neural interface.
+# Trigger preview refresh after redesign art direction v3.1 — final neural hero layer.
