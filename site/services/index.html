@@ -7,18 +7,87 @@
 :root{--bg:#171717;--line:#414141;--text:#f5f3ef;--muted:#b9b3aa;--orange:#ff762e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 26px}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{font-weight:850;letter-spacing:.08em;text-decoration:none;font-size:20px}.brand span{color:var(--orange)}.back{font-size:13px;color:#c7c2ba;text-decoration:none}.hero{padding:76px 0 54px}.kicker{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.04;letter-spacing:-.045em;max-width:850px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--orange)}.lead{max-width:760px;color:#c2bcb4;font-size:17px}.note{margin-top:24px;padding:15px 18px;border-left:3px solid var(--orange);background:#24211e;color:#c9c2b9;font-size:13px}.section{padding:52px 0;border-top:1px solid #ffffff17}.section h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:10px 0 12px}.intro{color:var(--muted);max-width:720px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.card{background:linear-gradient(145deg,#252525,#1e1e1e);border:1px solid #45413d;border-radius:12px;padding:25px;display:flex;flex-direction:column}.card.featured{border-color:#a85c35;box-shadow:inset 0 3px 0 var(--orange)}.tag{font-size:10px;letter-spacing:.14em;color:var(--orange);font-weight:800;text-transform:uppercase}.card h3{font-size:24px;line-height:1.2;margin:11px 0}.card p{color:#bcb6ae;margin:0 0 14px}.card ul{padding-left:19px;color:#ded9d1;margin:5px 0 20px}.card li{margin:6px 0}.result{padding-top:14px;border-top:1px solid #ffffff20;color:#d9d3ca;font-size:13px;margin-top:auto}.price{color:var(--orange);font-size:13px;font-weight:750;margin-top:15px}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.service{border:1px solid var(--line);border-radius:9px;padding:18px;background:#202020}.service b{display:block;font-size:16px;margin-bottom:7px}.service p{margin:0;color:#aaa49c;font-size:13px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}.how article{border-top:2px solid var(--orange);padding-top:14px}.how b{font-size:12px;color:var(--orange)}.how h3{margin:8px 0;font-size:17px}.how p{margin:0;color:var(--muted);font-size:13px}.cta{margin:48px 0 70px;padding:28px;border:1px solid #7d4a30;background:#29211c;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{margin:0 0 6px;font-size:26px}.cta p{margin:0;color:#c0b7ad;font-size:13px}.button{display:inline-flex;white-space:nowrap;background:var(--orange);color:#171717;text-decoration:none;font-weight:800;padding:12px 17px;border-radius:5px;font-size:13px}footer{border-top:1px solid #ffffff18;padding:24px 0;color:#8f8981;font-size:11px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.hero{padding-top:55px}}@media(max-width:480px){.wrap{padding:0 17px}.service-grid{grid-template-columns:1fr}.top{height:68px}}
+
+/* Каталог: единая визуальная система и адаптивная навигация */
+.catalog-nav { display:flex; align-items:center; gap:22px; }
+.catalog-nav a { text-decoration:none; color:#c7c2ba; font-size:12px; transition:color .18s ease; }
+.catalog-nav a:hover { color:var(--orange); }
+.catalog-nav .back { color:var(--orange); font-weight:750; }
+.hero { position:relative; }
+.hero:after { content:""; position:absolute; width:380px; height:380px; border:1px solid rgba(255,118,46,.18); border-radius:50%; right:-125px; top:25px; pointer-events:none; box-shadow:0 0 90px rgba(255,118,46,.07); }
+.hero > * { position:relative; z-index:1; }
+.hero h1 { max-width:900px; }
+.lead { line-height:1.75; }
+.note { max-width:880px; border-radius:0 10px 10px 0; line-height:1.7; }
+.section { scroll-margin-top:24px; }
+.cards { align-items:stretch; gap:18px; }
+.card { border-radius:16px; padding:28px; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.card:hover { transform:translateY(-3px); border-color:#76503d; }
+.card.featured { border-color:var(--orange); position:relative; }
+.card.featured:before { content:"РЕКОМЕНДУЕМЫЙ ФОРМАТ"; position:absolute; right:22px; top:24px; color:var(--orange); font-size:9px; font-weight:800; letter-spacing:.12em; }
+.card h3 { max-width:90%; }
+.card li { padding-left:2px; }
+.result { line-height:1.65; }
+.service-grid { gap:14px; }
+.service { border-radius:12px; min-height:125px; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+.service:hover { transform:translateY(-2px); border-color:#8c5538; }
+.service b { line-height:1.35; }
+.service p { line-height:1.55; }
+.how { gap:26px; }
+.how article { padding:18px 18px 0 0; }
+.cta { position:relative; overflow:hidden; padding:34px; border-radius:16px; }
+.cta:after { content:""; position:absolute; width:250px; height:250px; border:1px solid rgba(255,118,46,.4); border-radius:50%; right:-75px; bottom:-190px; pointer-events:none; }
+.cta > * { position:relative; z-index:1; }
+.button { border-radius:999px; padding:14px 20px; transition:transform .18s ease,filter .18s ease; }
+.button:hover { transform:translateY(-2px); filter:brightness(1.06); }
+@media(max-width:850px) {
+  .catalog-nav { gap:13px; }
+  .catalog-nav a { font-size:11px; }
+  .catalog-nav a:nth-child(2),.catalog-nav a:nth-child(3),.catalog-nav a:nth-child(4) { display:none; }
+  .card.featured:before { position:static; display:block; margin-bottom:12px; }
+}
+@media(max-width:760px) {
+  .catalog-nav { gap:10px; }
+  .catalog-nav .back { display:inline-flex; }
+  .cards { gap:14px; }
+  .card { padding:23px; }
+  .cta { padding:25px; }
+}
+@media(max-width:480px) {
+  .wrap { padding:0 17px; }
+  .top { gap:12px; }
+  .catalog-nav .back { font-size:10px; }
+  .hero { padding:54px 0 42px; }
+  .hero:after { width:240px; height:240px; right:-130px; top:20px; }
+  .hero h1 { font-size:clamp(35px,10vw,48px); }
+  .lead { font-size:15px; }
+  .card { padding:20px; }
+  .card h3 { font-size:22px; }
+  .service { min-height:0; }
+  .cta { padding:23px 19px; }
+  .cta h2 { font-size:24px; }
+  .cta .button { white-space:normal; }
+}
+html[data-theme="light"] .catalog-nav a { color:#514c45; }
+html[data-theme="light"] .catalog-nav a:hover, html[data-theme="light"] .catalog-nav .back { color:var(--clickai-orange); }
+html[data-theme="light"] .hero:after { border-color:rgba(255,118,46,.22); }
+html[data-theme="light"] .card:hover, html[data-theme="light"] .service:hover { border-color:#c77a4f; }
+html[data-theme="light"] .card.featured:before { color:#b64e19; }
+html[data-theme="light"] .cta { background:#fff; border-color:#e2a27d; }
+html[data-theme="light"] .cta p { color:#625d55; }
+
 </style>  <link rel="stylesheet" href="/CLICKAI/assets/css/design-system.css">
 </head><body>
-<header class="wrap top"><a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a><a class="back" href="/CLICKAI/">← На главную</a></header>
+<header class="wrap top"><a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a><nav class="catalog-nav" aria-label="Навигация каталога"><a href="/CLICKAI/">Главная</a><a href="#packages">Пакеты</a><a href="#services">Отдельные услуги</a><a href="#order">Как заказать</a><a class="back" href="/CLICKAI/analysis/competitors/">Демо анализа ↗</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="kicker">Каталог аналитики и решений</div><h1>Выберите задачу.<br><em>Мы соберём нужный анализ.</em></h1><p class="lead">Можно заказать одну конкретную услугу, выбрать готовый пакет или собрать индивидуальную программу под задачи компании. Сначала определяем цель и объём работы — затем согласуем состав, сроки и стоимость.</p><div class="note"><strong>Как устроен доступ:</strong> бесплатно — короткое знакомство и предварительное определение задачи. Полные исследования, сравнительные таблицы, выводы, рекомендации и отчёты доступны в платных услугах и пакетах.</div></section>
-<section class="section"><div class="kicker">01 / Готовые пакеты</div><h2>Комплексные решения</h2><p class="intro">Пакеты объединяют несколько видов анализа в одну последовательную работу. Состав уточняется под масштаб бизнеса, отрасль и доступность данных.</p><div class="cards">
+<section class="section" id="packages"><div class="kicker">01 / Готовые пакеты</div><h2>Комплексные решения</h2><p class="intro">Пакеты объединяют несколько видов анализа в одну последовательную работу. Состав уточняется под масштаб бизнеса, отрасль и доступность данных.</p><div class="cards">
 <article class="card"><div class="tag">Для запуска</div><h3>Старт бизнеса</h3><p>Для тех, кто планирует открыть своё дело, проверить идею или подготовиться к запуску.</p><ul><li>Разбор бизнес-идеи и предложения.</li><li>Обзор рынка и конкурентной среды.</li><li>Определение целевой аудитории и проверка спроса.</li><li>Предварительная модель доходов и расходов.</li><li>Ключевые риски и условия запуска.</li><li>Рекомендации по следующим шагам.</li></ul><div class="result"><strong>Результат:</strong> структурированная оценка идеи, рисков и готовности к запуску.</div><div class="price">Стоимость и сроки — после уточнения задачи и объёма исследования.</div></article>
 <article class="card featured"><div class="tag">Полный анализ бизнеса</div><h3>Бизнес под микроскопом</h3><p>Комплексная диагностика действующей компании. Главный пакет для тех, кому нужна целостная картина бизнеса, а не разрозненные советы.</p><ul><li>Рынок, конкуренты и позиционирование.</li><li>Продукты, услуги, клиенты и ценностное предложение.</li><li>Маркетинг, каналы привлечения и продвижение.</li><li>Продажи, воронка и клиентский путь.</li><li>Финансы: доходы, расходы, прибыльность и финансовые риски — в пределах предоставленных данных.</li><li>Бизнес-процессы и организация работы.</li><li>Проблемные места, потери и точки роста.</li><li>Приоритетные рекомендации и план дальнейшего анализа/действий.</li></ul><div class="result"><strong>Результат:</strong> единый диагностический отчёт по ключевым направлениям бизнеса с разделением фактов, наблюдений, гипотез и недостающих данных.</div><div class="price">Полный состав и стоимость рассчитываются после первичного определения объёма.</div></article>
 <article class="card"><div class="tag">Развитие</div><h3>Точка роста</h3><p>Для компании, которая уже работает и хочет улучшить конкретное направление или найти дополнительные возможности.</p><ul><li>Разбор выбранного направления и текущих показателей.</li><li>Поиск ограничений и неэффективных затрат.</li><li>Оценка продуктов, услуг и процессов в рамках задачи.</li><li>Проверка возможностей повышения эффективности и прибыльности.</li><li>Приоритизация вариантов развития.</li></ul><div class="result"><strong>Результат:</strong> карта возможностей и последовательность приоритетных улучшений.</div><div class="price">Стоимость и сроки — после уточнения направления.</div></article>
 <article class="card"><div class="tag">От исследования к внедрению</div><h3>От анализа к результату</h3><p>Для тех, кому недостаточно получить отчёт и кто хочет перейти к реализации согласованных решений.</p><ul><li>Разбор задачи и результатов диагностики.</li><li>Выбор и оценка подходящих решений.</li><li>Проверка реализуемости и необходимых ресурсов.</li><li>План внедрения с этапами и ответственными.</li><li>Настройка выбранных решений, в том числе ИИ и автоматизации, если это действительно нужно.</li><li>Сопровождение и оценка результатов по согласованным показателям.</li></ul><div class="result"><strong>Результат:</strong> согласованный план реализации и, при заказе соответствующего объёма работ, сопровождение внедрения.</div><div class="price">Индивидуальный расчёт. Внедрение и сопровождение не входят автоматически в стоимость диагностики.</div></article>
 </div></section>
-<section class="section"><div class="kicker">02 / Отдельные услуги</div><h2>Можно заказать только то, что нужно</h2><p class="intro">Необязательно покупать большой пакет. Каждое направление можно заказать отдельно, если задача ограничена и для неё достаточно самостоятельного исследования.</p><div class="service-grid">
+<section class="section" id="services"><div class="kicker">02 / Отдельные услуги</div><h2>Можно заказать только то, что нужно</h2><p class="intro">Необязательно покупать большой пакет. Каждое направление можно заказать отдельно, если задача ограничена и для неё достаточно самостоятельного исследования.</p><div class="service-grid">
 <article class="service"><b>Анализ бизнес-идеи и рынка</b><p>Спрос, аудитория, рыночная среда, риски и условия запуска.</p></article>
 <article class="service"><b>Анализ конкурентов</b><p>Предложения, цены, позиционирование, клиентский путь и каналы продвижения.</p></article>
 <article class="service"><b>Финансовый анализ</b><p>Доходы, расходы, прибыльность, структура затрат и финансовые риски по предоставленным данным.</p></article>
@@ -32,7 +101,7 @@
 <article class="service"><b>ИИ и автоматизация</b><p>Подбор и внедрение только тех инструментов, которые обоснованы анализом и задачей.</p></article>
 <article class="service"><b>Сопровождение</b><p>Контроль согласованных действий, промежуточные проверки и оценка результата.</p></article>
 </div></section>
-<section class="section"><div class="kicker">03 / Как заказать</div><h2>Понятный путь без лишних шагов</h2><div class="how"><article><b>ШАГ 01</b><h3>Расскажите о задаче</h3><p>Коротко знакомимся с компанией и определяем, что нужно выяснить. Это бесплатный этап, без полноценного исследования.</p></article><article><b>ШАГ 02</b><h3>Согласуем состав и цену</h3><p>Определяем подходящий пакет или отдельную услугу, исходные данные, сроки, результат и стоимость до начала платной работы.</p></article><article><b>ШАГ 03</b><h3>Проводим анализ</h3><p>После оплаты выполняем согласованную работу и передаём результат в оговорённом формате. Дополнительная экспертная проверка указывается отдельно.</p></article></div></section>
-<section class="cta"><div><h2>Не знаете, какой пакет выбрать?</h2><p>Начните с короткого бесплатного знакомства — помощник поможет определить направление задачи.</p></div><a class="button" href="/CLICKAI/analysis/competitors/">Начать знакомство ↗</a></section>
+<section class="section" id="order"><div class="kicker">03 / Как заказать</div><h2>Понятный путь без лишних шагов</h2><div class="how"><article><b>ШАГ 01</b><h3>Расскажите о задаче</h3><p>Коротко знакомимся с компанией и определяем, что нужно выяснить. Это бесплатный этап, без полноценного исследования.</p></article><article><b>ШАГ 02</b><h3>Согласуем состав и цену</h3><p>Определяем подходящий пакет или отдельную услугу, исходные данные, сроки, результат и стоимость до начала платной работы.</p></article><article><b>ШАГ 03</b><h3>Проводим анализ</h3><p>После оплаты выполняем согласованную работу и передаём результат в оговорённом формате. Дополнительная экспертная проверка указывается отдельно.</p></article></div></section>
+<section class="cta"><div><div class="kicker">Следующий шаг</div><h2>Хотите увидеть подход на практике?</h2><p>Откройте демонстрационный модуль анализа конкурентов. Это прототип: исходные сведения в него пока вносятся вручную.</p></div><a class="button" href="/CLICKAI/analysis/competitors/">Открыть демо анализа ↗</a></section>
 </main><footer><div class="wrap">КЛИКАЙ AI · Бизнес-аналитика, усиленная ИИ и технологиями. Состав, сроки и стоимость согласуются до начала платных работ.</div></footer>  <script src="/CLICKAI/assets/js/theme.js" defer></script>
 </body></html>
