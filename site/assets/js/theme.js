@@ -96,17 +96,17 @@
         border-top:1px solid #ded8cf !important;
         border-bottom:1px solid #ded8cf !important;
       }
-      html[data-theme="light"] #situations .section-kicker{color:#b64e19}
-      html[data-theme="light"] #situations h2{color:#171717}
-      html[data-theme="light"] #situations .section-intro{color:#575149}
+      html[data-theme="light"] #situations .section-kicker{color:#963d14!important;opacity:1!important}
+      html[data-theme="light"] #situations h2{color:#171717!important}
+      html[data-theme="light"] #situations .section-intro{color:#49433c!important;opacity:1!important}
       html[data-theme="light"] #situations .clickai-card{
         background:linear-gradient(145deg,#fff,#f7f4ef) !important;
         border-color:#ded8cf !important;
         box-shadow:0 10px 28px rgba(38,32,25,.055),inset 0 1px 0 #fff;
       }
-      html[data-theme="light"] #situations .clickai-card h3{color:#171717}
-      html[data-theme="light"] #situations .clickai-card p{color:#575149}
-      html[data-theme="light"] #situations .clickai-card .card-link{color:#a94718}
+      html[data-theme="light"] #situations .clickai-card h3{color:#171717!important}
+      html[data-theme="light"] #situations .clickai-card p{color:#49433c!important;opacity:1!important}
+      html[data-theme="light"] #situations .clickai-card .card-link{color:#963d14!important;opacity:1!important}
       /* Increase light-field visibility only; all sphere keyframes and node sequencing stay intact. */
       html[data-theme="light"] .hero-stacked .visual.ai-scene{
         background:radial-gradient(ellipse at 50% 48%,rgba(255,118,46,.14),transparent 70%) !important;
