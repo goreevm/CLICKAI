@@ -2,13 +2,10 @@ name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: ["main", "design/full-redesign-2026"]
+    branches: ["main"]
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
-  pull_request_target:
-    branches: ["main"]
-    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +19,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.ref == 'design/full-redesign-2026'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -35,22 +31,20 @@ jobs:
           path: production
 
       - name: Checkout redesign branch for preview
-        if: (github.event_name == 'pull_request_target' && github.event.action != 'closed') || github.ref_name == 'design/full-redesign-2026'
+        if: github.ref_name == 'main'
         uses: actions/checkout@v4
         with:
           repository: goreevm/CLICKAI
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: design/full-redesign-2026
           path: preview-source
 
       - name: Assemble production site and isolated preview
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_ACTION: ${{ github.event.action }}
           REF_NAME: ${{ github.ref_name }}
         run: |
           mkdir -p site
           cp -R production/site/. site/
-          if { [ "$EVENT_NAME" = "pull_request_target" ] && [ "$PR_ACTION" != "closed" ]; } || [ "$REF_NAME" = "design/full-redesign-2026" ]; then
+          if [ "$REF_NAME" = "main" ]; then
             mkdir -p site/preview
             cp -R preview-source/site/. site/preview/
             find site/preview -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec sed -i 's|/CLICKAI/|/CLICKAI/preview/|g' {} +
