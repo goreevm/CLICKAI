@@ -31,9 +31,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start local preview server
         run: |
-          python3 -m http.server 4173 --directory site > /tmp/clickai-preview.log 2>&1 &
+          mkdir -p preview-root/CLICKAI
+          ln -s "$GITHUB_WORKSPACE/site" preview-root/CLICKAI/site
+          # GitHub Pages serves this project under /CLICKAI/, so mirror that path locally.
+          ln -s "$GITHUB_WORKSPACE/site" preview-root/CLICKAI
+          python3 -m http.server 4173 --directory preview-root > /tmp/clickai-preview.log 2>&1 &
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:4173/CLICKAI/ > /dev/null; then exit 0; fi
             sleep 1
           done
           cat /tmp/clickai-preview.log
@@ -44,9 +48,9 @@ jobs:
           cat > clickai-visual-check.cjs <<'EOF'
           const { chromium } = require('playwright');
           const routes = [
-            { name: 'home', path: '/' },
-            { name: 'services', path: '/services/' },
-            { name: 'competitors', path: '/analysis/competitors/' },
+            { name: 'home', path: '/CLICKAI/' },
+            { name: 'services', path: '/CLICKAI/services/' },
+            { name: 'competitors', path: '/CLICKAI/analysis/competitors/' },
           ];
           (async () => {
             const browser = await chromium.launch({ headless: true });
