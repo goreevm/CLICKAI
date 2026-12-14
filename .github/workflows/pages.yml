@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p site
           cp -R production/site/. site/
-          if [ "$EVENT_NAME" = "pull_request" ] && [ "$PR_ACTION" != "closed" ]; then
+          if [ "$EVENT_NAME" = "pull_request_target" ] && [ "$PR_ACTION" != "closed" ]; then
             mkdir -p site/preview
             cp -R preview-source/site/. site/preview/
             find site/preview -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec sed -i 's|/CLICKAI/|/CLICKAI/preview/|g' {} +
