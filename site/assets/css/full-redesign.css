@@ -1332,3 +1332,159 @@ html[data-theme="light"] .hero-stacked .visual.ai-scene:after{
   html[data-theme="light"] .header .clickai-mobile-nav,
   html[data-theme="light"] .top .clickai-mobile-nav{background:rgba(250,248,244,.98)!important}
 }
+
+
+/* LIGHT THEME — final readability pass: text contrast, not layout or motion */
+html[data-theme="light"] .nav a,
+html[data-theme="light"] .catalog-nav a,
+html[data-theme="light"] .top-actions a,
+html[data-theme="light"] .clickai-mobile-nav a{
+  color:#302b26!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .clickai-theme-toggle,
+html[data-theme="light"] .clickai-theme-toggle span{
+  color:#302b26!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .button-ghost,
+html[data-theme="light"] a.button-ghost{
+  color:#302b26!important;
+  border-color:#9c9184!important;
+  background:#fff!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .section-kicker,
+html[data-theme="light"] .kicker,
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .hero-note,
+html[data-theme="light"] .proof-label{
+  color:#5b5147!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .hero-copy,
+html[data-theme="light"] .lead,
+html[data-theme="light"] .section-intro,
+html[data-theme="light"] .statement-text p,
+html[data-theme="light"] .intro p,
+html[data-theme="light"] .simple-card p,
+html[data-theme="light"] .principle p,
+html[data-theme="light"] .phase p,
+html[data-theme="light"] .direction p,
+html[data-theme="light"] .service p,
+html[data-theme="light"] .how p,
+html[data-theme="light"] .card p,
+html[data-theme="light"] .card li,
+html[data-theme="light"] .price,
+html[data-theme="light"] .result{
+  color:#49433c!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .proof-row,
+html[data-theme="light"] .proof-row span{
+  color:#514a42!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .proof-row strong{
+  color:#171717!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .proof-art .proof-label{
+  color:#4f463d!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .proof-art .proof-line{
+  border-color:#c9c0b5!important;
+  background:#c9c0b5!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .proof-copy .section-kicker{
+  color:#9e4318!important;
+}
+html[data-theme="light"] .directions .section-kicker,
+html[data-theme="light"] .direction .num{
+  color:#ffad7a!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .direction p,
+html[data-theme="light"] .phase p{
+  color:#514a42!important;
+}
+html[data-theme="light"] .cta p{
+  color:#e4ded5!important;
+  opacity:1!important;
+}
+html[data-theme="light"] footer,
+html[data-theme="light"] footer p,
+html[data-theme="light"] footer a,
+html[data-theme="light"] .footer-inner,
+html[data-theme="light"] .footer-inner small{
+  color:#d5cec4!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .footer-brand{color:#fff!important}
+html[data-theme="light"] .hero-stacked .business-core-label{
+  color:#171717!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)!important;
+}
+html[data-theme="light"] .hero-stacked .ai-node{
+  background:linear-gradient(135deg,rgba(48,48,48,.98),rgba(23,23,23,.96))!important;
+  border-color:rgba(196,83,34,.78)!important;
+}
+html[data-theme="light"] .hero-stacked .ai-node span,
+html[data-theme="light"] .hero-stacked .ai-node b{
+  color:#fff!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .hero-stacked .ai-orbit-a{
+  border-color:rgba(174,76,29,.72)!important;
+  box-shadow:0 0 92px rgba(255,118,46,.22),inset 0 0 76px rgba(255,118,46,.12)!important;
+}
+html[data-theme="light"] .hero-stacked .ai-orbit-b{
+  border-color:rgba(48,48,48,.38)!important;
+}
+html[data-theme="light"] .hero-stacked .ai-grid{
+  opacity:.48!important;
+}
+html[data-theme="light"] #situations .clickai-card p,
+html[data-theme="light"] #outcomes .clickai-card p,
+html[data-theme="light"] #availability .clickai-card p,
+html[data-theme="light"] #availability .clickai-card li{
+  color:#49433c!important;
+  opacity:1!important;
+}
+html[data-theme="light"] #situations .section-kicker,
+html[data-theme="light"] #outcomes .section-kicker,
+html[data-theme="light"] #availability .section-kicker{
+  color:#9e4318!important;
+  opacity:1!important;
+}
+html[data-theme="light"] #availability .clickai-card small,
+html[data-theme="light"] #availability .clickai-card .card-link{
+  color:#963d14!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .head-copy small,
+html[data-theme="light"] body:has(.chat-head) .progress-meta,
+html[data-theme="light"] body:has(.chat-head) .hint,
+html[data-theme="light"] body:has(.chat-head) .note{
+  color:#514a42!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .sender{
+  color:#963d14!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .status{
+  color:#171717!important;
+  background:#f4a16e!important;
+}
+html[data-theme="light"] body:has(.chat-head) .report-intro{
+  color:#514a42!important;
+}
+html[data-theme="light"] body:has(.chat-head) .report-part h3{
+  color:#963d14!important;
+}
+html[data-theme="light"] body:has(.chat-head) .shell:before{
+  color:#403a33!important;
+}
