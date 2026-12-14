@@ -43,4 +43,64 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true });
   else mount();
+
+  // Hybrid homepage refinement. The approved sphere markup and animation are not modified.
+  const refineHome = () => {
+    const hero=document.querySelector("main > .hero.hero-stacked");
+    if(!hero || document.querySelector("#situations")) return;
+    const css=document.createElement("style");
+    css.textContent=`
+      .clickai-grid{display:grid;gap:14px;margin-top:36px}
+      #situations .clickai-grid,#outcomes .clickai-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      #availability .clickai-grid{grid-template-columns:1fr 1fr}
+      .clickai-card{padding:22px;border:1px solid #3a3937;border-radius:9px;background:linear-gradient(145deg,#242321,#1b1b1b);min-width:0}
+      a.clickai-card{display:flex;flex-direction:column;text-decoration:none;min-height:185px;transition:.2s}
+      a.clickai-card:hover{transform:translateY(-3px);border-color:#a45b37}
+      .clickai-card small{color:#FF762E;font-size:10px;font-weight:750;letter-spacing:.14em}
+      .clickai-card h3{font-size:19px;line-height:1.2;margin:15px 0 9px}
+      .clickai-card p,.clickai-card li{font-size:13px;line-height:1.65;color:#b8b2aa;margin:0}
+      .clickai-card .card-link{margin-top:auto;padding-top:16px;color:#FF762E;font-size:12px;font-weight:700}
+      .clickai-card ul{padding-left:17px;margin:12px 0 0}.clickai-card li+li{margin-top:7px}
+      .clickai-card.live{border-top:2px solid #FF762E}.clickai-card.roadmap{border-top:2px solid #77716a}
+      html[data-theme="light"] .clickai-card{background:#fff;border-color:#ded9d1}
+      html[data-theme="light"] .clickai-card p,html[data-theme="light"] .clickai-card li{color:#5d5851}
+      @media(max-width:900px){#situations .clickai-grid,#outcomes .clickai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:620px){#situations .clickai-grid,#outcomes .clickai-grid,#availability .clickai-grid{grid-template-columns:1fr}a.clickai-card{min-height:0}}
+    `;
+    document.head.appendChild(css);
+    hero.insertAdjacentHTML("afterend",`
+      <section class="section" id="situations"><div class="shell">
+        <div class="section-kicker">С чего начинается анализ</div><h2>Узнаёте ситуацию в своём бизнесе?</h2>
+        <p class="section-intro">Необязательно заранее знать, какой анализ нужен. Достаточно обозначить вопрос, который хочется решить.</p>
+        <div class="clickai-grid">
+          <a class="clickai-card" href="/CLICKAI/services/#services"><small>01 / ПРОДАЖИ</small><h3>Клиентов меньше, чем хотелось бы</h3><p>Нужно понять, где теряется интерес, обращение или сделка.</p><span class="card-link">Посмотреть направления ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/analysis/competitors/"><small>02 / КОНКУРЕНТЫ</small><h3>Другие компании растут быстрее</h3><p>Хочется разобраться в их предложениях, ценах и позиционировании.</p><span class="card-link">Открыть демо анализа ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#packages"><small>03 / ЭФФЕКТИВНОСТЬ</small><h3>Много работы, но мало ясности</h3><p>Нужно увидеть общую картину, ограничения и возможные потери.</p><span class="card-link">Посмотреть пакеты ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#packages"><small>04 / РАЗВИТИЕ</small><h3>Хочу понять, куда расти дальше</h3><p>Нужна оценка возможностей, рисков и приоритетов.</p><span class="card-link">Выбрать формат анализа ↗</span></a>
+        </div></div></section>`);
+    const about=document.querySelector("#about");
+    if(about){const t=about.querySelector(".statement-text");if(t)t.innerHTML='<h2>Сначала понять ситуацию. Затем выбирать действия.</h2><p>КЛИКАЙ AI помогает владельцам и руководителям рассматривать бизнес целиком: продукты, клиентов, продажи, процессы, рынок и конкурентов — не по отдельности, а в связи друг с другом.</p><p>В основе подхода — аналитическая методология, профессиональная работа с информацией и технологии там, где они действительно полезны. Каждый вывод должен иметь понятное основание, а неизвестное нельзя выдавать за факт.</p>';const b=about.querySelector(".statement-big");if(b)b.innerHTML='Не набор случайных советов. <span>Понимание того, что происходит и почему.</span>';}
+    const simple=document.querySelector("#simple");
+    if(simple){simple.id="outcomes";simple.innerHTML=`<div class="shell"><div class="section-kicker">Что даёт аналитика</div><h2>Не просто отчёт. Основа для следующего решения.</h2><p class="section-intro">Результат помогает отделить известное от предположений и увидеть, что стоит проверить или сделать дальше.</p><div class="clickai-grid">
+      <article class="clickai-card"><small>01 / ФАКТЫ</small><h3>Что подтверждено</h3><p>Исходные сведения, показатели и данные, на которые можно опереться.</p></article>
+      <article class="clickai-card"><small>02 / НАБЛЮДЕНИЯ</small><h3>Что удалось заметить</h3><p>Связи, закономерности, сильные стороны и возможные ограничения.</p></article>
+      <article class="clickai-card"><small>03 / ГИПОТЕЗЫ</small><h3>Что ещё проверить</h3><p>Предположения, пробелы в информации и вопросы без подтверждённого ответа.</p></article>
+      <article class="clickai-card"><small>04 / СЛЕДУЮЩИЕ ШАГИ</small><h3>Что рассмотреть</h3><p>Приоритетные направления действий с учётом задачи и доступных данных.</p></article>
+      </div><div class="plain-note"><strong>Принцип КЛИКАЙ AI:</strong> показывать основания выводов и честно обозначать ограничения.</div></div>`;}
+    const directions=document.querySelector("#directions");
+    if(directions){const p=directions.querySelector(".section-intro");if(p)p.textContent="Сейчас можно заказать аналитическую работу по согласованной задаче и попробовать демонстрационный модуль анализа одного конкурента. Другие цифровые модули находятся в разработке.";
+      directions.insertAdjacentHTML("afterend",`<section class="section" id="availability"><div class="shell"><div class="section-kicker">Прозрачно о возможностях</div><h2>Что доступно сейчас — и что развивается.</h2><p class="section-intro">Мы не выдаём планы развития за уже работающие функции. Ниже — состояние проекта на текущем этапе.</p><div class="clickai-grid">
+      <article class="clickai-card live"><small>ДОСТУПНО СЕЙЧАС</small><h3>Можно начать работу</h3><ul><li>Обсудить задачу и определить формат аналитики.</li><li>Заказать отдельную услугу или согласовать пакет.</li><li>Пройти демо анализа одного конкурента с ручным вводом сведений.</li><li>Получить структурированную сводку в рамках выбранного формата.</li></ul></article>
+      <article class="clickai-card roadmap"><small>В РАЗРАБОТКЕ</small><h3>План развития системы</h3><ul><li>Автоматический сбор и проверка информации.</li><li>Подключение ИИ-помощника к аналитическим сценариям.</li><li>Дополнительные модули диагностики и анализа бизнеса.</li><li>Личные кабинеты и расширенные инструменты работы с результатами.</li></ul></article>
+      </div></div></section>`);}
+    const process=document.querySelector("#process");
+    if(process){const p=process.querySelector(".section-intro");if(p)p.textContent="Каждая работа начинается с постановки задачи и согласования исходных данных. В демонстрационном модуле сведения пока вносятся вручную; формат и источники для заказной аналитики определяются отдельно.";const ps=process.querySelectorAll(".phase p");if(ps[1])ps[1].textContent="Определяем, какие сведения нужны, что уже есть у компании и какие источники можно использовать в рамках задачи.";if(ps[2])ps[2].textContent="Отделяем подтверждённые сведения от наблюдений и гипотез, отмечаем ограничения и пробелы.";}
+    const demo=document.querySelector("#demo .proof-copy");if(demo){const ps=demo.querySelectorAll("p");if(ps[0])ps[0].textContent="Демо показывает логику последовательного сбора исходных сведений об одном конкуренте и формирования предварительной сводки.";if(ps[1])ps[1].textContent="Это прототип: ответы вносятся вручную и обрабатываются по заранее заданному сценарию. Модуль не посещает сайты, не проверяет факты автоматически и не использует подключённую нейросеть.";}
+    const cta=document.querySelector("main .cta");if(cta){const p=cta.querySelector("p");if(p)p.textContent="Расскажите о задаче — начнём с короткого знакомства, определим, какой анализ нужен, и согласуем его состав, сроки и стоимость.";const a=cta.querySelector("a.button");if(a){a.href="/CLICKAI/services/";a.textContent="Посмотреть услуги и пакеты ↗";}}
+    const copy=hero.querySelector(".hero-copy");if(copy)copy.textContent="КЛИКАЙ AI помогает владельцам и руководителям разобраться, что происходит в бизнесе, увидеть сильные и слабые стороны, оценить конкурентов и определить возможности роста. Отделяем подтверждённые данные от гипотез — чтобы решения опирались на понятную картину.";
+    const buttons=hero.querySelectorAll(".hero-actions a");if(buttons[0]){buttons[0].href="#situations";buttons[0].textContent="Найти решение своей задачи ↗";}if(buttons[1]){buttons[1].href="#process";buttons[1].textContent="Как мы работаем";}
+    const nav=document.querySelector(".header .nav .nav-cta");if(nav){nav.href="/CLICKAI/services/";nav.textContent="Выбрать формат анализа ↗";}
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refineHome,{once:true});else refineHome();
+
 })();
