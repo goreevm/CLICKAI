@@ -65,4 +65,4 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
-# Trigger preview refresh after redesign art direction v4 — restore two-column hero layout; preserve sphere sequence.
+# Trigger preview refresh after premium hero refinement — preserve V4 sphere sequence.
