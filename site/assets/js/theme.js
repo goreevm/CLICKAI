@@ -87,6 +87,41 @@
       html[data-theme="light"] .clickai-card p,html[data-theme="light"] .clickai-card li{color:#5d5851}
       @media(max-width:900px){#situations .clickai-grid,#outcomes .clickai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:620px){#situations .clickai-grid,#outcomes .clickai-grid,#availability .clickai-grid{grid-template-columns:1fr}a.clickai-card{min-height:0}}
+
+      /* Light theme correction: the situations block should join the light canvas. */
+      html[data-theme="light"] #situations.section{
+        background:
+          radial-gradient(ellipse at 92% 10%,rgba(255,118,46,.09),transparent 34%),
+          linear-gradient(135deg,#f0ede7 0%,#f8f6f2 54%,#f1eee8 100%) !important;
+        border-top:1px solid #ded8cf !important;
+        border-bottom:1px solid #ded8cf !important;
+      }
+      html[data-theme="light"] #situations .section-kicker{color:#b64e19}
+      html[data-theme="light"] #situations h2{color:#171717}
+      html[data-theme="light"] #situations .section-intro{color:#575149}
+      html[data-theme="light"] #situations .clickai-card{
+        background:linear-gradient(145deg,#fff,#f7f4ef) !important;
+        border-color:#ded8cf !important;
+        box-shadow:0 10px 28px rgba(38,32,25,.055),inset 0 1px 0 #fff;
+      }
+      html[data-theme="light"] #situations .clickai-card h3{color:#171717}
+      html[data-theme="light"] #situations .clickai-card p{color:#575149}
+      html[data-theme="light"] #situations .clickai-card .card-link{color:#a94718}
+      /* Increase light-field visibility only; all sphere keyframes and node sequencing stay intact. */
+      html[data-theme="light"] .hero-stacked .visual.ai-scene{
+        background:radial-gradient(ellipse at 50% 48%,rgba(255,118,46,.14),transparent 70%) !important;
+        filter:drop-shadow(0 28px 62px rgba(80,57,38,.16)) !important;
+      }
+      html[data-theme="light"] .hero-stacked .ai-orbit-a{
+        border-color:rgba(196,83,34,.62) !important;
+        box-shadow:0 0 92px rgba(255,118,46,.19),inset 0 0 76px rgba(255,118,46,.10) !important;
+      }
+      html[data-theme="light"] .hero-stacked .ai-orbit-b{
+        border-color:rgba(48,48,48,.28) !important;
+      }
+      html[data-theme="light"] .hero-stacked .ai-core{
+        filter:drop-shadow(0 0 34px rgba(255,118,46,.28)) !important;
+      }
     `;
     document.head.appendChild(css);
     hero.insertAdjacentHTML("afterend",`
