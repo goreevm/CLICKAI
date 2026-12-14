@@ -1,4 +1,4 @@
-/* КЛИКАЙ AI — persistent theme switcher */
+/* КЛИКАЙ AI — persistent theme switcher + shared full redesign layer */
 (() => {
   const key = "clickai-theme";
   const root = document.documentElement;
@@ -20,6 +20,13 @@
   };
   apply(theme);
   const mount = () => {
+    if (!document.querySelector('link[data-clickai-redesign]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/CLICKAI/assets/css/full-redesign.css";
+      link.dataset.clickaiRedesign = "true";
+      document.head.appendChild(link);
+    }
     if (document.querySelector(".clickai-theme-toggle")) return;
     const host = document.querySelector(".header .nav") || document.querySelector(".catalog-nav") || document.querySelector(".top-actions") || document.querySelector(".header") || document.querySelector(".top");
     if (!host) return;
