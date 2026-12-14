@@ -5,7 +5,7 @@ const path = require("node:path");
 async function saveScreenshot(page, name) {
   const dir = path.join("test-results", "screenshots");
   fs.mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: path.join(dir, name), fullPage: true, animations: "disabled" });
+  await page.screenshot({ path: path.join(dir, name), fullPage: false, animations: "disabled" });
 }
 
 test("homepage opens and presents the main navigation and business sphere", async ({ page }) => {
@@ -16,7 +16,7 @@ test("homepage opens and presents the main navigation and business sphere", asyn
   await expect(page).toHaveTitle(/КЛИКАЙ AI/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Понять");
   await expect(page.locator(".ai-scene")).toBeVisible();
-  await expect(page.locator(".nav a[href*='services/']")).toBeAttached();
+  await expect(page.locator('.nav a:not(.nav-cta)[href*="services/"]')).toBeAttached();
   await saveScreenshot(page, "homepage-desktop.png");
 
   expect(pageErrors, "JavaScript errors on homepage").toEqual([]);
@@ -79,6 +79,20 @@ test("mobile catalog navigation opens and reaches the packages section", async (
   await navigation.locator('a[href="#packages"]').click();
   await expect(page).toHaveURL(/#packages$/);
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+});
+
+test("tablet layout does not create horizontal page overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  for (const route of ["./", "services/", "analysis/competitors/"]) {
+    await page.goto(route);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(dimensions.viewport + 4);
+  }
+  await page.goto("./");
+  await saveScreenshot(page, "homepage-tablet.png");
 });
 
 test("competitor demo opens and its guided conversation can be started", async ({ page }) => {
