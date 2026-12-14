@@ -703,6 +703,42 @@ html[data-theme="light"] body:has(.chat-head) .composer{background:#fff!importan
 }
 
 
+
+/* HERO HEADLINE — главный смысловой акцент первого экрана */
+.hero-stacked .hero-intro h1.hero-headline{
+  display:block!important;
+  width:100%;
+  margin:0 auto 30px!important;
+  font-size:clamp(64px,8.4vw,112px)!important;
+  line-height:.94!important;
+  font-weight:900!important;
+  letter-spacing:-.085em!important;
+  color:#F5F3EF!important;
+  text-wrap:balance;
+  text-shadow:0 8px 34px rgba(0,0,0,.42),0 0 42px rgba(255,118,46,.13);
+}
+.hero-stacked .hero-intro h1.hero-headline em{
+  display:inline-block;
+  color:#FF762E!important;
+  font-style:normal!important;
+  text-shadow:0 0 26px rgba(255,118,46,.28);
+}
+.hero-stacked .hero-intro h1.hero-headline:after{
+  content:"";
+  display:block;
+  width:clamp(90px,13vw,168px);
+  height:5px;
+  margin:22px auto 0;
+  border-radius:8px;
+  background:linear-gradient(90deg,#FF762E,rgba(255,118,46,.18));
+  box-shadow:0 0 22px rgba(255,118,46,.42);
+}
+html[data-theme="light"] .hero-stacked .hero-intro h1.hero-headline{color:#171717!important;text-shadow:0 8px 28px rgba(23,23,23,.08)}
+@media(max-width:620px){
+ .hero-stacked .hero-intro h1.hero-headline{font-size:clamp(52px,13.8vw,76px)!important;line-height:.98!important;margin-bottom:24px!important}
+ .hero-stacked .hero-intro h1.hero-headline:after{height:4px;margin-top:16px}
+}
+
 /* HERO FLOW V4 — сообщение первым, затем последовательное объединение в бизнес */
 main>.shell.hero.hero-stacked{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
