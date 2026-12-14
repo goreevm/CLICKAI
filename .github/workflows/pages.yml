@@ -6,7 +6,7 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
-  pull_request:
+  pull_request_target:
     branches: ["main"]
     types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
@@ -18,11 +18,11 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.ref == 'design/full-redesign-2026'
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.ref == 'design/full-redesign-2026'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -35,7 +35,7 @@ jobs:
           path: production
 
       - name: Checkout redesign branch for preview
-        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        if: github.event_name == 'pull_request_target' && github.event.action != 'closed'
         uses: actions/checkout@v4
         with:
           repository: goreevm/CLICKAI
