@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: goreevm/CLICKAI
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: preview-source
 
       - name: Assemble production site and isolated preview
