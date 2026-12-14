@@ -31,8 +31,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start local preview server
         run: |
-          mkdir -p preview-root/CLICKAI
-          ln -s "$GITHUB_WORKSPACE/site" preview-root/CLICKAI/site
+          mkdir -p preview-root
           # GitHub Pages serves this project under /CLICKAI/, so mirror that path locally.
           ln -s "$GITHUB_WORKSPACE/site" preview-root/CLICKAI
           python3 -m http.server 4173 --directory preview-root > /tmp/clickai-preview.log 2>&1 &
