@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="КЛИКАЙ AI — гибридная бизнес-аналитика, усиленная искусственным интеллектом и технологиями. Помогаем увидеть картину бизнеса и принимать решения на основе данных.">
+  <meta name="description" content="КЛИКАЙ AI — аналитика для владельцев и руководителей: разобраться в бизнесе, конкурентах и возможностях роста. Факты, наблюдения, гипотезы и следующие шаги.">
   <meta name="theme-color" content="#171717">
-  <title>КЛИКАЙ AI — бизнес-аналитика нового уровня</title>
+  <title>КЛИКАЙ AI — аналитика для решений в бизнесе</title>
   <style>
     :root{--black:#171717;--charcoal:#303030;--orange:#FF762E;--paper:#F5F3EF;--muted:#aaa69f;--line:#3a3937}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--paper);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
@@ -84,28 +84,38 @@
 <body>
   <header class="shell header">
     <a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a>
-    <nav class="nav" aria-label="Основная навигация">
+    <button class="clickai-menu-toggle" type="button" aria-controls="clickai-site-navigation" aria-expanded="false">Меню ☰</button>
+    <nav class="nav clickai-mobile-nav" id="clickai-site-navigation" aria-label="Основная навигация">
       <a href="#about">О подходе</a><a href="#directions">Направления</a><a href="/CLICKAI/services/">Пакеты и услуги</a><a href="#process">Как работаем</a><a href="#demo">Демо</a>
       <a class="nav-cta" href="#demo">Посмотреть первый модуль ↗</a>
     </nav>
   </header>
   <main>
-    <section class="shell hero">
-      <div>
-        <div class="eyebrow">Бизнес-аналитика · ИИ · Технологии</div>
-        <h1>Увидеть главное.<br><em>Понять, что делать.</em></h1>
+    <section class="shell hero hero-stacked">
+      <div class="hero-intro">
+        <h1 class="hero-headline"><span>Понять,</span> <em>что делать.</em></h1>
         <p class="hero-copy">КЛИКАЙ AI — проект аналитических инструментов для владельцев и руководителей. Его задача — помочь увидеть картину бизнеса, разобраться в конкурентах и возможностях роста, отделить подтверждённые данные от гипотез и понять, какие решения стоит рассмотреть.</p>
         <div class="hero-actions"><a class="button" href="#directions">Изучить возможности ↗</a><a class="button-ghost" href="#about">Как мы работаем</a></div>
         <div class="hero-note">НЕ ИИ РАДИ ИИ. ТЕХНОЛОГИИ РАДИ ПОНЯТНОГО РЕЗУЛЬТАТА.</div>
       </div>
-      <div class="visual" aria-label="Иллюстрация аналитической панели">
-        <div class="orbit"></div>
-        <div class="dash">
-          <div class="dash-top"><span>CLICKAI / BUSINESS INTELLIGENCE</span><span class="live">● ANALYTICS VIEW</span></div>
-          <div class="dash-title">Панель бизнес-анализа</div><div class="dash-sub">Концептуальная визуализация · не реальные показатели</div>
-          <div class="metric-row"><div class="metric"><b>01</b><small>ДАННЫЕ</small></div><div class="metric"><b>02</b><small>ИНСАЙТЫ</small></div><div class="metric"><b>03</b><small>РЕШЕНИЯ</small></div></div>
-          <div class="bars"><i style="height:34%"></i><i style="height:51%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:94%"></i></div>
-          <div class="dash-foot"><span>АНАЛИЗ → СТРУКТУРА → ВЫВОДЫ</span><span>CLICKAI</span></div>
+      <div class="visual ai-scene" aria-label="Последовательность объединения контекста, данных, инсайтов и решений в целостную картину вашего бизнеса">
+        <div class="ai-grid" aria-hidden="true"></div>
+        <div class="ai-orbit ai-orbit-a" aria-hidden="true"></div>
+        <div class="ai-orbit ai-orbit-b" aria-hidden="true"></div>
+        <div class="ai-core" aria-hidden="true">
+          <div class="core-halo"></div><div class="core-ring"></div>
+          <div class="core-symbol"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="core-center">AI</div>
+          <div class="business-core-label">ВАШ<br>БИЗНЕС</div>
+        </div>
+        <div class="ai-node node-context"><i></i><span>КОНТЕКСТ</span><b>01</b></div>
+        <div class="ai-node node-data"><i></i><span>ДАННЫЕ</span><b>02</b></div>
+        <div class="ai-node node-insight"><i></i><span>ИНСАЙТЫ</span><b>03</b></div>
+        <div class="ai-node node-action"><i></i><span>РЕШЕНИЯ</span><b>04</b></div>
+        <div class="ai-glass-card">
+          <div class="glass-top"><span class="signal"></span> СИСТЕМА АНАЛИЗА <span class="glass-code">CLICKAI / 01</span></div>
+          <div class="glass-title">От информации<br>к ясности.</div>
+          <div class="glass-flow"><span>СБОР</span><i></i><span>АНАЛИЗ</span><i></i><span>ВЫВОД</span></div>
         </div>
       </div>
     </section>
@@ -194,10 +204,10 @@
       </div>
     </section>
     <section class="cta">
-      <div class="shell cta-inner"><div><div class="section-kicker">КЛИКАЙ AI</div><h2>Начните с понятного шага.<br>Разберитесь в своей задаче.</h2><p>Начать можно с демонстрационного модуля анализа конкурентов: он покажет логику сбора исходных данных и формирования структурированного отчёта.</p></div><a class="button" href="/CLICKAI/analysis/competitors/">Открыть демо ↗</a></div>
+      <div class="shell cta-inner"><div><div class="section-kicker">КЛИКАЙ AI</div><h2>Начните с понятного шага.<br>Разберитесь в своей задаче.</h2><p>Опишите, что происходит в бизнесе и что хотите понять. Следующий шаг — определить подходящий формат, состав работы, сроки и стоимость до её начала.</p></div><a class="button" href="/CLICKAI/services/#order">Как начать работу ↗</a></div>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><div class="footer-brand">КЛИКАЙ <span>AI</span></div><div>Гибридная бизнес-аналитика, усиленная ИИ и технологиями.</div><nav class="site-footer-nav" aria-label="Разделы сайта"><a href="/CLICKAI/">Главная</a><a href="/CLICKAI/services/">Пакеты и услуги</a><a href="/CLICKAI/analysis/competitors/">Демо анализа конкурентов</a></nav><div>© КЛИКАЙ AI · Демонстрационная версия сайта</div></div></footer>
+  <footer><div class="shell footer-inner"><div class="footer-brand">КЛИКАЙ <span>AI</span></div><div>Аналитика для владельцев и руководителей: факты, гипотезы и решения.</div><nav class="site-footer-nav" aria-label="Разделы сайта"><a href="/CLICKAI/">Главная</a><a href="/CLICKAI/services/">Пакеты и услуги</a><a href="/CLICKAI/analysis/competitors/">Демо анализа конкурентов</a></nav><div>© КЛИКАЙ AI · Демонстрационная версия сайта</div></div></footer>
   <script src="/CLICKAI/assets/js/theme.js" defer></script>
 </body>
 </html>
