@@ -39,6 +39,28 @@
       try { localStorage.setItem(key, next); } catch (_) {}
     });
     host.appendChild(button);
+    const header = host.closest(".header, .top") || host.parentElement;
+    if (header && !header.querySelector(".clickai-menu-toggle")) {
+      host.classList.add("clickai-mobile-nav");
+      if (!host.id) host.id = "clickai-site-navigation";
+      const menu = document.createElement("button");
+      menu.type = "button";
+      menu.className = "clickai-menu-toggle";
+      menu.setAttribute("aria-controls", host.id);
+      menu.setAttribute("aria-expanded", "false");
+      menu.textContent = "Меню ☰";
+      menu.addEventListener("click", () => {
+        const open = host.classList.toggle("is-open");
+        menu.setAttribute("aria-expanded", String(open));
+        menu.textContent = open ? "Закрыть ×" : "Меню ☰";
+      });
+      host.parentElement.insertBefore(menu, host);
+      host.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        host.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Меню ☰";
+      }));
+    }
     apply(root.dataset.theme || theme);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true });
@@ -79,10 +101,10 @@
         <div class="section-kicker">С чего начинается анализ</div><h2>Узнаёте ситуацию в своём бизнесе?</h2>
         <p class="section-intro">Необязательно заранее знать, какой анализ нужен. Достаточно обозначить вопрос, который хочется решить.</p>
         <div class="clickai-grid">
-          <a class="clickai-card" href="/CLICKAI/services/#services"><small>01 / ПРОДАЖИ</small><h3>Клиентов меньше, чем хотелось бы</h3><p>Нужно понять, где теряется интерес, обращение или сделка.</p><span class="card-link">Посмотреть направления ↗</span></a>
-          <a class="clickai-card" href="/CLICKAI/analysis/competitors/"><small>02 / КОНКУРЕНТЫ</small><h3>Другие компании растут быстрее</h3><p>Хочется разобраться в их предложениях, ценах и позиционировании.</p><span class="card-link">Открыть демо анализа ↗</span></a>
-          <a class="clickai-card" href="/CLICKAI/services/#packages"><small>03 / ЭФФЕКТИВНОСТЬ</small><h3>Много работы, но мало ясности</h3><p>Нужно увидеть общую картину, ограничения и возможные потери.</p><span class="card-link">Посмотреть пакеты ↗</span></a>
-          <a class="clickai-card" href="/CLICKAI/services/#packages"><small>04 / РАЗВИТИЕ</small><h3>Хочу понять, куда расти дальше</h3><p>Нужна оценка возможностей, рисков и приоритетов.</p><span class="card-link">Выбрать формат анализа ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#service-sales"><small>01 / ПРОДАЖИ</small><h3>Клиентов меньше, чем хотелось бы</h3><p>Нужно понять, где теряется интерес, обращение или сделка.</p><span class="card-link">Посмотреть направления ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#service-competitors"><small>02 / КОНКУРЕНТЫ</small><h3>Другие компании растут быстрее</h3><p>Хочется разобраться в их предложениях, ценах и позиционировании.</p><span class="card-link">Открыть демо анализа ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#service-processes"><small>03 / ЭФФЕКТИВНОСТЬ</small><h3>Много работы, но мало ясности</h3><p>Нужно увидеть общую картину, ограничения и возможные потери.</p><span class="card-link">Посмотреть пакеты ↗</span></a>
+          <a class="clickai-card" href="/CLICKAI/services/#service-growth"><small>04 / РАЗВИТИЕ</small><h3>Хочу понять, куда расти дальше</h3><p>Нужна оценка возможностей, рисков и приоритетов.</p><span class="card-link">Выбрать формат анализа ↗</span></a>
         </div></div></section>`);
     const about=document.querySelector("#about");
     if(about){const t=about.querySelector(".statement-text");if(t)t.innerHTML='<h2>Сначала понять ситуацию. Затем выбирать действия.</h2><p>КЛИКАЙ AI помогает владельцам и руководителям рассматривать бизнес целиком: продукты, клиентов, продажи, процессы, рынок и конкурентов — не по отдельности, а в связи друг с другом.</p><p>В основе подхода — аналитическая методология, профессиональная работа с информацией и технологии там, где они действительно полезны. Каждый вывод должен иметь понятное основание, а неизвестное нельзя выдавать за факт.</p>';const b=about.querySelector(".statement-big");if(b)b.innerHTML='Не набор случайных советов. <span>Понимание того, что происходит и почему.</span>';}
@@ -136,7 +158,7 @@
           <div class="principle"><h3>Согласованный результат</h3><p>До начала платной работы определяем состав, формат, сроки и стоимость. Дополнительная экспертная проверка или внедрение согласуются отдельно.</p></div>
         </div></div>`;
     }
-    const finalCta=document.querySelector("main .finalCta");
+    const finalCta=document.querySelector("main .cta");
     if(finalCta){const h=finalCta.querySelector("h2");if(h)h.innerHTML="Начните с задачи.<br>Формат определим вместе.";const p=finalCta.querySelector("p");if(p)p.textContent="Опишите, что происходит в бизнесе и что хотите понять. Следующий шаг — определить подходящий формат, состав работы, сроки и стоимость до её начала.";const a=finalCta.querySelector("a.button");if(a){a.href="/CLICKAI/services/#order";a.textContent="Как начать работу ↗";}}
 
   };
