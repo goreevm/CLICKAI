@@ -864,3 +864,94 @@ html[data-theme="light"] .hero-stacked .business-core-label{color:#171717;text-s
  .hero-stacked .business-core-label{opacity:1!important}
  .hero-stacked .ai-glass-card{opacity:1!important;transform:translateX(-50%)!important}
 }
+
+
+/* HERO TWO-COLUMN — текст слева, AI-сфера справа; V4 animation keyframes untouched */
+@media(min-width:901px){
+  main>.shell.hero.hero-stacked{
+    display:grid!important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    align-items:center!important;
+    column-gap:clamp(24px,3.2vw,58px)!important;
+    row-gap:0!important;
+    min-height:760px!important;
+    padding:112px clamp(28px,5vw,76px) 76px!important;
+    overflow:hidden!important;
+  }
+  .hero-stacked .hero-intro{
+    width:100%!important;
+    max-width:650px!important;
+    margin:0!important;
+    text-align:left!important;
+    justify-self:start!important;
+    align-self:center!important;
+  }
+  .hero-stacked .hero-intro .eyebrow{justify-content:flex-start!important}
+  .hero-stacked .hero-intro h1.hero-headline{
+    max-width:650px!important;
+    font-size:clamp(60px,5.3vw,82px)!important;
+    line-height:.98!important;
+    letter-spacing:-.075em!important;
+    margin:0 0 28px!important;
+    text-align:left!important;
+  }
+  .hero-stacked .hero-intro h1.hero-headline:after{
+    margin:24px 0 0!important;
+    width:132px!important;
+  }
+  .hero-stacked .hero-intro .hero-copy{
+    max-width:590px!important;
+    margin:0 0 27px!important;
+    font-size:clamp(15px,1.18vw,17px)!important;
+    line-height:1.72!important;
+    text-align:left!important;
+  }
+  .hero-stacked .hero-intro .hero-actions{justify-content:flex-start!important}
+  .hero-stacked .hero-intro .hero-note{
+    max-width:540px;
+    margin:27px 0 0!important;
+    text-align:left!important;
+    line-height:1.65!important;
+    letter-spacing:.13em!important;
+  }
+  .hero-stacked .visual.ai-scene{
+    width:100%!important;
+    min-width:0!important;
+    height:660px!important;
+    min-height:660px!important;
+    margin:0!important;
+    justify-self:stretch!important;
+    align-self:center!important;
+    flex:none!important;
+    overflow:visible!important;
+  }
+  .hero-stacked .ai-grid{inset:2% 0 8%!important}
+  .hero-stacked .ai-orbit-a{width:min(38vw,490px)!important;height:min(38vw,490px)!important;top:43%!important}
+  .hero-stacked .ai-orbit-b{width:min(30vw,380px)!important;height:min(43vw,550px)!important;top:43%!important}
+  .hero-stacked .ai-core{width:230px!important;height:230px!important;top:43%!important}
+  .hero-stacked .ai-node{top:43%!important;font-size:10px!important}
+  .hero-stacked .node-context{--sx:-205px;--sy:-112px}
+  .hero-stacked .node-data{--sx:205px;--sy:-112px}
+  .hero-stacked .node-insight{--sx:-205px;--sy:112px}
+  .hero-stacked .node-action{--sx:205px;--sy:112px}
+  .hero-stacked .ai-glass-card{width:min(88%,440px)!important;bottom:0!important}
+  main>.shell.hero.hero-stacked:after{
+    width:60%!important;height:100%!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;
+    border-top:0!important;border-left:1px solid rgba(255,118,46,.12)!important;
+    background:radial-gradient(ellipse at 50% 46%,rgba(255,118,46,.13),transparent 62%)!important;
+  }
+}
+@media(min-width:901px) and (max-width:1120px){
+  main>.shell.hero.hero-stacked{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;padding-left:28px!important;padding-right:28px!important;column-gap:18px!important}
+  .hero-stacked .hero-intro h1.hero-headline{font-size:clamp(56px,5.4vw,68px)!important}
+  .hero-stacked .visual.ai-scene{transform:scale(.92);transform-origin:center}
+  .hero-stacked .node-context{--sx:-175px}
+  .hero-stacked .node-data{--sx:175px}
+  .hero-stacked .node-insight{--sx:-175px}
+  .hero-stacked .node-action{--sx:175px}
+}
+@media(max-width:900px){
+  main>.shell.hero.hero-stacked{display:flex!important;flex-direction:column!important}
+  .hero-stacked .hero-intro{text-align:center!important;margin:0 auto 12px!important}
+  .hero-stacked .hero-intro h1.hero-headline:after{margin-left:auto!important;margin-right:auto!important}
+}
