@@ -1488,3 +1488,35 @@ html[data-theme="light"] body:has(.chat-head) .report-part h3{
 html[data-theme="light"] body:has(.chat-head) .shell:before{
   color:#403a33!important;
 }
+
+
+/* Competitor demo — strengthen secondary copy in the light theme */
+html[data-theme="light"] body:has(.chat-head) .composer textarea::placeholder{
+  color:#62594f!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .shell:before{
+  color:#302b26!important;
+  opacity:1!important;
+  font-weight:600!important;
+}
+html[data-theme="light"] body:has(.chat-head) .shell:after{
+  color:#963d14!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .report-intro,
+html[data-theme="light"] body:has(.chat-head) .report-part p{
+  color:#49433c!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .report-part h3{
+  color:#963d14!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .site-footer-nav a{
+  color:#302b26!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .site-footer-nav a:hover{
+  color:#963d14!important;
+}
