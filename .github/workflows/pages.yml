@@ -2,7 +2,7 @@ name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "design/full-redesign-2026"]
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
@@ -35,7 +35,7 @@ jobs:
           path: production
 
       - name: Checkout redesign branch for preview
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed'
+        if: (github.event_name == 'pull_request_target' && github.event.action != 'closed') || github.ref_name == 'design/full-redesign-2026'
         uses: actions/checkout@v4
         with:
           repository: goreevm/CLICKAI
@@ -46,10 +46,11 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_ACTION: ${{ github.event.action }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           mkdir -p site
           cp -R production/site/. site/
-          if [ "$EVENT_NAME" = "pull_request_target" ] && [ "$PR_ACTION" != "closed" ]; then
+          if { [ "$EVENT_NAME" = "pull_request_target" ] && [ "$PR_ACTION" != "closed" ]; } || [ "$REF_NAME" = "design/full-redesign-2026" ]; then
             mkdir -p site/preview
             cp -R preview-source/site/. site/preview/
             find site/preview -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec sed -i 's|/CLICKAI/|/CLICKAI/preview/|g' {} +
