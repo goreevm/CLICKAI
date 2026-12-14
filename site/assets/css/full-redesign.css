@@ -1106,3 +1106,21 @@ html[data-theme="light"] .hero-stacked .visual.ai-scene:after{
   .hero-stacked .hero-intro .eyebrow{font-size:8px!important;letter-spacing:.16em!important}
   .hero-stacked .hero-intro .hero-actions .button{box-shadow:0 8px 24px rgba(255,118,46,.16)!important}
 }
+
+
+/* Mobile navigation and clear service next steps — hero animation untouched */
+.clickai-menu-toggle{display:none}
+.service-action{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);color:#ff9a65;text-decoration:none;font-size:12px;font-weight:750}
+.service-action:hover{color:#FF762E}
+html[data-theme="light"] .service-action{color:#a94c1c;border-color:#e4ded5}
+@media(max-width:760px){
+  .header,.top{position:relative;z-index:100}
+  .clickai-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;margin-left:auto;border:1px solid rgba(255,118,46,.42);border-radius:5px;background:rgba(255,118,46,.08);color:inherit;font:700 12px/1.2 inherit;cursor:pointer}
+  .header .clickai-mobile-nav,.top .clickai-mobile-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:120!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:10px 18px 16px!important;background:#202020!important;border:1px solid rgba(255,118,46,.22)!important;box-shadow:0 18px 35px rgba(0,0,0,.35)!important}
+  .header .clickai-mobile-nav.is-open,.top .clickai-mobile-nav.is-open{display:flex!important}
+  .clickai-mobile-nav a{display:flex!important;align-items:center;min-height:43px;padding:10px 4px!important;border-bottom:1px solid rgba(255,255,255,.09);font-size:13px!important}
+  .clickai-mobile-nav .nav-cta,.clickai-mobile-nav .back{justify-content:center;margin-top:9px;padding:12px 14px!important}
+  .clickai-mobile-nav .clickai-theme-toggle{align-self:flex-start;margin-top:10px}
+  html[data-theme="light"] .header .clickai-mobile-nav,html[data-theme="light"] .top .clickai-mobile-nav{background:#F5F3EF!important;border-color:#e2a27d!important}
+  html[data-theme="light"] .clickai-mobile-nav a{border-color:#e5dfd6}
+}
