@@ -136,8 +136,8 @@
           <div class="principle"><h3>Согласованный результат</h3><p>До начала платной работы определяем состав, формат, сроки и стоимость. Дополнительная экспертная проверка или внедрение согласуются отдельно.</p></div>
         </div></div>`;
     }
-    const cta=document.querySelector("main .cta");
-    if(cta){const h=cta.querySelector("h2");if(h)h.innerHTML="Начните с задачи.<br>Формат определим вместе.";const p=cta.querySelector("p");if(p)p.textContent="Опишите, что происходит в бизнесе и что хотите понять. Следующий шаг — определить подходящий формат, состав работы, сроки и стоимость до её начала.";const a=cta.querySelector("a.button");if(a){a.href="/CLICKAI/services/#order";a.textContent="Как начать работу ↗";}}
+    const finalCta=document.querySelector("main .finalCta");
+    if(finalCta){const h=finalCta.querySelector("h2");if(h)h.innerHTML="Начните с задачи.<br>Формат определим вместе.";const p=finalCta.querySelector("p");if(p)p.textContent="Опишите, что происходит в бизнесе и что хотите понять. Следующий шаг — определить подходящий формат, состав работы, сроки и стоимость до её начала.";const a=finalCta.querySelector("a.button");if(a){a.href="/CLICKAI/services/#order";a.textContent="Как начать работу ↗";}}
 
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refineHome,{once:true});else refineHome();
