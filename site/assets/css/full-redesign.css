@@ -570,6 +570,7 @@ main>.shell.hero .button{background:#FF762E!important;color:#171717!important;bo
 main>.shell.hero .button-ghost{color:#F5F3EF!important;border:1px solid rgba(245,243,239,.26)!important;border-radius:4px!important}
 main>.shell.hero .hero-note{border-color:rgba(245,243,239,.18)!important;color:#aaa49b!important}
 main>.shell.hero .visual.ai-scene{min-height:610px!important;position:relative;isolation:isolate;overflow:visible}
+main>.shell.hero .visual.ai-scene:before,main>.shell.hero .visual.ai-scene:after{display:none!important}
 .ai-grid{position:absolute;inset:5% -5%;opacity:.25;background-image:linear-gradient(rgba(255,118,46,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,118,46,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,black,transparent 72%)}
 .ai-orbit{position:absolute;left:50%;top:43%;border:1px solid rgba(255,118,46,.34);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 .ai-orbit-a{width:500px;height:500px;box-shadow:0 0 65px rgba(255,118,46,.09),inset 0 0 65px rgba(255,118,46,.045);animation:orbitPulse 7s ease-in-out infinite}
