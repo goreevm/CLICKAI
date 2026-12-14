@@ -289,3 +289,233 @@ html[data-theme="light"] .clickai-theme-toggle{background:#fff;color:#171717;bor
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 /* Preview deployment refresh — isolated from production. */
+
+
+/* ART DIRECTION V2 — новая композиция, не косметическая полировка */
+:root{
+  --v2-ink:#171717;
+  --v2-paper:#F5F3EF;
+  --v2-orange:#FF762E;
+  --v2-rule:rgba(23,23,23,.18);
+}
+html,body{overflow-x:hidden}
+body{background:#171717!important;color:#F5F3EF}
+.header,.top{z-index:5}
+.header{max-width:1320px;margin:0 auto}
+.header:after,.top:after{width:150px!important;height:3px!important}
+.brand{font-size:21px!important;letter-spacing:.16em!important}
+.nav a,.catalog-nav a{font-size:10px!important;text-transform:uppercase;letter-spacing:.11em!important}
+.clickai-theme-toggle{min-height:40px;padding:0 13px!important;border:1px solid rgba(245,243,239,.28)!important;background:transparent!important;color:#F5F3EF!important}
+.clickai-theme-toggle:hover{background:#FF762E!important;color:#171717!important}
+
+/* Главная: светлая типографическая обложка и контрастная аналитическая сцена */
+main>.shell.hero{
+  width:100%;max-width:none;min-height:790px;margin:0;padding:105px max(6vw,calc((100vw - 1320px)/2)) 90px;
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:4vw;
+  background:#F5F3EF;color:#171717;position:relative;isolation:isolate;
+}
+main>.shell.hero:after{
+  content:"";position:absolute;z-index:-1;right:0;top:0;width:36%;height:100%;
+  background:#FF762E;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%);
+}
+main>.shell.hero:before{
+  content:"КЛИКАЙ AI   /   BUSINESS INTELLIGENCE";position:absolute;left:max(6vw,calc((100vw - 1320px)/2));top:38px;
+  color:#6b655d;font-size:9px;letter-spacing:.22em;font-weight:800;
+}
+main>.shell.hero>div:first-child{max-width:760px;padding-top:24px}
+main>.shell.hero .eyebrow{color:#8e421f;font-size:10px!important;letter-spacing:.2em!important}
+main>.shell.hero .eyebrow:before{width:48px;height:2px;background:#FF762E}
+main>.shell.hero h1{font-size:clamp(68px,8.7vw,132px)!important;line-height:.84!important;letter-spacing:-.085em!important;color:#171717;margin:34px 0 30px!important;max-width:850px}
+main>.shell.hero h1 em{color:#FF762E}
+main>.shell.hero .hero-copy{color:#514c45;font-size:16px;line-height:1.85;max-width:580px}
+main>.shell.hero .hero-note{color:#625c54;border-top:1px solid #d5cec4;padding-top:17px;font-size:9px;letter-spacing:.17em}
+main>.shell.hero .button{background:#171717!important;color:#F5F3EF!important;border:1px solid #171717!important;border-radius:0!important;padding:17px 23px!important}
+main>.shell.hero .button-ghost{color:#171717;border:1px solid #bcb4a9!important;border-radius:0!important;padding:15px 20px!important}
+main>.shell.hero .visual{min-height:560px;z-index:1}
+main>.shell.hero .visual:before{width:480px;height:480px;border:1px solid rgba(23,23,23,.22);box-shadow:none;background:transparent}
+main>.shell.hero .visual:after{width:360px;height:360px;border:1px solid rgba(23,23,23,.24)}
+main>.shell.hero .orbit{width:540px;height:230px;border-color:rgba(23,23,23,.45)}
+main>.shell.hero .orbit:after{background:#171717;box-shadow:none}
+main>.shell.hero .dash{width:min(100%,490px);padding:30px;background:#171717;color:#F5F3EF;border:1px solid #171717;border-radius:0!important;transform:rotate(-2deg);box-shadow:20px 24px 0 rgba(23,23,23,.12)}
+main>.shell.hero .dash-top{font-size:9px;letter-spacing:.16em}
+main>.shell.hero .dash-title{font-size:27px;letter-spacing:-.05em}
+main>.shell.hero .metric{background:#303030;border:1px solid #4a4640;border-radius:0}
+main>.shell.hero .metric b{font-size:29px}
+main>.shell.hero .bars i{border-radius:0;background:#FF762E}
+main>.shell.hero .live{color:#FF762E}
+
+/* Контентные секции становятся самостоятельными журнальными разворотами */
+main>.section{padding:110px 0!important;border-top:0!important;position:relative}
+main>.section .shell{max-width:1320px}
+main>.section:nth-of-type(2){background:#171717}
+main>.section:nth-of-type(3){background:#F5F3EF;color:#171717}
+main>.section:nth-of-type(3) .section-kicker{color:#9a471f}
+main>.section:nth-of-type(3) h2{color:#171717}
+main>.section:nth-of-type(3) .section-intro{color:#625c54}
+main>.section:nth-of-type(3) .simple-card{background:#fff;border:1px solid #d8d1c7!important;color:#171717;min-height:300px;padding:30px!important}
+main>.section:nth-of-type(3) .simple-card p{color:#625c54}
+main>.section:nth-of-type(3) .simple-card:first-child{background:#FF762E;color:#171717}
+main>.section:nth-of-type(3) .simple-card:first-child p,main>.section:nth-of-type(3) .simple-card:first-child span{color:#542b18}
+main>.section:nth-of-type(3) .plain-note{background:#e9e4dc;color:#39342e;border-color:#FF762E}
+main>.section:nth-of-type(3) .plain-note strong{color:#171717}
+main>.section:nth-of-type(4){background:#222;color:#F5F3EF}
+main>.section:nth-of-type(4) .directions{border-top:1px solid #555}
+main>.section:nth-of-type(4) .direction{padding:30px 18px;border-color:#555;grid-template-columns:70px minmax(230px,.8fr) 1.2fr 30px}
+main>.section:nth-of-type(4) .direction:hover{background:#FF762E;color:#171717;padding-left:28px}
+main>.section:nth-of-type(4) .direction:hover .num,main>.section:nth-of-type(4) .direction:hover p,main>.section:nth-of-type(4) .direction:hover .arrow{color:#171717}
+main>.section:nth-of-type(5){background:#F5F3EF;color:#171717}
+main>.section:nth-of-type(5) .section-kicker{color:#9a471f}
+main>.section:nth-of-type(5) h2{color:#171717}
+main>.section:nth-of-type(5) .section-intro{color:#625c54}
+main>.section:nth-of-type(5) .plain-note{background:#e9e4dc;color:#39342e}
+main>.section:nth-of-type(5) .button{background:#171717!important;color:#F5F3EF!important;border-radius:0!important}
+main>.section:nth-of-type(6){background:#303030}
+main>.section:nth-of-type(6) .process{border-color:#5a554e}
+main>.section:nth-of-type(6) .phase+.phase{border-color:#5a554e}
+main>.section:nth-of-type(6) .phase{padding:30px 22px 35px 0}
+main>.section:nth-of-type(6) .phase h3{font-size:23px}
+main>.section:nth-of-type(7){background:#F5F3EF;color:#171717}
+main>.section:nth-of-type(7) .section-kicker{color:#9a471f}
+main>.section:nth-of-type(7) h2,main>.section:nth-of-type(7) .proof-row strong{color:#171717}
+main>.section:nth-of-type(7) .proof-art{background:#171717;color:#F5F3EF;border:0;min-height:420px;padding:38px}
+main>.section:nth-of-type(7) .proof-copy p{color:#625c54}
+main>.section:nth-of-type(7) .proof-copy .button{background:#171717;color:#F5F3EF}
+main>.section:nth-of-type(8){background:#171717}
+main>.section:nth-of-type(8) .principle{padding:26px;border:1px solid #45413d;border-top:3px solid #FF762E;background:#202020}
+main>.cta{background:#FF762E!important;color:#171717!important;padding:100px 0!important}
+main>.cta .section-kicker{color:#542b18}
+main>.cta h2{color:#171717!important;font-size:clamp(42px,6vw,76px)!important;line-height:.95!important}
+main>.cta p{color:#542b18}
+main>.cta .button{background:#171717!important;color:#F5F3EF!important;border:0!important;border-radius:0!important}
+footer{background:#171717;padding:35px 0!important}
+.site-footer-nav{display:flex;gap:18px;flex-wrap:wrap}
+.site-footer-nav a{color:#aaa49b;text-decoration:none}
+.site-footer-nav a:hover{color:#FF762E}
+
+/* Каталог: асимметричная обложка, редакционная сетка и контрастные карточки */
+body:not(:has(.chat-head)) .wrap>.hero{
+  width:100%;max-width:none;margin:0;padding:100px max(5vw,calc((100vw - 1280px)/2)) 90px;
+  background:#F5F3EF;color:#171717;min-height:590px;position:relative;isolation:isolate;overflow:hidden;
+}
+body:not(:has(.chat-head)) .wrap>.hero:after{
+  content:"";position:absolute;right:-80px;top:-150px;width:590px;height:590px;border:1px solid rgba(255,118,46,.45);
+  border-radius:50%;box-shadow:0 0 0 45px rgba(255,118,46,.045),0 0 0 100px rgba(255,118,46,.035);z-index:-1;
+}
+body:not(:has(.chat-head)) .wrap>.hero:before{color:#8e421f!important;font-size:10px!important;letter-spacing:.22em!important}
+body:not(:has(.chat-head)) .wrap>.hero .kicker{color:#8e421f}
+body:not(:has(.chat-head)) .wrap>.hero h1{color:#171717!important;font-size:clamp(64px,9vw,118px)!important;line-height:.88!important;max-width:1050px;letter-spacing:-.08em!important}
+body:not(:has(.chat-head)) .wrap>.hero h1 em{color:#FF762E}
+body:not(:has(.chat-head)) .wrap>.hero .lead{color:#514c45;max-width:740px;font-size:16px;line-height:1.9}
+body:not(:has(.chat-head)) .wrap>.hero .note{background:#e9e4dc;color:#39342e;border:0;border-left:4px solid #FF762E;max-width:790px}
+body:not(:has(.chat-head)) .wrap>.section{padding:95px 0!important}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2){background:#171717;color:#F5F3EF}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3){background:#222;color:#F5F3EF}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4){background:#F5F3EF;color:#171717}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4) h2{color:#171717}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4) .intro{color:#625c54}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card{min-height:450px;border-radius:0!important;padding:35px!important}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(odd){background:#303030}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even){background:#FF762E;color:#171717;border-color:#FF762E}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even) p,
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even) ul,
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even) .result{color:#542b18}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even) .tag,
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(even) .price{color:#171717}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3) .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#555;border:1px solid #555}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3) .service{background:#303030;min-height:190px;padding:28px!important;border:0!important;border-radius:0!important}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3) .service:nth-child(3n+2){background:#FF762E;color:#171717}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3) .service:nth-child(3n+2) p{color:#542b18}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4) .how{background:#d8d1c7;border-color:#d8d1c7}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4) .how article{background:#fff;color:#171717;min-height:220px;padding:28px}
+body:not(:has(.chat-head)) .wrap>.section:nth-of-type(4) .how p{color:#625c54}
+body:not(:has(.chat-head)) .wrap>.cta{background:#FF762E!important;color:#171717!important;border:0!important;border-radius:0!important}
+body:not(:has(.chat-head)) .wrap>.cta h2{color:#171717!important}
+body:not(:has(.chat-head)) .wrap>.cta p{color:#542b18}
+
+/* Аналитический модуль: рабочая панель на всю ширину, а не узкий чат */
+body:has(.chat-head) .wrap{width:min(100% - 48px,1440px)!important;max-width:1440px!important}
+body:has(.chat-head) .intro{background:#F5F3EF;color:#171717;padding:60px 5vw!important;min-height:390px!important;border-left:10px solid #FF762E}
+body:has(.chat-head) .intro:before{color:#8e421f!important;left:5vw!important;top:28px!important}
+body:has(.chat-head) .intro:after{color:rgba(255,118,46,.16)!important;left:4vw!important;top:110px!important}
+body:has(.chat-head) .intro h1{color:#171717!important;font-size:clamp(60px,8vw,112px)!important;line-height:.88!important}
+body:has(.chat-head) .intro .lead{color:#514c45!important}
+body:has(.chat-head) .shell{grid-template-columns:minmax(0,1fr) 320px!important;background:#202020!important;border:1px solid #555!important}
+body:has(.chat-head) .shell:after{background:#FF762E!important;color:#171717!important;border-left:0!important;font-weight:850}
+body:has(.chat-head) .shell:before{color:#514c45!important}
+body:has(.chat-head) .chat-head{background:#303030}
+body:has(.chat-head) .avatar{background:#FF762E!important;color:#171717!important}
+body:has(.chat-head) .messages{background:#1b1b1b}
+body:has(.chat-head) .composer{background:#202020}
+body:has(.chat-head) .report{border-radius:0!important;box-shadow:16px 16px 0 rgba(255,118,46,.18)}
+body:has(.chat-head) .send{background:#FF762E!important;color:#171717!important}
+
+/* Светлая тема сохраняет композицию, но меняет всю рабочую поверхность */
+html[data-theme="light"] main>.shell.hero{background:#171717;color:#F5F3EF}
+html[data-theme="light"] main>.shell.hero:after{background:#303030}
+html[data-theme="light"] main>.shell.hero:before{color:#aaa49b}
+html[data-theme="light"] main>.shell.hero h1{color:#F5F3EF}
+html[data-theme="light"] main>.shell.hero .hero-copy{color:#c8c1b7}
+html[data-theme="light"] main>.shell.hero .hero-note{color:#aaa49b;border-color:#4b4640}
+html[data-theme="light"] main>.shell.hero .button{background:#FF762E!important;color:#171717!important}
+html[data-theme="light"] main>.shell.hero .button-ghost{color:#F5F3EF;border-color:#686158!important}
+html[data-theme="light"] main>.shell.hero .dash{background:#F5F3EF;color:#171717}
+html[data-theme="light"] main>.shell.hero .dash-top,html[data-theme="light"] main>.shell.hero .dash-sub,html[data-theme="light"] main>.shell.hero .dash-foot{color:#625c54}
+html[data-theme="light"] main>.shell.hero .metric{background:#e9e4dc;border-color:#d8d1c7}
+html[data-theme="light"] main>.shell.hero .metric b{color:#171717}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.hero{background:#171717;color:#F5F3EF}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.hero h1{color:#F5F3EF!important}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.hero .lead{color:#c8c1b7}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2),
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3){background:#F5F3EF;color:#171717}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(odd){background:#fff;color:#171717}
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(odd) p,
+html[data-theme="light"] body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card:nth-child(odd) ul{color:#625c54}
+html[data-theme="light"] body:has(.chat-head) .intro{background:#171717;color:#F5F3EF}
+html[data-theme="light"] body:has(.chat-head) .intro h1{color:#F5F3EF!important}
+html[data-theme="light"] body:has(.chat-head) .intro .lead{color:#c8c1b7!important}
+html[data-theme="light"] body:has(.chat-head) .shell{background:#F5F3EF!important}
+html[data-theme="light"] body:has(.chat-head) .chat-head,html[data-theme="light"] body:has(.chat-head) .composer{background:#fff}
+html[data-theme="light"] body:has(.chat-head) .messages{background:#f5f3ef}
+
+/* Адаптивная композиция */
+@media(max-width:900px){
+ main>.shell.hero{grid-template-columns:1fr!important;padding:95px 6vw 60px!important;min-height:0}
+ main>.shell.hero:after{width:100%;height:42%;top:auto;bottom:0;clip-path:none}
+ main>.shell.hero .visual{min-height:460px}
+ main>.section:nth-of-type(4) .direction{grid-template-columns:45px 1fr 25px!important}
+ main>.section:nth-of-type(4) .direction p{grid-column:2;grid-row:2}
+ body:not(:has(.chat-head)) .wrap>.hero{padding:80px 6vw 65px!important}
+}
+@media(max-width:650px){
+ main>.shell.hero{padding:82px 22px 42px!important}
+ main>.shell.hero h1{font-size:clamp(54px,15vw,82px)!important}
+ main>.shell.hero:before{left:22px;top:28px;font-size:8px}
+ main>.shell.hero .visual{min-height:340px}
+ main>.shell.hero .visual:before{width:300px;height:300px}
+ main>.shell.hero .visual:after{width:235px;height:235px}
+ main>.shell.hero .orbit{width:330px;height:150px}
+ main>.shell.hero .dash{padding:18px}
+ main>.section{padding:75px 0!important}
+ main>.section:nth-of-type(3) .simple-grid{grid-template-columns:1fr}
+ main>.section:nth-of-type(3) .simple-card{min-height:0!important}
+ main>.section:nth-of-type(4) .direction{padding:22px 8px!important}
+ main>.section:nth-of-type(5) .plain-note{margin-top:20px}
+ main>.section:nth-of-type(6) .process{grid-template-columns:1fr}
+ main>.section:nth-of-type(6) .phase,main>.section:nth-of-type(6) .phase+.phase{padding:22px 0;border-left:0;border-top:1px solid #5a554e}
+ main>.section:nth-of-type(6) .phase:first-child{border-top:0}
+ main>.section:nth-of-type(7) .proof{grid-template-columns:1fr}
+ main>.cta{padding:70px 22px!important}
+ body:not(:has(.chat-head)) .wrap>.hero{padding:75px 22px 55px!important}
+ body:not(:has(.chat-head)) .wrap>.hero h1{font-size:clamp(52px,15vw,78px)!important}
+ body:not(:has(.chat-head)) .wrap>.section{padding:70px 0!important}
+ body:not(:has(.chat-head)) .wrap>.section:nth-of-type(3) .service-grid{grid-template-columns:1fr 1fr}
+ body:not(:has(.chat-head)) .wrap>.section:nth-of-type(2) .card{min-height:0;padding:25px!important}
+ body:has(.chat-head) .wrap{width:calc(100% - 28px)!important}
+ body:has(.chat-head) .intro{padding:55px 20px 30px!important;min-height:0!important;border-left-width:5px}
+ body:has(.chat-head) .intro:before{left:20px!important;top:20px!important;font-size:8px}
+ body:has(.chat-head) .intro:after{left:auto!important;right:15px!important;top:55px!important;font-size:90px!important}
+ body:has(.chat-head) .intro h1{font-size:clamp(48px,13vw,68px)!important}
+ body:has(.chat-head) .shell{grid-template-columns:1fr!important}
+ body:has(.chat-head) .shell:before,body:has(.chat-head) .shell:after{display:none!important}
+ body:has(.chat-head) .messages{min-height:280px}
+}
