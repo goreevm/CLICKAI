@@ -287,3 +287,5 @@ html[data-theme="light"] .clickai-theme-toggle{background:#fff;color:#171717;bor
  body:has(.chat-head) .report{padding:20px 15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Preview deployment refresh — isolated from production. */
