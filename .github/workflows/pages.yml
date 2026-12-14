@@ -6,6 +6,9 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+  pull_request:
+    branches: ["main"]
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 permissions:
@@ -19,20 +22,48 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.ref == 'design/full-redesign-2026'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout production version
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+
+      - name: Checkout redesign branch for preview
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        uses: actions/checkout@v4
+        with:
+          repository: goreevm/CLICKAI
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: preview-source
+
+      - name: Assemble production site and isolated preview
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_ACTION: ${{ github.event.action }}
+        run: |
+          mkdir -p site
+          cp -R production/site/. site/
+          if [ "$EVENT_NAME" = "pull_request" ] && [ "$PR_ACTION" != "closed" ]; then
+            mkdir -p site/preview
+            cp -R preview-source/site/. site/preview/
+            find site/preview -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec sed -i 's|/CLICKAI/|/CLICKAI/preview/|g' {} +
+          fi
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./site"
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
