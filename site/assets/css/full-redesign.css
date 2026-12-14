@@ -1520,3 +1520,19 @@ html[data-theme="light"] body:has(.chat-head) .site-footer-nav a{
 html[data-theme="light"] body:has(.chat-head) .site-footer-nav a:hover{
   color:#963d14!important;
 }
+
+
+/* LIGHT THEME — improve demo chips and status contrast; layout and hero animation untouched */
+html[data-theme="light"] body:has(.chat-head) .info-chip{
+  color:#302b26!important;
+  background:#e9e2d8!important;
+  border-color:#b7aa9a!important;
+  opacity:1!important;
+}
+html[data-theme="light"] body:has(.chat-head) .status{
+  color:#171717!important;
+  background:#f4a16e!important;
+  border:1px solid #b94a16!important;
+  opacity:1!important;
+  font-weight:800!important;
+}
