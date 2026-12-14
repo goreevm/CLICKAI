@@ -1,0 +1,82 @@
+name: CLICKAI browser checks
+
+on:
+  push:
+    branches:
+      - "qa/playwright-setup-2026"
+      - "design/full-redesign-2026"
+    paths:
+      - "tests/**"
+      - "playwright.config.js"
+      - "package.json"
+      - ".github/workflows/playwright.yml"
+      - "site/**"
+  pull_request:
+    branches:
+      - "design/full-redesign-2026"
+    paths:
+      - "tests/**"
+      - "playwright.config.js"
+      - "package.json"
+      - ".github/workflows/playwright.yml"
+      - "site/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clickai-browser-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Browser tests (Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: true
+      BASE_URL: https://goreevm.github.io/CLICKAI/preview/
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Wait for preview site
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error "$BASE_URL" >/dev/null; then
+              echo "Preview is reachable."
+              exit 0
+            fi
+            echo "Preview is not ready yet (attempt $attempt/18)."
+            sleep 10
+          done
+          echo "Preview did not become reachable."
+          exit 1
+
+      - name: Run browser tests
+        run: npm run test:e2e
+
+      - name: Upload screenshots, traces and HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clickai-playwright-report-${{ github.run_number }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
