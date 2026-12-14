@@ -21,7 +21,7 @@
   apply(theme);
   const mount = () => {
     if (document.querySelector(".clickai-theme-toggle")) return;
-    const host = document.querySelector(".header .nav") || document.querySelector(".header") || document.querySelector(".top");
+    const host = document.querySelector(".header .nav") || document.querySelector(".catalog-nav") || document.querySelector(".top-actions") || document.querySelector(".header") || document.querySelector(".top");
     if (!host) return;
     const button = document.createElement("button");
     button.type = "button";
