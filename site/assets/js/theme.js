@@ -27,8 +27,23 @@
       link.dataset.clickaiRedesign = "true";
       document.head.appendChild(link);
     }
-    if (document.querySelector(".clickai-theme-toggle")) return;
     const host = document.querySelector(".header .nav") || document.querySelector(".catalog-nav") || document.querySelector(".top-actions") || document.querySelector(".header") || document.querySelector(".top");
+    if (!host) return;
+    const menu = document.querySelector(".clickai-menu-toggle");
+    if (menu && !menu.dataset.bound) {
+      menu.dataset.bound = "true";
+      menu.addEventListener("click", () => {
+        const open = host.classList.toggle("is-open");
+        menu.setAttribute("aria-expanded", String(open));
+        menu.textContent = open ? "Закрыть ×" : "Меню ☰";
+      });
+      host.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        host.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Меню ☰";
+      }));
+    }
+    if (document.querySelector(".clickai-theme-toggle")) { apply(root.dataset.theme || theme); return; }
     if (!host) return;
     const button = document.createElement("button");
     button.type = "button";
@@ -39,28 +54,6 @@
       try { localStorage.setItem(key, next); } catch (_) {}
     });
     host.appendChild(button);
-    const header = host.closest(".header, .top") || host.parentElement;
-    if (header && !header.querySelector(".clickai-menu-toggle")) {
-      host.classList.add("clickai-mobile-nav");
-      if (!host.id) host.id = "clickai-site-navigation";
-      const menu = document.createElement("button");
-      menu.type = "button";
-      menu.className = "clickai-menu-toggle";
-      menu.setAttribute("aria-controls", host.id);
-      menu.setAttribute("aria-expanded", "false");
-      menu.textContent = "Меню ☰";
-      menu.addEventListener("click", () => {
-        const open = host.classList.toggle("is-open");
-        menu.setAttribute("aria-expanded", String(open));
-        menu.textContent = open ? "Закрыть ×" : "Меню ☰";
-      });
-      host.parentElement.insertBefore(menu, host);
-      host.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-        host.classList.remove("is-open");
-        menu.setAttribute("aria-expanded", "false");
-        menu.textContent = "Меню ☰";
-      }));
-    }
     apply(root.dataset.theme || theme);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true });
