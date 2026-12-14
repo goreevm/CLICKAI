@@ -1,83 +1,339 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Диалоговый помощник КЛИКАЙ AI: пошаговый сбор информации для анализа конкурентов.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демонстрационный диалоговый модуль КЛИКАЙ AI для сбора информации об одном конкуренте.">
 <meta name="theme-color" content="#171717">
-<title>Диалоговый анализ конкурентов — КЛИКАЙ AI</title>
+<title>Анализ конкурентов — КЛИКАЙ AI</title>
+<link rel="stylesheet" href="/CLICKAI/assets/css/design-system.css">
 <style>
-:root{--bg:#171717;--panel:#222;--panel2:#292929;--line:#414141;--text:#f5f3ef;--muted:#b9b3aa;--orange:#ff762e;--soft:#38251b;--green:#9dc9a9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#3b2518 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
-a{color:inherit}.wrap{max-width:920px;margin:auto;padding:24px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.brand{font-size:19px;font-weight:850;letter-spacing:.08em;text-decoration:none}.brand span{color:var(--orange)}.back{font-size:13px;color:#ddd;text-decoration:none}.back:hover{color:var(--orange)}
-.kicker{font-size:11px;letter-spacing:.17em;color:var(--orange);font-weight:750;text-transform:uppercase}.intro{margin-bottom:22px}h1{font-size:clamp(30px,5vw,47px);line-height:1.08;letter-spacing:-.04em;margin:10px 0}h1 em{font-style:normal;color:var(--orange)}.lead{max-width:720px;color:#c5bfb6;margin:0}
-.shell{background:linear-gradient(145deg,#242424,#1d1d1d);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0005}
-.chat-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#3a261c;color:var(--orange);font-size:20px}.head-copy{flex:1}.head-copy strong{display:block;font-size:14px}.head-copy small{color:var(--muted);font-size:11px}.status{font-size:10px;color:#d9b18f;border:1px solid #6b4935;border-radius:20px;padding:4px 8px}
-.progress-wrap{padding:12px 20px 0}.progress-line{height:4px;background:#414141;border-radius:9px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--orange);transition:width .25s}.progress-meta{display:flex;justify-content:space-between;color:#99938b;font-size:10px;margin-top:6px}
-.messages{padding:20px;min-height:320px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:14px}.message{max-width:min(83%,680px);padding:13px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#303030;border:1px solid #484848;border-bottom-left-radius:5px}.user{align-self:flex-end;background:#4a2b1d;border:1px solid #77452d;border-bottom-right-radius:5px}.sender{display:block;color:#ff9a65;font-size:10px;font-weight:750;letter-spacing:.08em;margin-bottom:4px}.user .sender{color:#e9b18e}.hint{color:#aaa49c;font-size:12px;margin-top:7px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.quick button{background:#292929;border:1px solid #5a5048;color:#f5f3ef;border-radius:20px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}.quick button:hover{border-color:var(--orange);color:#ffb18a}
-.composer{border-top:1px solid var(--line);padding:14px 16px 16px;display:flex;gap:10px;align-items:flex-end}.composer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#151515;color:var(--text);border:1px solid #4b4b4b;border-radius:12px;padding:12px;font:inherit;outline:none}.composer textarea:focus{border-color:var(--orange)}button.send,.primary{border:0;border-radius:10px;padding:12px 17px;font-weight:750;font-size:13px;cursor:pointer;background:var(--orange);color:#171717}button:disabled{opacity:.4;cursor:not-allowed}.note{font-size:11px;color:#918b83;padding:0 20px 16px}.report{display:none;margin-top:18px;background:#f5f3ef;color:#202020;border-radius:14px;padding:22px}.report h2{margin:0 0 4px;font-size:24px}.report-intro{font-size:12px;color:#666;margin-bottom:18px}.report-part{padding:13px 0;border-top:1px solid #d6d1c9}.report-part h3{font-size:13px;color:#9c4a20;margin:0 0 6px}.report-part p{white-space:pre-wrap;margin:0;font-size:13px}.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.report-actions button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}.report-actions .primary{background:var(--orange)}.report-actions .secondary{background:#e2ddd5;color:#222}
-.disclaimer{margin-top:16px;padding:13px 15px;border-left:3px solid #d6a56c;background:#2c241b;color:#d4c3a9;border-radius:0 8px 8px 0;font-size:12px}
-@media(max-width:600px){.wrap{padding:18px 12px 40px}.top{margin-bottom:22px}.messages{padding:14px;min-height:300px;max-height:55vh}.message{max-width:94%}.composer{padding:11px}.composer textarea{min-width:0}.send{padding:12px}.status{display:none}}
-@media print{body{background:white;color:#111}.top,.intro,.shell,.disclaimer,.report-actions{display:none!important}.wrap{padding:0}.report{display:block!important;background:white;padding:0}.report-part{border-color:#ccc}}
+:root{
+ --page-bg:#171717;--surface:#222;--surface-raised:#2b2b2b;--line:#414141;
+ --text:#f5f3ef;--muted:#b9b3aa;--orange:#ff762e;--bubble-bot:#303030;
+ --bubble-user:#492b1e;--bubble-user-line:#75452e;--notice-bg:#2c241b;--notice-text:#d4c3a9;
+ --report-bg:#f5f3ef;--report-text:#202020;
+}
+html[data-theme="light"]{
+ --page-bg:#f5f3ef;--surface:#fff;--surface-raised:#eeeae3;--line:#d9d3ca;
+ --text:#171717;--muted:#625d55;--bubble-bot:#f0ece5;
+ --bubble-user:#fff0e6;--bubble-user-line:#e7a27b;--notice-bg:#fff4df;--notice-text:#59452a;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,rgba(255,118,46,.09),transparent 34%),var(--page-bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit}
+.wrap{width:min(100% - 32px,960px);margin:0 auto;padding:22px 0 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:38px}
+.brand{font-size:19px;font-weight:850;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--orange)}
+.top-actions{display:flex;align-items:center;gap:16px}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--orange)}
+.intro{max-width:760px;margin:0 auto 26px}
+.kicker{font-size:11px;letter-spacing:.16em;color:var(--orange);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.04;letter-spacing:-.045em;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{max-width:700px;color:var(--muted);margin:0;font-size:16px}
+.info-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.info-chip{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 10px}
+.shell{max-width:800px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--ui-shadow)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,118,46,.13);color:var(--orange);font-weight:900;font-size:20px}
+.head-copy{flex:1;min-width:0}
+.head-copy strong{display:block;font-size:14px}
+.head-copy small{display:block;color:var(--muted);font-size:11px}
+.status{font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid rgba(255,118,46,.45);border-radius:30px;padding:5px 9px;white-space:nowrap}
+.progress-wrap{padding:15px 20px 0}
+.progress-line{height:5px;background:var(--surface-raised);border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .25s ease}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-top:7px}
+.messages{padding:22px 20px;min-height:300px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.message{max-width:min(86%,680px);padding:13px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:var(--bubble-bot);border:1px solid var(--line);border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:var(--bubble-user);border:1px solid var(--bubble-user-line);border-bottom-right-radius:5px}
+.sender{display:block;color:var(--orange);font-size:10px;font-weight:800;letter-spacing:.09em;margin-bottom:4px}
+.user .sender{color:#c66a39}
+.hint{color:var(--muted);font-size:12px;margin-top:7px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.quick button{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:30px;padding:9px 14px;font:600 12px/1.3 inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.quick button:hover{border-color:var(--orange);background:var(--surface-raised)}
+.composer{border-top:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;min-width:0;min-height:48px;max-height:140px;resize:vertical;background:var(--page-bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;outline:none}
+.composer textarea::placeholder{color:var(--muted)}
+.composer textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,118,46,.12)}
+.send,.action-primary{border:0;border-radius:11px;padding:13px 17px;font:700 13px/1.2 inherit;cursor:pointer;background:var(--orange);color:#171717;white-space:nowrap}
+.send:hover,.action-primary:hover{filter:brightness(1.06)}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:11px;color:var(--muted);padding:0 20px 16px}
+.report{display:none;max-width:800px;margin:18px auto 0;background:var(--report-bg);color:var(--report-text);border-radius:18px;padding:24px}
+.report h2{margin:0 0 5px;font-size:25px;line-height:1.2}
+.report-intro{font-size:12px;color:#625d55;margin-bottom:16px}
+.report-part{padding:13px 0;border-top:1px solid #d6d1c9}
+.report-part h3{font-size:13px;color:#9c4a20;margin:0 0 6px}
+.report-part p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:13px}
+.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.report-actions button{border:0;border-radius:9px;padding:11px 14px;cursor:pointer;font:700 12px/1.2 inherit}
+.report-actions .action-primary{background:var(--orange);color:#171717}
+.report-actions .secondary{background:#e2ddd5;color:#222}
+.disclaimer{max-width:800px;margin:18px auto 0;padding:14px 16px;border-left:3px solid var(--orange);background:var(--notice-bg);color:var(--notice-text);border-radius:0 10px 10px 0;font-size:12px}
+.disclaimer strong{color:var(--text)}
+@media(max-width:620px){
+ .wrap{width:min(100% - 24px,960px);padding-top:16px}
+ .top{margin-bottom:28px;align-items:flex-start}
+ .top-actions{gap:9px;flex-wrap:wrap;justify-content:flex-end}
+ .back{font-size:11px;padding-top:10px}
+ .intro{margin-bottom:20px}
+ .lead{font-size:14px}
+ .chat-head{padding:14px}
+ .progress-wrap{padding:13px 14px 0}
+ .messages{padding:16px 13px;min-height:280px;max-height:55vh}
+ .message{max-width:95%}
+ .composer{padding:11px;gap:7px}
+ .composer textarea{font-size:14px}
+ .send{padding:13px 12px}
+ .note{padding:0 13px 14px}
+ .report{padding:18px 15px}
+ .status{font-size:9px;padding:4px 7px}
+}
+@media print{
+ body{background:#fff;color:#111}
+ .top,.intro,.shell,.disclaimer,.report-actions{display:none!important}
+ .wrap{width:100%;padding:0}
+ .report{display:block!important;max-width:none;background:#fff;color:#111;padding:0}
+ .report-part{border-color:#ccc;break-inside:avoid}
+}
 </style>
-  <link rel="stylesheet" href="/CLICKAI/assets/css/design-system.css">
 </head>
 <body>
 <main class="wrap">
-<header class="top"><a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a><a class="back" href="/CLICKAI/">← На главную</a></header>
+<header class="top">
+ <a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a>
+ <div class="top-actions"><a class="back" href="/CLICKAI/">← На главную</a></div>
+</header>
+
 <section class="intro">
-<div class="kicker">Первый модуль · Диалоговый прототип</div>
-<h1>Разберём конкурентов<br><em>в обычном разговоре.</em></h1>
-<p class="lead">Вместо длинной анкеты — беседа с помощником. Он задаёт вопросы постепенно, помогает уточнить ответы и собирает сведения для будущего отчёта.</p>
+ <div class="kicker">Первый модуль · Демонстрационный сценарий</div>
+ <h1>Разберём конкурентов<br><em>в обычном разговоре.</em></h1>
+ <p class="lead">Вместо длинной анкеты — последовательная беседа. Ответьте на несколько вопросов, чтобы собрать исходные сведения о конкуренте и получить предварительную сводку.</p>
+ <div class="info-row">
+  <span class="info-chip">Один конкурент за раз</span>
+  <span class="info-chip">Можно отвечать своими словами</span>
+  <span class="info-chip">Сводка доступна для печати и PDF</span>
+ </div>
 </section>
-<section class="shell" aria-label="Диалог с помощником КЛИКАЙ AI">
-<div class="chat-head"><div class="avatar">К</div><div class="head-copy"><strong>Помощник КЛИКАЙ AI</strong><small>Профессионально, понятно и доброжелательно</small></div><span class="status">ДЕМО-СЦЕНАРИЙ</span></div>
-<div class="progress-wrap"><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span id="progressText">Знакомство</span><span id="progressCount">0 из 7 этапов</span></div></div>
-<div class="messages" id="messages" aria-live="polite"></div>
-<form class="composer" id="composer"><textarea id="answer" rows="1" placeholder="Напишите ответ..." aria-label="Ваш ответ"></textarea><button class="send" id="send" type="submit">Отправить</button></form>
-<div class="note">Можно ответить своими словами. Если чего-то не знаете, так и напишите — помощник отметит, что информации пока нет.</div>
+
+<section class="shell" aria-label="Демонстрационный диалог с помощником КЛИКАЙ AI">
+ <div class="chat-head">
+  <div class="avatar" aria-hidden="true">К</div>
+  <div class="head-copy"><strong>Помощник КЛИКАЙ AI</strong><small>Проводит по этапам и фиксирует ваши ответы</small></div>
+  <span class="status">ДЕМО</span>
+ </div>
+ <div class="progress-wrap">
+  <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-meta"><span id="progressText">Готовы начать?</span><span id="progressCount">0 из 8 этапов</span></div>
+ </div>
+ <div class="messages" id="messages" aria-live="polite"></div>
+ <form class="composer" id="composer">
+  <textarea id="answer" rows="1" placeholder="Напишите ответ..." aria-label="Ваш ответ" disabled></textarea>
+  <button class="send" id="send" type="submit" disabled>Отправить</button>
+ </form>
+ <div class="note" id="note">Если вы чего-то не знаете, так и напишите. Не нужно придумывать или угадывать сведения.</div>
 </section>
-<section class="report" id="paywall" style="display:none"><h2>Бесплатное знакомство завершено</h2><div class="report-intro">Мы определили объект и Ваш главный вопрос. Это короткий предварительный этап — полноценное исследование начинается после выбора и оплаты услуги.</div><div class="report-part"><h3>Что входит в бесплатный этап</h3><p>Знакомство с задачей, определение направления и краткое объяснение, какие данные понадобятся. Подробный сбор сведений, проверка источников, сравнение конкурентов, выводы и рекомендации доступны в платном анализе.</p></div><div class="report-part"><h3>Что можно заказать</h3><p>Отдельный анализ конкурентов, другой самостоятельный анализ или комплексный пакет «Бизнес под микроскопом». Если задача шире, можно подобрать индивидуальный состав работ.</p></div><div class="report-actions"><a class="primary" style="display:inline-block;text-decoration:none;color:#171717" href="/CLICKAI/services/">Посмотреть пакеты и услуги</a></div><div class="report-intro" style="margin-top:14px">Важно: в текущем демо приём оплаты и автоматическое продолжение диалога после оплаты ещё не подключены.</div></section>
-<section class="report" id="report">
-<h2>Предварительная сводка</h2><div class="report-intro">Сформировано из ответов, которые вы внесли в диалоге. Это не автоматическое исследование рынка.</div>
-<div id="reportBody"></div>
-<div class="report-actions"><button class="primary" onclick="window.print()">Сохранить в PDF / распечатать</button><button class="secondary" id="copyReport">Скопировать текст</button><button class="secondary" id="restart">Начать заново</button></div>
+
+<section class="report" id="report" aria-live="polite">
+ <h2>Предварительная сводка</h2>
+ <div class="report-intro">Сводка сформирована только из ваших ответов. Она помогает структурировать исходную информацию, но не является готовым исследованием рынка.</div>
+ <div id="reportBody"></div>
+ <div class="report-actions">
+  <button class="action-primary" id="printReport" type="button">Сохранить в PDF / распечатать</button>
+  <button class="secondary" id="copyReport" type="button">Скопировать текст</button>
+  <button class="secondary" id="restart" type="button">Начать заново</button>
+ </div>
 </section>
-<div class="disclaimer"><strong>Важно:</strong> сейчас это проверка сценария общения. Ответы обрабатываются по заранее заданной логике, а не настоящей нейросетью. Прототип не посещает сайты, не проверяет ссылки и не подтверждает факты автоматически. Для полноценной работы понадобятся серверная часть, подключение ИИ и проверка специалистом.</div>
+
+<div class="disclaimer"><strong>Ограничения демо:</strong> ответы обрабатываются по заранее заданному сценарию, а не настоящей нейросетью. Прототип не посещает сайты, не проверяет ссылки и не подтверждает факты автоматически. Он собирает и структурирует введённые вами сведения об одном конкуренте.</div>
 </main>
+
 <script>
-const messages=document.getElementById('messages'),form=document.getElementById('composer'),input=document.getElementById('answer'),send=document.getElementById('send');
-const progressFill=document.getElementById('progressFill'),progressText=document.getElementById('progressText'),progressCount=document.getElementById('progressCount');
-const report=document.getElementById('report'),reportBody=document.getElementById('reportBody'),paywall=document.getElementById('paywall');
-const stages=[
-{title:'Знакомство',label:'Кого будем изучать?',ask:'Для начала расскажите, пожалуйста, какую компанию или конкурента вы хотите изучить? Можно написать название или адрес сайта.',hint:'Например: «Салон красоты Лотос» или https://example.ru',key:'company'},
-{title:'Ваша задача',label:'Что хотите выяснить?',ask:'Что именно вы хотите понять или проверить с помощью анализа конкурентов? Назовите один главный вопрос или проблему.',hint:'Например: почему клиенты выбирают конкурентов или чем наше предложение отличается от других.',key:'task'},
-{title:'Цены и преимущества',label:'Цена и предложение',ask:'Что удалось узнать о ценах и условиях? Есть ли тарифы, скидки, гарантии или другие особенности предложения?',hint:'Не нужно угадывать скрытые условия. Укажите только то, что нашли.',key:'prices'},
-{title:'Сайт и путь клиента',label:'Как клиент делает заказ?',ask:'Представьте, что вы хотите обратиться в эту компанию. Насколько понятно, что делать дальше и как связаться или оформить заказ?',hint:'Например: есть телефон, форма заявки, кнопка записи или корзина.',key:'journey'},
-{title:'Продвижение',label:'Где компания рассказывает о себе?',ask:'На каких площадках компания рассказывает о своих товарах или услугах? Что публикует?',hint:'Например: сайт, ВКонтакте, Telegram, Instagram, YouTube, Авито. Укажите только известное.',key:'marketing'},
-{title:'Проверка сведений',label:'Что мы знаем точно?',ask:'Какие сведения вы можете подтвердить и где именно их нашли? Можно добавить ссылки. Отдельно укажите, что вы только заметили или пока предполагаете.',hint:'Если источников пока нет, напишите «источников пока нет».',key:'evidence'},
-{title:'Проверка перед отчётом',label:'Подводим итог',ask:'Спасибо. Я собрал ваши ответы. Посмотрите сводку ниже — всё ли передано верно? Если нужно, можете дополнить ответ.',hint:'После подтверждения сформируем предварительную сводку.',key:'review'}
-];
-let stage=0,answers={},clarified={};
-function addMessage(text,who='bot',hint=''){const el=document.createElement('div');el.className='message '+who;const sender=document.createElement('span');sender.className='sender';sender.textContent=who==='bot'?'КЛИКАЙ AI':'ВЫ';el.appendChild(sender);el.appendChild(document.createTextNode(text));if(hint){const h=document.createElement('div');h.className='hint';h.textContent=hint;el.appendChild(h)}messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
-function updateProgress(){const pct=Math.round(stage/7*100);progressFill.style.width=pct+'%';progressText.textContent=stage<7?stages[stage].title:'Готово';progressCount.textContent=Math.min(stage,7)+' из 7 этапов'}
-function askStage(){if(stage>=7){showReport();return}updateProgress();const s=stages[stage];addMessage(s.ask,'bot',s.hint);if(stage===0)addQuick(['Не знаю название, хочу описать сферу']);}
-function addQuick(labels){const box=document.createElement('div');box.className='quick';labels.forEach(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(label==='Да, начать анализ конкурентов'){addMessage(label,'user');box.remove();addMessage('Отлично. Начнём с самого простого вопроса.');askStage()}else{input.value=label;form.requestSubmit()}};box.appendChild(b)});messages.appendChild(box);messages.scrollTop=messages.scrollHeight}
-function submitAnswer(value){const text=value.trim();if(!text)return;addMessage(text,'user');input.value='';const s=stages[stage];const isUnknown=/^(не знаю|неизвестно|пока не знаю|нет данных|источников пока нет)$/i.test(text);
-if(!isUnknown&&text.length<9&&!clarified[stage]){clarified[stage]=true;addMessage('Чтобы я правильно понял вас, уточните, пожалуйста, чуть подробнее. Что именно вы имеете в виду? Можно ответить коротко или написать «не знаю», если информации нет.');return}
-answers[s.key]=text;
-if(stage===1){addMessage('Спасибо. Для бесплатного знакомства этого достаточно: мы определили объект и Ваш главный вопрос. Полноценный анализ, проверка сведений и рекомендации относятся к платным услугам.');stage=2;updateProgress();showPaywall();return}
-if(stage===6){addMessage('Благодарю. Сводка готова. Я не стал добавлять сведения, которых не было в ваших ответах. Проверьте результат ниже.');stage=7;updateProgress();showReport();return}
-stage++;updateProgress();const transition=stage===1?'Спасибо, записал. Теперь посмотрим на предложение компании.':stage===5?'Спасибо. Остался важный шаг — отделить подтверждённые сведения от предположений.':'Понял, спасибо. Давайте перейдём к следующему вопросу.';addMessage(transition);setTimeout(askStage,180);
-}
-function showPaywall(){form.style.display='none';document.querySelector('.note').style.display='none';paywall.style.display='block';progressText.textContent='Бесплатный этап завершён';progressCount.textContent='2 из 7 этапов';progressFill.style.width=(2/7*100)+'%'}
-function showReport(){form.style.display='none';document.querySelector('.note').style.display='none';report.style.display='block';progressFill.style.width='100%';progressText.textContent='Сводка';progressCount.textContent='7 из 7 этапов';const sections=[['Компания',answers.company],['Товары и услуги',answers.offer],['Цены и условия',answers.prices],['Сайт и путь клиента',answers.journey],['Продвижение и контент',answers.marketing],['Факты, наблюдения, гипотезы и источники',answers.evidence]];reportBody.innerHTML='';sections.forEach(([title,value])=>{const part=document.createElement('section');part.className='report-part';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=value||'Пока нет информации';part.append(h,p);reportBody.appendChild(part)});const note=document.createElement('div');note.className='report-part';const h=document.createElement('h3');h.textContent='Ограничения';const p=document.createElement('p');p.textContent='Сводка составлена только по ответам пользователя. Сведения не проверялись по внешним источникам. Для аналитических выводов нужны проверка источников и сопоставимые данные по нескольким конкурентам.';note.append(h,p);reportBody.appendChild(note)}
-function reportText(){return 'КЛИКАЙ AI — предварительная сводка анализа конкурента\n\n'+[['Компания',answers.company],['Товары и услуги',answers.offer],['Цены и условия',answers.prices],['Сайт и путь клиента',answers.journey],['Продвижение и контент',answers.marketing],['Факты, наблюдения, гипотезы и источники',answers.evidence]].map(([k,v])=>k+'\n'+(v||'Пока нет информации')).join('\n\n')+'\n\nОграничение: данные не проверялись по внешним источникам.'}
-form.addEventListener('submit',e=>{e.preventDefault();submitAnswer(input.value)});
-document.getElementById('copyReport').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(reportText());document.getElementById('copyReport').textContent='Скопировано'}catch(e){document.getElementById('copyReport').textContent='Не удалось скопировать'}});
-document.getElementById('restart').addEventListener('click',()=>{stage=0;answers={};clarified={};messages.innerHTML='';report.style.display='none';paywall.style.display='none';form.style.display='flex';document.querySelector('.note').style.display='block';addMessage('Здравствуйте! Я помощник КЛИКАЙ AI. Помогу постепенно разобраться в конкурентах вашего бизнеса. Будем двигаться шаг за шагом. Если чего-то не знаете — это нормально, я отмечу, что информации пока нет.');addMessage('С какой задачей начнём? Сейчас доступен демонстрационный сценарий анализа конкурентов.');addQuick(['Анализ конкурентов']);askStage()});
-addMessage('Здравствуйте! Я помощник КЛИКАЙ AI. Помогу постепенно разобраться в конкурентах вашего бизнеса. Будем двигаться шаг за шагом. Если чего-то не знаете — это нормально, я отмечу, что информации пока нет.');
-addMessage('Сейчас мы проверяем первый специализированный модуль — анализ конкурентов. Начнём?');
-addQuick(['Да, начать анализ конкурентов']);
+(function(){
+ const messages=document.getElementById('messages');
+ const form=document.getElementById('composer');
+ const input=document.getElementById('answer');
+ const send=document.getElementById('send');
+ const progressFill=document.getElementById('progressFill');
+ const progressText=document.getElementById('progressText');
+ const progressCount=document.getElementById('progressCount');
+ const report=document.getElementById('report');
+ const reportBody=document.getElementById('reportBody');
+ const note=document.getElementById('note');
+ const stages=[
+  {title:'Знакомство',ask:'Для начала расскажите, пожалуйста, какую компанию или конкурента вы хотите изучить? Можно написать название или адрес сайта.',hint:'Например: «Салон красоты Лотос» или адрес сайта.',key:'company'},
+  {title:'Ваша задача',ask:'Что именно вы хотите понять с помощью анализа этого конкурента? Назовите главный вопрос или проблему.',hint:'Например: чем предложение конкурента отличается от вашего или почему клиенты выбирают его.',key:'task'},
+  {title:'Предложение и цены',ask:'Что удалось узнать о товарах или услугах, ценах и условиях? Есть ли тарифы, скидки, гарантии или особенности предложения?',hint:'Укажите только то, что действительно знаете. Если данных нет — так и напишите.',key:'offer'},
+  {title:'Путь клиента',ask:'Представьте, что вы хотите обратиться в эту компанию. Насколько понятно, что делать дальше и как связаться или оформить заказ?',hint:'Например: телефон, форма заявки, запись, корзина или мессенджер.',key:'journey'},
+  {title:'Продвижение',ask:'На каких площадках компания рассказывает о себе и своих предложениях? Что публикует?',hint:'Например: сайт, ВКонтакте, Telegram, YouTube, Авито. Укажите только известное.',key:'marketing'},
+  {title:'Подтверждённые факты',ask:'Какие сведения вы можете подтвердить и где именно их нашли? Добавьте ссылки или названия источников, если они есть.',hint:'Отделяйте то, что действительно увидели или прочитали, от собственных предположений.',key:'facts'},
+  {title:'Наблюдения и гипотезы',ask:'Что вы заметили сами? Какие предположения или вопросы возникли, но пока не подтверждены?',hint:'Например: «кажется, компания делает ставку на постоянных клиентов, но подтверждения пока нет».',key:'hypotheses'},
+  {title:'Проверка сводки',ask:'Осталось проверить, правильно ли мы зафиксировали информацию. Напишите «Всё верно» или добавьте важное уточнение.',hint:'Ваш ответ будет добавлен в итоговую сводку.',key:'review'}
+ ];
+ let stage=-1;
+ let answers={};
+ let clarified={};
+ function addMessage(text,who,hint){
+  const el=document.createElement('div');
+  el.className='message '+(who||'bot');
+  const sender=document.createElement('span');
+  sender.className='sender';
+  sender.textContent=who==='user'?'ВЫ':'КЛИКАЙ AI';
+  el.appendChild(sender);
+  el.appendChild(document.createTextNode(text));
+  if(hint){
+   const h=document.createElement('div');
+   h.className='hint';
+   h.textContent=hint;
+   el.appendChild(h);
+  }
+  messages.appendChild(el);
+  messages.scrollTop=messages.scrollHeight;
+ }
+ function updateProgress(){
+  const done=Math.max(0,Math.min(stage,stages.length));
+  progressFill.style.width=Math.round(done/stages.length*100)+'%';
+  progressText.textContent=stage<0?'Готовы начать?':stage<stages.length?stages[stage].title:'Сводка готова';
+  progressCount.textContent=done+' из '+stages.length+' этапов';
+ }
+ function setComposer(enabled){
+  input.disabled=!enabled;
+  send.disabled=!enabled;
+  if(enabled)input.focus();
+ }
+ function askStage(){
+  if(stage<0||stage>=stages.length)return;
+  updateProgress();
+  const current=stages[stage];
+  addMessage(current.ask,'bot',current.hint);
+  setComposer(true);
+ }
+ function addStartButton(){
+  const box=document.createElement('div');
+  box.className='quick';
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent='Начать анализ конкурента';
+  button.addEventListener('click',function(){
+   box.remove();
+   addMessage('Начать анализ конкурента','user');
+   stage=0;
+   updateProgress();
+   addMessage('Отлично. Я задам восемь коротких вопросов. Можно отвечать в свободной форме, а если информации нет — просто сказать об этом.','bot');
+   askStage();
+  });
+  box.appendChild(button);
+  messages.appendChild(box);
+ }
+ function submitAnswer(value){
+  const text=value.trim();
+  if(!text)return;
+  addMessage(text,'user');
+  input.value='';
+  const current=stages[stage];
+  const unknown=/^(не знаю|неизвестно|пока не знаю|нет данных|информации нет|не нашёл|не нашла)$/i.test(text);
+  if(!unknown&&text.length<5&&!clarified[stage]){
+   clarified[stage]=true;
+   addMessage('Уточните, пожалуйста, чуть подробнее, чтобы я правильно зафиксировал ответ. Можно также написать «не знаю», если информации пока нет.','bot');
+   return;
+  }
+  answers[current.key]=text;
+  stage+=1;
+  updateProgress();
+  if(stage>=stages.length){
+   addMessage('Спасибо. Сводка готова. Я разделил подтверждённые сведения и ваши предположения, не добавляя данных от себя. Проверьте результат ниже.','bot');
+   setComposer(false);
+   showReport();
+   return;
+  }
+  const transition=stage===5?'Спасибо. Теперь отдельно зафиксируем то, что пока остаётся наблюдением или гипотезой.':'Понял, спасибо. Переходим к следующему шагу.';
+  addMessage(transition,'bot');
+  askStage();
+ }
+ function showReport(){
+  const sections=[
+   ['Конкурент',answers.company],
+   ['Главная задача анализа',answers.task],
+   ['Товары, услуги, цены и условия',answers.offer],
+   ['Сайт и путь клиента',answers.journey],
+   ['Продвижение и площадки',answers.marketing],
+   ['Подтверждённые факты и источники',answers.facts],
+   ['Наблюдения и гипотезы',answers.hypotheses],
+   ['Проверка и уточнения',answers.review]
+  ];
+  reportBody.replaceChildren();
+  sections.forEach(function(item){
+   const part=document.createElement('section');
+   part.className='report-part';
+   const heading=document.createElement('h3');
+   heading.textContent=item[0];
+   const paragraph=document.createElement('p');
+   paragraph.textContent=item[1]||'Пока нет информации';
+   part.append(heading,paragraph);
+   reportBody.appendChild(part);
+  });
+  const limitation=document.createElement('section');
+  limitation.className='report-part';
+  const heading=document.createElement('h3');
+  heading.textContent='Ограничения и следующий шаг';
+  const paragraph=document.createElement('p');
+  paragraph.textContent='Сводка составлена по ответам пользователя. Сведения не проверялись по внешним источникам, а выводы о рынке и конкурентных преимуществах автоматически не формировались. Для полноценного исследования потребуется проверить источники и собрать сопоставимые данные по нескольким конкурентам.';
+  limitation.append(heading,paragraph);
+  reportBody.appendChild(limitation);
+  report.style.display='block';
+  progressFill.style.width='100%';
+  progressText.textContent='Сводка готова';
+  progressCount.textContent=stages.length+' из '+stages.length+' этапов';
+  report.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function getReportText(){
+  const labels=[
+   ['Конкурент','company'],['Главная задача анализа','task'],['Товары, услуги, цены и условия','offer'],
+   ['Сайт и путь клиента','journey'],['Продвижение и площадки','marketing'],
+   ['Подтверждённые факты и источники','facts'],['Наблюдения и гипотезы','hypotheses'],['Проверка и уточнения','review']
+  ];
+  return 'КЛИКАЙ AI — предварительная сводка анализа конкурента\n\n'+
+   labels.map(function(item){return item[0]+'\n'+(answers[item[1]]||'Пока нет информации');}).join('\n\n')+
+   '\n\nОграничение: сведения не проверялись по внешним источникам.';
+ }
+ function restart(){
+  stage=-1;
+  answers={};
+  clarified={};
+  messages.replaceChildren();
+  report.style.display='none';
+  reportBody.replaceChildren();
+  input.value='';
+  setComposer(false);
+  updateProgress();
+  addMessage('Здравствуйте! Я помощник КЛИКАЙ AI. Помогу собрать исходную информацию об одном конкуренте и оформить её в предварительную сводку.','bot');
+  addMessage('Это демонстрационный сценарий: я не посещаю сайты и не проверяю сведения автоматически. Начнём?','bot');
+  addStartButton();
+ }
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(stage>=0&&stage<stages.length)submitAnswer(input.value);
+ });
+ document.getElementById('printReport').addEventListener('click',function(){window.print();});
+ document.getElementById('copyReport').addEventListener('click',async function(){
+  const button=this;
+  try{
+   await navigator.clipboard.writeText(getReportText());
+   button.textContent='Скопировано';
+  }catch(error){
+   button.textContent='Не удалось скопировать';
+  }
+ });
+ document.getElementById('restart').addEventListener('click',restart);
+ restart();
+})();
 </script>
-  <script src="/CLICKAI/assets/js/theme.js" defer></script>
-</body></html>
+<script src="/CLICKAI/assets/js/theme.js" defer></script>
+</body>
+</html>
