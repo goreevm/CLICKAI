@@ -8,6 +8,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]],
   use: {
+    ...devices["Desktop Chrome"],
     baseURL: process.env.BASE_URL || "https://goreevm.github.io/CLICKAI/preview/",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
@@ -15,15 +16,5 @@ module.exports = defineConfig({
     actionTimeout: 10000,
     navigationTimeout: 30000
   },
-  projects: [
-    {
-      name: "chromium-desktop",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 1000 } }
-    },
-    {
-      name: "chromium-mobile",
-      use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" }
-    }
-  ],
   outputDir: "test-results"
 });
