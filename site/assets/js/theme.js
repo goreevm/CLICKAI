@@ -51,6 +51,12 @@
     const css=document.createElement("style");
     css.textContent=`
       .clickai-grid{display:grid;gap:14px;margin-top:36px}
+      #sample-result .proof-art{border-radius:16px}
+      #sample-result .proof-row{align-items:flex-start}
+      #sample-result .proof-row strong{max-width:62%;text-align:right}
+      #trust .section-intro{max-width:760px}
+      @media(max-width:620px){#sample-result .proof-row{font-size:11px}#sample-result .proof-row strong{max-width:58%}}
+
       #situations .clickai-grid,#outcomes .clickai-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
       #availability .clickai-grid{grid-template-columns:1fr 1fr}
       .clickai-card{padding:22px;border:1px solid #3a3937;border-radius:9px;background:linear-gradient(145deg,#242321,#1b1b1b);min-width:0}
@@ -100,6 +106,39 @@
     const copy=hero.querySelector(".hero-copy");if(copy)copy.textContent="КЛИКАЙ AI помогает владельцам и руководителям разобраться, что происходит в бизнесе, увидеть сильные и слабые стороны, оценить конкурентов и определить возможности роста. Отделяем подтверждённые данные от гипотез — чтобы решения опирались на понятную картину.";
     const buttons=hero.querySelectorAll(".hero-actions a");if(buttons[0]){buttons[0].href="#situations";buttons[0].textContent="Найти решение своей задачи ↗";}if(buttons[1]){buttons[1].href="#process";buttons[1].textContent="Как мы работаем";}
     const nav=document.querySelector(".header .nav .nav-cta");if(nav){nav.href="/CLICKAI/services/";nav.textContent="Выбрать формат анализа ↗";}
+    const outcomes=document.querySelector("#outcomes");
+    if(outcomes && !document.querySelector("#sample-result")) outcomes.insertAdjacentHTML("afterend",`
+      <section class="section" id="sample-result"><div class="shell proof">
+        <div class="proof-art sample-report">
+          <div class="proof-label">ПРИМЕР СТРУКТУРЫ · НЕ РЕАЛЬНЫЙ КЕЙС</div>
+          <div style="font-size:23px;font-weight:750;margin-top:17px">Фрагмент аналитического вывода</div>
+          <div class="proof-line"></div>
+          <div class="proof-row"><span>Наблюдение</span><strong>Клиенту сложно сравнить предложения</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Что подтверждает</span><strong>Сведения из изученных материалов</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Гипотеза</span><strong>Это может снижать конверсию</strong></div><div class="proof-line"></div>
+          <div class="proof-row"><span>Что проверить</span><strong>Путь клиента и причины отказа</strong></div>
+        </div>
+        <div class="proof-copy"><div class="section-kicker">Как выглядит результат</div>
+          <h2>Не громкий вывод, а понятная логика.</h2>
+          <p>В аналитической работе важно видеть не только рекомендацию, но и путь к ней: какие данные использованы, что из них следует, где начинается предположение и чего пока не хватает.</p>
+          <p>Этот фрагмент — иллюстрация структуры, а не отзыв, кейс или результат реального клиента. Конкретный состав отчёта зависит от задачи и доступных исходных данных.</p>
+          <a class="button" href="/CLICKAI/services/#order">Узнать, как начать ↗</a>
+        </div>
+      </div></section>`);
+    const principles=document.querySelector("main .principles");
+    if(principles){
+      const section=principles.closest(".section");
+      if(section) section.innerHTML=`<div class="shell" id="trust"><div class="section-kicker">Методология и прозрачность</div><h2>Понятно, на чём основан каждый вывод.</h2>
+        <p class="section-intro">Качество аналитики — это не обещание безошибочного ответа, а прозрачный процесс работы с данными, ограничениями и проверяемыми предположениями.</p>
+        <div class="principles">
+          <div class="principle"><h3>Основания выводов</h3><p>Фиксируем, какие сведения получены, откуда они взяты и что именно подтверждают.</p></div>
+          <div class="principle"><h3>Границы анализа</h3><p>Отмечаем пробелы, ограничения источников и вопросы, на которые пока нет надёжного ответа.</p></div>
+          <div class="principle"><h3>Согласованный результат</h3><p>До начала платной работы определяем состав, формат, сроки и стоимость. Дополнительная экспертная проверка или внедрение согласуются отдельно.</p></div>
+        </div></div>`;
+    }
+    const cta=document.querySelector("main .cta");
+    if(cta){const h=cta.querySelector("h2");if(h)h.innerHTML="Начните с задачи.<br>Формат определим вместе.";const p=cta.querySelector("p");if(p)p.textContent="Опишите, что происходит в бизнесе и что хотите понять. Следующий шаг — определить подходящий формат, состав работы, сроки и стоимость до её начала.";const a=cta.querySelector("a.button");if(a){a.href="/CLICKAI/services/#order";a.textContent="Как начать работу ↗";}}
+
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refineHome,{once:true});else refineHome();
 
