@@ -701,3 +701,130 @@ html[data-theme="light"] body:has(.chat-head) .composer{background:#fff!importan
  .ai-orbit-a,.ai-orbit-b,.core-halo,.core-ring:before,.core-ring:after,.core-symbol span,.ai-node,.proof-art:after{animation:none!important}
  *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* HERO FLOW V4 — сообщение первым, затем последовательное объединение в бизнес */
+main>.shell.hero.hero-stacked{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:0!important;min-height:0!important;padding-top:104px!important;padding-bottom:88px!important;
+ overflow:hidden!important
+}
+main>.shell.hero.hero-stacked:after{
+ width:100%!important;height:68%!important;top:auto!important;bottom:0!important;left:0!important;
+ clip-path:none!important;border-left:0!important;border-top:1px solid rgba(255,118,46,.18)!important;
+ background:radial-gradient(ellipse at 50% 45%,rgba(255,118,46,.16),transparent 58%),
+ linear-gradient(180deg,rgba(48,48,48,.1),rgba(48,48,48,.48))!important
+}
+main>.shell.hero.hero-stacked:before{display:none!important}
+.hero-stacked .hero-intro{position:relative;z-index:8;width:min(100%,920px);margin:0 auto 12px;text-align:center}
+.hero-stacked .hero-intro .eyebrow{justify-content:center}
+.hero-stacked .hero-intro h1{font-size:clamp(54px,7vw,94px)!important;line-height:.98!important;max-width:none!important;margin:0 auto 24px!important;letter-spacing:-.075em!important}
+.hero-stacked .hero-intro .hero-copy{max-width:850px!important;margin:0 auto 27px!important;font-size:clamp(15px,1.45vw,18px)!important;line-height:1.75!important;color:#d0cbc3!important}
+.hero-stacked .hero-intro .hero-actions{justify-content:center}
+.hero-stacked .hero-intro .hero-note{margin-top:24px!important;letter-spacing:.16em!important}
+.hero-stacked .visual.ai-scene{width:min(100%,940px)!important;min-height:690px!important;margin:0 auto!important;flex:none!important;overflow:visible!important}
+.hero-stacked .ai-grid{inset:0 4% 8%!important}
+.hero-stacked .ai-orbit-a{width:520px;height:520px;top:43%}
+.hero-stacked .ai-orbit-b{width:400px;height:570px;top:43%}
+.hero-stacked .ai-core{top:43%;width:250px;height:250px}
+.hero-stacked .ai-node{
+ top:43%;left:50%;right:auto;bottom:auto;
+ transform:translate(-50%,-50%) translate(var(--sx),var(--sy));
+ opacity:0;animation-duration:12s;animation-timing-function:cubic-bezier(.2,.75,.25,1);
+ animation-iteration-count:infinite;animation-fill-mode:both
+}
+.hero-stacked .node-context{--sx:-245px;--sy:-125px;animation-name:contextMerge}
+.hero-stacked .node-data{--sx:245px;--sy:-125px;animation-name:dataMerge}
+.hero-stacked .node-insight{--sx:-245px;--sy:125px;animation-name:insightMerge}
+.hero-stacked .node-action{--sx:245px;--sy:125px;animation-name:actionMerge}
+.business-core-label{
+ position:absolute;z-index:7;inset:0;display:grid;place-content:center;text-align:center;
+ color:#F5F3EF;font-size:16px;line-height:1.08;font-weight:850;letter-spacing:.12em;
+ text-shadow:0 0 22px rgba(255,118,46,.75);opacity:0;transform:scale(.7);
+ animation:businessReveal 12s ease-in-out infinite;pointer-events:none
+}
+.hero-stacked .core-symbol,.hero-stacked .core-center{animation:coreFade 12s ease-in-out infinite}
+.hero-stacked .ai-glass-card{
+ bottom:0!important;opacity:0;transform:translate(-50%,22px);
+ animation:analysisCardReveal 12s ease-in-out infinite;
+}
+.hero-stacked .ai-scene-caption{display:none}
+@keyframes contextMerge{
+ 0%,3%{opacity:0;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(.8)}
+ 8%,27%{opacity:1;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(1)}
+ 39%,49%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 50%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+}
+@keyframes dataMerge{
+ 0%,11%{opacity:0;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(.8)}
+ 16%,36%{opacity:1;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(1)}
+ 48%,58%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 59%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+}
+@keyframes insightMerge{
+ 0%,24%{opacity:0;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(.8)}
+ 29%,49%{opacity:1;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(1)}
+ 61%,71%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 72%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+}
+@keyframes actionMerge{
+ 0%,37%{opacity:0;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(.8)}
+ 42%,62%{opacity:1;transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(1)}
+ 74%,84%{opacity:0;transform:translate(-50%,-50%) scale(.28)}
+ 85%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+}
+@keyframes businessReveal{
+ 0%,75%{opacity:0;transform:scale(.72);filter:blur(8px)}
+ 84%,94%{opacity:1;transform:scale(1);filter:blur(0)}
+ 100%{opacity:0;transform:scale(1.08);filter:blur(5px)}
+}
+@keyframes coreFade{
+ 0%,76%{opacity:1}
+ 83%,95%{opacity:.08}
+ 100%{opacity:1}
+}
+@keyframes analysisCardReveal{
+ 0%,83%{opacity:0;transform:translate(-50%,22px);filter:blur(5px)}
+ 91%,96%{opacity:1;transform:translate(-50%,0);filter:blur(0)}
+ 100%{opacity:0;transform:translate(-50%,-8px);filter:blur(4px)}
+}
+html[data-theme="light"] .hero-stacked .hero-intro .hero-copy{color:#514c45!important}
+html[data-theme="light"] .hero-stacked .business-core-label{color:#171717;text-shadow:0 0 22px rgba(255,118,46,.65)}
+@media(max-width:900px){
+ main>.shell.hero.hero-stacked{padding:85px 6vw 55px!important}
+ .hero-stacked .visual.ai-scene{min-height:650px!important}
+ .hero-stacked .ai-orbit-a{width:440px;height:440px}
+ .hero-stacked .ai-orbit-b{width:350px;height:500px}
+ .hero-stacked .node-context{--sx:-180px;--sy:-115px}
+ .hero-stacked .node-data{--sx:180px;--sy:-115px}
+ .hero-stacked .node-insight{--sx:-180px;--sy:115px}
+ .hero-stacked .node-action{--sx:180px;--sy:115px}
+}
+@media(max-width:620px){
+ main>.shell.hero.hero-stacked{padding:72px 19px 30px!important}
+ .hero-stacked .hero-intro h1{font-size:clamp(48px,12vw,68px)!important}
+ .hero-stacked .hero-intro .hero-copy{font-size:14px!important;line-height:1.65!important}
+ .hero-stacked .hero-intro .hero-note{font-size:8px!important;line-height:1.5}
+ .hero-stacked .visual.ai-scene{min-height:510px!important;margin:0 -8px!important}
+ .hero-stacked .ai-orbit-a{width:310px;height:310px;top:39%}
+ .hero-stacked .ai-orbit-b{width:250px;height:370px;top:39%}
+ .hero-stacked .ai-core{top:39%;width:180px;height:180px}
+ .hero-stacked .core-center{width:78px;height:78px}
+ .hero-stacked .core-ring{inset:18px}
+ .hero-stacked .ai-node{font-size:7px;padding:8px 9px;gap:5px;top:39%}
+ .hero-stacked .node-context{--sx:-115px;--sy:-95px}
+ .hero-stacked .node-data{--sx:115px;--sy:-95px}
+ .hero-stacked .node-insight{--sx:-115px;--sy:95px}
+ .hero-stacked .node-action{--sx:115px;--sy:95px}
+ .hero-stacked .ai-glass-card{width:92%!important;padding:13px 15px!important}
+ .hero-stacked .glass-title{font-size:20px!important;margin:10px 0!important}
+ .hero-stacked .glass-top{font-size:7px}
+ .hero-stacked .glass-flow{font-size:7px;gap:7px}
+ .hero-stacked .business-core-label{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-stacked .ai-node,.hero-stacked .business-core-label,.hero-stacked .core-symbol,.hero-stacked .core-center,.hero-stacked .ai-glass-card{animation:none!important}
+ .hero-stacked .ai-node{opacity:1!important;transform:translate(-50%,-50%) translate(var(--sx),var(--sy))!important}
+ .hero-stacked .business-core-label{opacity:1!important}
+ .hero-stacked .ai-glass-card{opacity:1!important;transform:translateX(-50%)!important}
+}
