@@ -1536,3 +1536,17 @@ html[data-theme="light"] body:has(.chat-head) .status{
   opacity:1!important;
   font-weight:800!important;
 }
+
+
+/* LIGHT THEME — improve direction and process label contrast; keep hero sphere animation and brand palette unchanged */
+html[data-theme="light"] .directions .section-kicker,
+html[data-theme="light"] .direction .num,
+html[data-theme="light"] .phase>b{
+  color:#963f17!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .direction p,
+html[data-theme="light"] .phase p{
+  color:#3f3933!important;
+  opacity:1!important;
+}
