@@ -111,3 +111,96 @@ html[data-theme="light"] .notice { background:#fff4df; color:#59452a; }
 @media (max-width:760px) {
   .clickai-theme-toggle { min-height:38px; padding:8px 10px; font-size:11px; }
 }
+
+
+/* КЛИКАЙ AI — единая визуальная система и связанная навигация */
+:root {
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 16px;
+  --ui-radius-lg: 22px;
+  --ui-content-width: 1180px;
+  --ui-focus: 0 0 0 3px rgba(255,118,46,.18);
+}
+html { scroll-padding-top: 28px; }
+body { min-width: 320px; letter-spacing: -.006em; }
+::selection { background: rgba(255,118,46,.28); color: var(--ui-text); }
+.header, .top {
+  position: relative;
+  z-index: 5;
+  gap: 18px;
+}
+.brand { flex: 0 0 auto; }
+.nav, .catalog-nav, .top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(9px, 1.5vw, 22px);
+}
+.nav a, .catalog-nav a, .top-actions a {
+  transition: color .18s ease, opacity .18s ease;
+}
+.nav a:hover, .catalog-nav a:hover, .top-actions a:hover { color: var(--clickai-orange); }
+.catalog-nav .back, .top-actions .back { color: var(--clickai-orange); font-weight: 700; }
+.button, .nav .nav-cta, .catalog-nav .back, .clickai-theme-toggle,
+button.primary, .send, .action-primary, .report-actions button {
+  border-radius: 999px !important;
+}
+.button, .nav .nav-cta, .send, .action-primary {
+  min-height: 44px;
+  padding: 12px 20px;
+  box-shadow: 0 8px 24px rgba(255,118,46,.12);
+}
+.button:hover, .nav .nav-cta:hover, .send:hover, .action-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255,118,46,.19);
+}
+.card, .service, .simple-card, .proof-art, .shell, .dash, .report {
+  border-radius: var(--ui-radius-md);
+}
+.card, .service, .simple-card, .direction, .phase, .proof-art {
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+input, textarea, select { border-radius: var(--ui-radius-sm); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--clickai-orange);
+  outline-offset: 3px;
+}
+footer { line-height: 1.7; }
+.footer-links, .site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+.footer-links a, .site-footer-nav a {
+  color: var(--ui-muted);
+  text-decoration: none;
+}
+.footer-links a:hover, .site-footer-nav a:hover { color: var(--clickai-orange); }
+html[data-theme="light"] .nav a,
+html[data-theme="light"] .catalog-nav a,
+html[data-theme="light"] .top-actions a { color: #514c45; }
+html[data-theme="light"] .nav a:hover,
+html[data-theme="light"] .catalog-nav a:hover,
+html[data-theme="light"] .top-actions a:hover { color: #b64e19; }
+html[data-theme="light"] .nav .nav-cta { color: #171717; }
+html[data-theme="light"] .clickai-theme-toggle { background: #fff; color: #171717; border-color: #d9d3ca; }
+html[data-theme="light"] .simple-card:hover,
+html[data-theme="light"] .service:hover,
+html[data-theme="light"] .card:hover { border-color: #c77a4f; }
+@media (max-width: 850px) {
+  .header, .top { min-height: 68px; height: auto; padding-top: 12px; padding-bottom: 12px; }
+  .nav, .catalog-nav { gap: 9px; }
+  .clickai-theme-toggle { min-height: 38px; padding: 8px 11px; }
+}
+@media (max-width: 620px) {
+  .header, .top { align-items: center; }
+  .brand { font-size: 17px; }
+  .top-actions { justify-content: flex-end; gap: 8px; }
+  .clickai-theme-toggle { font-size: 10px; }
+  .footer-links, .site-footer-nav { gap: 9px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
