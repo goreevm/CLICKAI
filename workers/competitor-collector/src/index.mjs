@@ -174,7 +174,9 @@ function robotsAllows(pathname, rules) {
   for (const rule of rules) {
     const anchored = rule.value.endsWith("$");
     const raw = anchored ? rule.value.slice(0, -1) : rule.value;
-    const escaped = raw.split("*").map(part => part.replace(/[.+?^$()|[\\]\\\\]/g, "\\$&")).join(".*");
+    const escaped = raw.split("*").map(part => [...part]
+      .map(char => ".+?^$()|[]{}\\\\ ".includes(char) && char !== " " ? "\\\\" + char : char)
+      .join("")).join(".*");
     const pattern = new RegExp("^" + escaped + (anchored ? "$" : ""));
     if (pattern.test(pathname) && (!best || rule.value.length > best.value.length ||
       (rule.value.length === best.value.length && rule.type === "allow"))) best = rule;
