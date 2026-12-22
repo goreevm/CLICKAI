@@ -350,12 +350,27 @@ function corsHeaders(origin, env) {
   return { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS",
     "access-control-allow-headers": "content-type", "access-control-max-age": "600", vary: "Origin" };
 }
+function constantTimeEqual(left, right) {
+  const a = new TextEncoder().encode(String(left));
+  const b = new TextEncoder().encode(String(right));
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let i = 0; i < length; i++) difference |= (a[i] || 0) ^ (b[i] || 0);
+  return difference === 0;
+}
 async function handleRequest(request, env = {}) {
   const origin = request.headers.get("origin") || "";
   const cors = corsHeaders(origin, env);
   if (origin && !cors) return json({ error: "Запрос с этого домена не разрешён." }, 403);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors || {} });
   if (request.method !== "POST") return json({ error: "Используйте POST-запрос." }, 405, cors || {});
+  if (typeof env.COLLECTOR_TOKEN !== "string" || !env.COLLECTOR_TOKEN) {
+    return json({ error: "Сборщик не настроен: отсутствует серверный токен доступа." }, 503, cors || {});
+  }
+  const suppliedToken = request.headers.get("x-clickai-token") || "";
+  if (!constantTimeEqual(suppliedToken, env.COLLECTOR_TOKEN)) {
+    return json({ error: "Доступ к сборщику не разрешён." }, 401, cors || {});
+  }
   if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return json({ error: "Ожидается JSON-запрос." }, 415, cors || {});
   }
