@@ -171,11 +171,13 @@ function parseRobotsRules(text) {
 }
 function robotsAllows(pathname, rules) {
   let best = null;
+  const slash = String.fromCharCode(92);
+  const meta = ".+?^$()|[]{}" + slash;
   for (const rule of rules) {
     const anchored = rule.value.endsWith("$");
     const raw = anchored ? rule.value.slice(0, -1) : rule.value;
     const escaped = raw.split("*").map(part => [...part]
-      .map(char => ".+?^$()|[]{}\\\\ ".includes(char) && char !== " " ? "\\\\" + char : char)
+      .map(char => meta.includes(char) ? slash + char : char)
       .join("")).join(".*");
     const pattern = new RegExp("^" + escaped + (anchored ? "$" : ""));
     if (pattern.test(pathname) && (!best || rule.value.length > best.value.length ||
