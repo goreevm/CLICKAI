@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>КЛИКАЙ AI — локальный тест формы</title>
+<style>
+:root{color-scheme:light;--ink:#202630;--paper:#f3f1eb;--teal:#668c89;--line:#c8cdd0}
+*{box-sizing:border-box}body{margin:0;padding:32px 18px;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:680px;margin:5vh auto;padding:32px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px #20263012}
+h1{font:36px Georgia,serif;margin:8px 0 12px}.eyebrow{color:var(--teal);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.notice{padding:14px 16px;background:#f4eee2;border-left:3px solid #b9a889;font-size:14px;margin:22px 0}
+label{display:block;font-size:13px;margin:17px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #c8cdd0;border-radius:7px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px}.consent input{width:auto;margin-top:5px}
+button{margin-top:20px;padding:13px 22px;border:0;border-radius:30px;background:var(--teal);color:white;font:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#result{min-height:28px;margin-top:16px;font-size:14px;white-space:pre-wrap}
+small{display:block;color:#697478;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">CLICKAI / LOCAL SANDBOX</div>
+<h1>Проверка формы заявки</h1>
+<p>Эта отдельная страница предназначена только для локального тестирования серверного прототипа.</p>
+<div class="notice"><strong>Важно:</strong> вводите только вымышленные тестовые данные. Не указывайте реальные имена, телефоны, e-mail или содержание обращений. Страница не подключена к публичному сайту.</div>
+<form id="lead-form">
+<label for="name">Тестовое имя</label>
+<input id="name" name="name" value="Тестовый пользователь" maxlength="120" required>
+<label for="contact">Тестовый контакт</label>
+<input id="contact" name="contact" type="text" value="test@example.invalid" maxlength="200" required>
+<label for="service">Услуга</label>
+<select id="service" name="service">
+<option>Анализ конкурентов</option>
+<option selected>Анализ рынка</option>
+<option>Анализ продвижения</option>
+<option>Комплексный анализ бизнеса</option>
+<option>Пока не определился(ась)</option>
+</select>
+<label for="message">Описание тестовой задачи</label>
+<textarea id="message" name="message" maxlength="3000">Синтетический тест локальной формы.</textarea>
+<label class="consent"><input id="consent" type="checkbox" required><span>Подтверждаю, что использую только вымышленные данные для технического тестирования. Это не юридическое согласие на обработку персональных данных.</span></label>
+<button id="submit" type="submit">Отправить тестовую заявку</button>
+</form>
+<div id="result" role="status" aria-live="polite"></div>
+<small>Локальный API: http://127.0.0.1:8000. Приём заявок на публичном сайте не включён.</small>
+</main>
+<script>
+const form=document.getElementById('lead-form');
+const button=document.getElementById('submit');
+const result=document.getElementById('result');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!document.getElementById('consent').checked){result.textContent='Отметьте подтверждение тестирования.';return;}
+ button.disabled=true;result.textContent='Отправляем тестовые данные на локальный компьютер…';
+ const payload={
+  name:form.name.value,
+  contact:form.contact.value,
+  service:form.service.value,
+  message:form.message.value,
+  consent:true
+ };
+ try{
+  const response=await fetch('http://127.0.0.1:8000/api/leads',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Ошибка запроса');
+  result.textContent='Тестовая заявка сохранена локально. Номер: '+data.request_id;
+ }catch(error){
+  result.textContent='Не удалось отправить тест: '+error.message+'. Проверьте, запущен ли локальный API.';
+ }finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>
