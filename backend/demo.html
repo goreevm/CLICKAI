@@ -30,11 +30,7 @@ small{display:block;color:#697478;margin-top:18px}
 <input id="contact" name="contact" type="text" value="test@example.invalid" maxlength="200" required>
 <label for="service">Услуга</label>
 <select id="service" name="service">
-<option>Анализ конкурентов</option>
-<option selected>Анализ рынка</option>
-<option>Анализ продвижения</option>
-<option>Комплексный анализ бизнеса</option>
-<option>Пока не определился(ась)</option>
+<option>Анализ конкурентов</option><option selected>Анализ рынка</option><option>Анализ продвижения</option><option>Комплексный анализ бизнеса</option><option>Пока не определился(ась)</option>
 </select>
 <label for="message">Описание тестовой задачи</label>
 <textarea id="message" name="message" maxlength="3000">Синтетический тест локальной формы.</textarea>
@@ -42,7 +38,7 @@ small{display:block;color:#697478;margin-top:18px}
 <button id="submit" type="submit">Отправить тестовую заявку</button>
 </form>
 <div id="result" role="status" aria-live="polite"></div>
-<small>Локальный API: http://127.0.0.1:8000. Приём заявок на публичном сайте не включён.</small>
+<small>Локальный API: этот же компьютер, 127.0.0.1:8000. Публичный сайт не подключён.</small>
 </main>
 <script>
 const form=document.getElementById('lead-form');
@@ -52,23 +48,14 @@ form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(!document.getElementById('consent').checked){result.textContent='Отметьте подтверждение тестирования.';return;}
  button.disabled=true;result.textContent='Отправляем тестовые данные на локальный компьютер…';
- const payload={
-  name:form.name.value,
-  contact:form.contact.value,
-  service:form.service.value,
-  message:form.message.value,
-  consent:true
- };
+ const payload={name:form.elements.name.value,contact:form.elements.contact.value,service:form.elements.service.value,message:form.elements.message.value,consent:true};
  try{
-  const response=await fetch('http://127.0.0.1:8000/api/leads',{
-   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
-  });
+  const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'Ошибка запроса');
   result.textContent='Тестовая заявка сохранена локально. Номер: '+data.request_id;
- }catch(error){
-  result.textContent='Не удалось отправить тест: '+error.message+'. Проверьте, запущен ли локальный API.';
- }finally{button.disabled=false;}
+ }catch(error){result.textContent='Не удалось отправить тест: '+error.message+'. Проверьте, запущен ли локальный API.';}
+ finally{button.disabled=false;}
 });
 </script>
 </body>
