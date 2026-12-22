@@ -174,8 +174,7 @@ function robotsAllows(pathname, rules) {
   for (const rule of rules) {
     const anchored = rule.value.endsWith("$");
     const raw = anchored ? rule.value.slice(0, -1) : rule.value;
-    const escaped = raw.split("*").map(part => part.replace(/[.+?^$()|[\]\\]/g, "\\    const escaped = rule.value.replace(/[.+?^$()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
-    const pattern = new RegExp("^" + escaped.replace(/\$$/, "") + (rule.value.endsWith("$") ? "$" : ""));")).join(".*");
+    const escaped = raw.split("*").map(part => part.replace(/[.+?^$()|[\\]\\\\]/g, "\\$&")).join(".*");
     const pattern = new RegExp("^" + escaped + (anchored ? "$" : ""));
     if (pattern.test(pathname) && (!best || rule.value.length > best.value.length ||
       (rule.value.length === best.value.length && rule.type === "allow"))) best = rule;
@@ -298,16 +297,23 @@ async function collectSite(input, options = {}) {
     }
     try {
       const { response, finalUrl, clearTimeout } = await fetchSameHost(url, originHost, fetchImpl);
+      let parsed;
       try {
-        if (!response.ok) { warnings.push("Страница вернула HTTP " + response.status + ": " + url); continue; }
+        if (!response.ok) {
+          warnings.push("Страница вернула HTTP " + response.status + ": " + url);
+          continue;
+        }
         const contentType = (response.headers.get("content-type") || "").toLowerCase();
         if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) {
-          warnings.push("Пропущен не-HTML ресурс: " + url); continue;
+          warnings.push("Пропущен не-HTML ресурс: " + url);
+          continue;
         }
         const html = await readLimitedText(response, MAX_HTML_CHARS);
-        const parsed = parsePage(html, finalUrl);
-        pages.push({ source_id: "source-" + (pages.length + 1), fetched_at: now(), ...parsed });
-      } finally { clearTimeout(); }
+        parsed = parsePage(html, finalUrl);
+      } finally {
+        clearTimeout();
+      }
+      pages.push({ source_id: "source-" + (pages.length + 1), fetched_at: now(), ...parsed });
       const candidates = rankInternalLinks(parsed.links, originHost, seen);
       for (const candidate of candidates) {
         if (!queue.includes(candidate) && !seen.has(candidate) && queue.length < MAX_PAGES) queue.push(candidate);
@@ -318,10 +324,19 @@ async function collectSite(input, options = {}) {
   }
   if (!pages.length) throw new Error(warnings[0] || "Не удалось получить доступные HTML-страницы сайта.");
   return {
-    status: "collected_with_limitations", input_url: startUrl.href, checked_at: now(),
-    pages_collected: pages.length, page_limit: MAX_PAGES,
-    sources: pages.map(page => ({ id: page.source_id, url: page.url, title: page.title, fetched_at: page.fetched_at })),
-    pages, warnings
+    status: "collected_with_limitations",
+    input_url: startUrl.href,
+    checked_at: now(),
+    pages_collected: pages.length,
+    page_limit: MAX_PAGES,
+    sources: pages.map(page => ({
+      id: page.source_id,
+      url: page.url,
+      title: page.title,
+      fetched_at: page.fetched_at
+    })),
+    pages,
+    warnings
   };
 }
 function corsHeaders(origin, env) {
