@@ -17,6 +17,32 @@ function timeoutSignal(ms = REQUEST_TIMEOUT_MS) {
   const timer = setTimeout(() => controller.abort("timeout"), ms);
   return { signal: controller.signal, clear: () => clearTimeout(timer) };
 }
+async function readLimitedText(response, maxBytes) {
+  const declared = Number(response.headers?.get("content-length") || 0);
+  if (declared > maxBytes) throw new Error("Ответ превышает допустимый размер.");
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let total = 0;
+  let output = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("Ответ превышает допустимый размер.");
+      }
+      output += decoder.decode(value, { stream: true });
+    }
+    output += decoder.decode();
+    return output;
+  } catch (error) {
+    try { await reader.cancel(); } catch { /* Stream is already closed. */ }
+    throw error;
+  }
+}
 function isIpv4Literal(host) {
   return /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host);
 }
@@ -67,18 +93,17 @@ async function assertPublicHost(host, fetchImpl) {
   for (const type of ["A", "AAAA"]) {
     const dnsUrl = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(host) + "&type=" + type;
     const timeout = timeoutSignal(4_000);
-    let response;
     try {
-      response = await fetchImpl(dnsUrl, {
+      const response = await fetchImpl(dnsUrl, {
         headers: { accept: "application/dns-json" }, redirect: "error", signal: timeout.signal
       });
+      if (!response || !response.ok) throw new Error("Не удалось безопасно проверить DNS-адрес сайта.");
+      const payload = JSON.parse(await readLimitedText(response, 64_000));
+      if (payload.Status !== 0 && payload.Status !== 3) throw new Error("DNS-проверка сайта завершилась ошибкой.");
+      for (const answer of payload.Answer || []) {
+        if (answer.type === 1 || answer.type === 28) answers.push(answer.data);
+      }
     } finally { timeout.clear(); }
-    if (!response || !response.ok) throw new Error("Не удалось безопасно проверить DNS-адрес сайта.");
-    const payload = await response.json();
-    if (payload.Status !== 0 && payload.Status !== 3) throw new Error("DNS-проверка сайта завершилась ошибкой.");
-    for (const answer of payload.Answer || []) {
-      if (answer.type === 1 || answer.type === 28) answers.push(answer.data);
-    }
   }
   if (!answers.length) throw new Error("У сайта не найден публичный IP-адрес.");
   for (const address of answers) {
@@ -102,14 +127,18 @@ async function fetchSameHost(inputUrl, originHost, fetchImpl, headers = {}) {
         headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml,text/plain;q=0.8,*/*;q=0.1", ...headers },
         redirect: "manual", signal: timeout.signal
       });
-    } finally { timeout.clear(); }
+    } catch (error) {
+      timeout.clear();
+      throw error;
+    }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
+      timeout.clear();
       const location = response.headers.get("location");
       if (!location || attempt === MAX_REDIRECTS) throw new Error("Слишком много перенаправлений или отсутствует адрес перехода.");
       current = new URL(location, current);
       continue;
     }
-    return { response, finalUrl: current.href };
+    return { response, finalUrl: current.href, clearTimeout: timeout.clear };
   }
   throw new Error("Не удалось получить страницу после перенаправлений.");
 }
@@ -143,8 +172,11 @@ function parseRobotsRules(text) {
 function robotsAllows(pathname, rules) {
   let best = null;
   for (const rule of rules) {
-    const escaped = rule.value.replace(/[.+?^$()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
-    const pattern = new RegExp("^" + escaped.replace(/\$$/, "") + (rule.value.endsWith("$") ? "$" : ""));
+    const anchored = rule.value.endsWith("$");
+    const raw = anchored ? rule.value.slice(0, -1) : rule.value;
+    const escaped = raw.split("*").map(part => part.replace(/[.+?^$()|[\]\\]/g, "\\    const escaped = rule.value.replace(/[.+?^$()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+    const pattern = new RegExp("^" + escaped.replace(/\$$/, "") + (rule.value.endsWith("$") ? "$" : ""));")).join(".*");
+    const pattern = new RegExp("^" + escaped + (anchored ? "$" : ""));
     if (pattern.test(pathname) && (!best || rule.value.length > best.value.length ||
       (rule.value.length === best.value.length && rule.type === "allow"))) best = rule;
   }
@@ -167,7 +199,10 @@ function parsePage(html, pageUrl) {
   let description = "";
   const linkTags = html.match(/<link\b[^>]*>/gi) || [];
   const canonicalTag = linkTags.find(item => attribute(item, "rel").toLowerCase().split(/\s+/).includes("canonical"));
-  const canonical = canonicalTag ? new URL(attribute(canonicalTag, "href"), pageUrl).href : "";
+  let canonical = "";
+  if (canonicalTag) {
+    try { canonical = new URL(attribute(canonicalTag, "href"), pageUrl).href; } catch { /* Invalid canonical is ignored. */ }
+  }
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of metaTags) {
     const key = (attribute(tag, "name") || attribute(tag, "property")).toLowerCase();
@@ -233,13 +268,13 @@ function rankInternalLinks(links, originHost, alreadySeen) {
   return [...scores.entries()].sort((a, b) => b[1] - a[1]).map(entry => entry[0]);
 }
 async function readRobots(origin, fetchImpl) {
-  const { response } = await fetchSameHost(new URL("/robots.txt", origin).href, new URL(origin).hostname, fetchImpl,
+  const { response, clearTimeout } = await fetchSameHost(new URL("/robots.txt", origin).href, new URL(origin).hostname, fetchImpl,
     { accept: "text/plain,*/*;q=0.1" });
-  if (response.status === 404 || response.status === 410) return [];
-  if (!response.ok) throw new Error("Не удалось прочитать robots.txt; сбор остановлен.");
-  const text = await response.text();
-  if (text.length > MAX_ROBOTS_CHARS) throw new Error("Файл robots.txt превышает допустимый размер.");
-  return parseRobotsRules(text);
+  try {
+    if (response.status === 404 || response.status === 410) return [];
+    if (!response.ok) throw new Error("Не удалось прочитать robots.txt; сбор остановлен.");
+    return parseRobotsRules(await readLimitedText(response, MAX_ROBOTS_CHARS));
+  } finally { clearTimeout(); }
 }
 async function collectSite(input, options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
@@ -262,16 +297,17 @@ async function collectSite(input, options = {}) {
       continue;
     }
     try {
-      const { response, finalUrl } = await fetchSameHost(url, originHost, fetchImpl);
-      if (!response.ok) { warnings.push("Страница вернула HTTP " + response.status + ": " + url); continue; }
-      const contentType = (response.headers.get("content-type") || "").toLowerCase();
-      if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) {
-        warnings.push("Пропущен не-HTML ресурс: " + url); continue;
-      }
-      const html = await response.text();
-      if (html.length > MAX_HTML_CHARS) { warnings.push("Страница превышает лимит размера и пропущена: " + url); continue; }
-      const parsed = parsePage(html, finalUrl);
-      pages.push({ source_id: "source-" + (pages.length + 1), fetched_at: now(), ...parsed });
+      const { response, finalUrl, clearTimeout } = await fetchSameHost(url, originHost, fetchImpl);
+      try {
+        if (!response.ok) { warnings.push("Страница вернула HTTP " + response.status + ": " + url); continue; }
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) {
+          warnings.push("Пропущен не-HTML ресурс: " + url); continue;
+        }
+        const html = await readLimitedText(response, MAX_HTML_CHARS);
+        const parsed = parsePage(html, finalUrl);
+        pages.push({ source_id: "source-" + (pages.length + 1), fetched_at: now(), ...parsed });
+      } finally { clearTimeout(); }
       const candidates = rankInternalLinks(parsed.links, originHost, seen);
       for (const candidate of candidates) {
         if (!queue.includes(candidate) && !seen.has(candidate) && queue.length < MAX_PAGES) queue.push(candidate);
@@ -308,7 +344,7 @@ async function handleRequest(request, env = {}) {
   if (declaredLength > MAX_REQUEST_CHARS) return json({ error: "Слишком большой запрос." }, 413, cors || {});
   let bodyText;
   try {
-    bodyText = await request.text();
+    bodyText = await readLimitedText(request, MAX_REQUEST_CHARS);
     if (bodyText.length > MAX_REQUEST_CHARS) return json({ error: "Слишком большой запрос." }, 413, cors || {});
   } catch { return json({ error: "Не удалось прочитать запрос." }, 400, cors || {}); }
   let body;
