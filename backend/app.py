@@ -1,12 +1,12 @@
 """Локальный прототип API КЛИКАЙ AI. Только синтетические данные.
 
 Запуск: python backend/app.py
+Открыть: http://127.0.0.1:8000/demo
 Слушает исключительно 127.0.0.1. Не предназначен для публичного размещения.
 """
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json
-import re
 import sqlite3
 import uuid
 from datetime import datetime, timezone
@@ -53,7 +53,6 @@ def validate_lead(data):
     service = data.get("service")
     message = data.get("message", "")
     consent = data.get("consent")
-
     if not isinstance(name, str) or not name.strip() or len(name.strip()) > 120:
         raise ValueError("Укажите имя (до 120 символов)")
     if not isinstance(contact, str) or not contact.strip() or len(contact.strip()) > 200:
@@ -68,7 +67,7 @@ def validate_lead(data):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ClickAI-LocalPrototype/0.1"
+    server_version = "ClickAI-LocalPrototype/0.2"
 
     def send_json(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -82,13 +81,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             return self.send_json(200, {"ok": True, "mode": "local-prototype"})
+        if self.path == "/demo":
+            body = (ROOT / "demo.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         return self.send_json(404, {"error": "not_found"})
 
     def do_POST(self):
         if self.path != "/api/leads":
             return self.send_json(404, {"error": "not_found"})
-        content_type = self.headers.get("Content-Type", "")
-        if "application/json" not in content_type:
+        if "application/json" not in self.headers.get("Content-Type", ""):
             return self.send_json(415, {"error": "content_type_must_be_json"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -115,11 +122,9 @@ class Handler(BaseHTTPRequestHandler):
                 (lead_id, name, contact, service, message,
                  CONSENT_VERSION, now, now),
             )
-        # Не выводим тело заявки и персональные данные в логи.
         return self.send_json(201, {"ok": True, "request_id": lead_id})
 
     def log_message(self, fmt, *args):
-        # В стандартный лог не записываем URL, заголовки или содержимое запросов.
         print("HTTP request processed")
 
 
@@ -127,5 +132,5 @@ if __name__ == "__main__":
     if HOST != "127.0.0.1":
         raise RuntimeError("Прототип разрешено запускать только на localhost")
     connect_db().close()
-    print(f"КЛИКАЙ AI local API: http://{HOST}:{PORT}")
+    print(f"КЛИКАЙ AI local API: http://{HOST}:{PORT}/demo")
     HTTPServer((HOST, PORT), Handler).serve_forever()
