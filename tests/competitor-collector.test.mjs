@@ -72,7 +72,17 @@ test("HTTP handler validates method, JSON body and CORS origin", async () => {
   }), {});
   assert.equal(invalidOrigin.status, 403);
   const missingUrl = await handleRequest(new Request("https://worker.example/api", {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({})
-  }), {});
+    method: "POST", headers: { "content-type": "application/json", "x-clickai-token": "test-secret" },
+    body: JSON.stringify({})
+  }), { COLLECTOR_TOKEN: "test-secret" });
   assert.equal(missingUrl.status, 400);
+  const unauthorized = await handleRequest(new Request("https://worker.example/api", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: "https://example.org" })
+  }), { COLLECTOR_TOKEN: "test-secret" });
+  assert.equal(unauthorized.status, 401);
+  const missingSecret = await handleRequest(new Request("https://worker.example/api", {
+    method: "POST", headers: { "content-type": "application/json", "x-clickai-token": "test-secret" },
+    body: JSON.stringify({ url: "https://example.org" })
+  }), {});
+  assert.equal(missingSecret.status, 503);
 });
