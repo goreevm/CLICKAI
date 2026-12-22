@@ -155,6 +155,32 @@ body{font-size:17px;line-height:1.7}
 @media(max-width:620px){.about-interactive{min-height:320px}.about-core{width:88px;height:88px;font-size:10px}.about-core b{font-size:22px}.about-node{min-width:0;padding:8px 9px;gap:6px}.about-node span{font-size:10px}.about-node i{font-size:9px}.node-market,.node-clients{left:4%}.node-competitors,.node-promotion{right:4%}.node-market,.node-competitors{top:23%}.node-clients,.node-promotion{bottom:22%}.about-viz-kicker,.about-viz-bottom{left:14px;right:14px;font-size:7px}.about-detail,.about-process{padding:15px}.about-detail strong{font-size:18px}.about-step span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.about-node,.about-step{transition:none}}
 
+
+/* Autonomous animation inside the original two-column About layout */
+.about-interactive{min-height:380px;overflow:hidden}
+.about-interactive .about-node{pointer-events:none;cursor:default}
+.about-interactive .about-node:hover{transform:none}
+.about-interactive .map-links path{fill:none;stroke:rgba(142,179,174,.48);stroke-width:1.35;stroke-dasharray:5 7;animation:mapFlow 8s linear infinite}
+.about-interactive .map-nodes circle{fill:#b9a889;stroke:#f3f1eb;stroke-opacity:.55;stroke-width:1;filter:drop-shadow(0 0 7px rgba(185,168,137,.6));animation:nodeBreathe 3s ease-in-out infinite}
+.about-interactive .map-nodes circle:nth-child(2){animation-delay:.7s}.about-interactive .map-nodes circle:nth-child(3){animation-delay:1.4s}.about-interactive .map-nodes circle:nth-child(4){animation-delay:2.1s}
+.about-interactive .map-pulse{fill:none;stroke:#8eb3ae;stroke-width:1.2;opacity:.65;transform-origin:280px 184px;animation:corePulse 4s ease-out infinite}
+.about-interactive .map-scan{stroke-dasharray:24 635;transform-origin:280px 184px;animation:mapRotate 12s linear infinite}
+.about-interactive .map-data circle{fill:#dce2e0;filter:drop-shadow(0 0 5px #8eb3ae);animation:dataDrift 5s ease-in-out infinite alternate}
+.about-interactive .map-data circle:nth-child(2){animation-delay:1s}.about-interactive .map-data circle:nth-child(3){animation-delay:2s}.about-interactive .map-data circle:nth-child(4){animation-delay:3s}
+.about-interactive .about-core{animation:coreGlow 4s ease-in-out infinite}
+.about-interactive .about-viz-bottom{align-items:center}
+.auto-progress{height:2px;width:86px;background:rgba(220,226,224,.2);overflow:hidden}
+.auto-progress i{display:block;width:25%;height:100%;background:#b9a889;animation:stageProgress 16s linear infinite}
+@keyframes mapFlow{to{stroke-dashoffset:-96}}
+@keyframes nodeBreathe{50%{opacity:.55;filter:drop-shadow(0 0 12px rgba(185,168,137,.9));transform:scale(1.3);transform-origin:center}}
+@keyframes corePulse{0%{transform:scale(.72);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+@keyframes mapRotate{to{transform:rotate(360deg)}}
+@keyframes dataDrift{to{transform:translate(8px,-9px);opacity:.35}}
+@keyframes coreGlow{50%{box-shadow:0 0 0 12px rgba(142,179,174,.09),0 0 48px rgba(102,140,137,.38)}}
+@keyframes stageProgress{0%,24%{width:25%}25%,49%{width:50%}50%,74%{width:75%}75%,100%{width:100%}}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.about-interactive{min-height:350px}}
+@media(max-width:620px){.about-interactive{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.about-interactive *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -194,37 +220,25 @@ body{font-size:17px;line-height:1.7}
 <section class="section report" id="reports"><div class="wrap report-grid"><div><div class="eyebrow" style="color:#8eb3ae">Как выглядит результат</div><h2 class="serif">Прозрачная аналитика<br>в понятных отчётах</h2><p class="intro" style="margin-top:20px">Вы получите не просто таблицы, а чёткие выводы и рекомендации для вашего бизнеса.</p><ul class="points"><li>Сравнение конкурентов</li><li>Анализ рынка и аудитории</li><li>Оценка каналов продвижения</li><li>Практические рекомендации</li></ul><a class="report-link" href="#contact">Запросить демонстрацию отчёта →</a></div>
 <div class="window"><div class="window-top"><strong>КЛИКАЙ AI / ANALYTICS</strong><span>ДЕМО-ОТЧЁТ · 2026</span></div><div class="report-content"><div><h3>Сравнение конкурентов</h3><p>Пример структуры аналитического исследования</p><table class="mini-table"><thead><tr><th>Критерий</th><th>Компания A</th><th>Компания B</th></tr></thead><tbody><tr><td>Позиционирование</td><td>Премиум</td><td>Масс-маркет</td></tr><tr><td>Контент</td><td>Активный</td><td>Умеренный</td></tr><tr><td>Сайт</td><td>Сильный</td><td>Есть пробелы</td></tr><tr><td>УТП</td><td>Выражено</td><td>Неясно</td></tr></tbody></table><div style="height:12px"></div><div style="font-size:9px;color:#6b7578">* Демонстрационные данные, не результаты реального исследования.</div></div><div><div class="metric"><small>Пример показателя</small><strong>+24%</strong><small>потенциал роста охвата</small></div><div class="donut light" style="margin:18px auto"></div><div style="text-align:center;font-size:9px;color:#657174">Структура рынка · пример</div></div></div></div></div></section>
 <section class="section method" id="method"><div class="wrap"><div class="head"><div><div class="eyebrow">Наш подход</div><h2 class="serif">От данных —<br>к решениям</h2></div><p class="intro">Каждое исследование строится вокруг задачи бизнеса. Используем технологии и ИИ, но проверяем данные и выводы экспертно.</p></div><div class="method-grid"><article class="method-item"><div class="number">01</div><h3>Погружаемся в задачу</h3><p>Уточняем цели, контекст и вопросы, на которые бизнесу важно получить ответы.</p></article><article class="method-item"><div class="number">02</div><h3>Собираем и проверяем</h3><p>Изучаем доступные источники, сопоставляем данные и проверяем их качество.</p></article><article class="method-item"><div class="number">03</div><h3>Объясняем главное</h3><p>Формируем выводы, показываем возможности и предлагаем понятные следующие шаги.</p></article></div></div></section>
-<section class="section about" id="about"><div class="wrap about-grid"><div class="about-art about-interactive" aria-label="Интерактивная карта аналитики КЛИКАЙ AI">
+<section class="section about" id="about"><div class="wrap about-grid"><div class="about-art about-interactive" aria-label="Автоматическая визуализация аналитического процесса">
   <div class="about-viz-kicker"><span>CLICKAI / INTELLIGENCE MAP</span><span class="live-dot">● SYSTEM ACTIVE</span></div>
-  <svg class="about-art-visual" viewBox="0 0 560 380" aria-hidden="true">
+  <svg class="about-art-visual auto-map" viewBox="0 0 560 380" role="img" aria-label="Данные объединяются в связи, выводы и возможности роста">
+    <defs><radialGradient id="coreGlow"><stop offset="0" stop-color="#8eb3ae" stop-opacity=".32"/><stop offset="1" stop-color="#8eb3ae" stop-opacity="0"/></radialGradient></defs>
     <path class="gridline" d="M0 76H560 M0 152H560 M0 228H560 M0 304H560 M80 0V380 M160 0V380 M240 0V380 M320 0V380 M400 0V380 M480 0V380"/>
-    <g class="network-lines"><path d="M280 185L110 95 M280 185L450 95 M280 185L110 285 M280 185L450 285"/><path d="M110 95L450 95L450 285L110 285Z"/></g>
-    <circle class="network-ring" cx="280" cy="185" r="112"/><circle class="network-ring ring-two" cx="280" cy="185" r="145"/>
-    <circle class="network-core-glow" cx="280" cy="185" r="58"/>
+    <circle cx="280" cy="184" r="132" fill="none" stroke="#8eb3ae" stroke-opacity=".16" stroke-dasharray="2 9"/>
+    <circle cx="280" cy="184" r="96" fill="none" stroke="#c8cdd0" stroke-opacity=".2"/>
+    <g class="map-links"><path d="M280 184L116 92 M280 184L444 92 M280 184L116 278 M280 184L444 278"/><path d="M116 92L444 92L444 278L116 278Z"/></g>
+    <g class="map-nodes"><circle cx="116" cy="92" r="7"/><circle cx="444" cy="92" r="7"/><circle cx="116" cy="278" r="7"/><circle cx="444" cy="278" r="7"/></g>
+    <circle class="map-pulse" cx="280" cy="184" r="68"/><circle cx="280" cy="184" r="68" fill="url(#coreGlow)"/>
+    <circle class="map-scan" cx="280" cy="184" r="105" fill="none" stroke="#b9a889" stroke-opacity=".7" stroke-width="1"/>
+    <g class="map-data"><circle cx="195" cy="137" r="3"/><circle cx="365" cy="230" r="3"/><circle cx="350" cy="126" r="2.5"/><circle cx="205" cy="245" r="2.5"/></g>
   </svg>
-  <div class="about-core"><span>КЛИКАЙ</span><b>AI</b><small>АНАЛИТИКА</small></div>
-  <button class="about-node node-market" type="button" data-about-node="market" aria-pressed="true"><i>01</i><span>Рынок</span></button>
-  <button class="about-node node-competitors" type="button" data-about-node="competitors" aria-pressed="false"><i>02</i><span>Конкуренты</span></button>
-  <button class="about-node node-clients" type="button" data-about-node="clients" aria-pressed="false"><i>03</i><span>Клиенты</span></button>
-  <button class="about-node node-promotion" type="button" data-about-node="promotion" aria-pressed="false"><i>04</i><span>Продвижение</span></button>
-  <div class="about-viz-bottom"><span>DATA CONNECTIONS</span><span>01 — 04</span></div>
-</div>
-<div class="about-interaction">
-  <div class="about-detail" aria-live="polite">
-    <span class="about-detail-label" id="aboutDetailLabel">НАПРАВЛЕНИЕ 01 / РЫНОК</span>
-    <strong id="aboutDetailTitle">Понимаем среду, в которой работает бизнес</strong>
-    <p id="aboutDetailText">Изучаем спрос, тенденции, сегменты и изменения рынка, чтобы увидеть реальные возможности и ограничения.</p>
-  </div>
-  <div class="about-process">
-    <span class="about-process-caption">КАК МЫ ПРЕВРАЩАЕМ ДАННЫЕ В РЕШЕНИЯ</span>
-    <div class="about-steps" role="group" aria-label="Этапы аналитической работы">
-      <button type="button" class="about-step is-active" data-about-step="0" aria-pressed="true"><i>01</i><span>Данные</span></button>
-      <button type="button" class="about-step" data-about-step="1" aria-pressed="false"><i>02</i><span>Связи</span></button>
-      <button type="button" class="about-step" data-about-step="2" aria-pressed="false"><i>03</i><span>Выводы</span></button>
-      <button type="button" class="about-step" data-about-step="3" aria-pressed="false"><i>04</i><span>Рост</span></button>
-    </div>
-    <p class="about-step-description" id="aboutStepDescription" aria-live="polite">Собираем информацию из открытых и доступных источников, проверяем её качество.</p>
-  </div>
+  <div class="about-core"><span>КЛИКАЙ</span><b>AI</b><small id="aboutAutoStage">СБОР ДАННЫХ</small></div>
+  <div class="about-node node-market"><i>01</i><span>Рынок</span></div>
+  <div class="about-node node-competitors"><i>02</i><span>Конкуренты</span></div>
+  <div class="about-node node-clients"><i>03</i><span>Клиенты</span></div>
+  <div class="about-node node-promotion"><i>04</i><span>Продвижение</span></div>
+  <div class="about-viz-bottom"><span id="aboutAutoCaption">СОБИРАЕМ ИНФОРМАЦИЮ</span><span class="auto-progress"><i></i></span></div>
 </div><div><div class="eyebrow">О КЛИКАЙ AI</div><h2 class="serif">За цифрами —<br>экспертиза</h2><p>КЛИКАЙ AI — аналитическое бюро, которое помогает предпринимателям и руководителям лучше понимать свой бизнес и рынок вокруг него.</p><p>Мы объединяем аналитический подход, современные инструменты и искусственный интеллект. Технологии помогают работать с данными, а экспертная проверка — превращать их в обоснованные выводы.</p><div class="values"><div class="value"><strong>Объективность</strong>Опираемся на данные, а не догадки.</div><div class="value"><strong>Понятность</strong>Объясняем сложное простым языком.</div><div class="value"><strong>Технологичность</strong>Используем ИИ как инструмент.</div><div class="value"><strong>Практичность</strong>Рекомендации для реальных задач.</div></div></div></div></section>
 <section class="cta"><div class="wrap cta-inner"><div><div class="eyebrow" style="color:#8eb3ae">Первый шаг к ясности</div><h2>Пора увидеть<br>больше.</h2><p>Расскажите, что происходит в вашем бизнесе и какие вопросы требуют ответа. Поможем определить подходящий формат анализа.</p></div><a class="btn primary" href="#contact">Обсудить задачу <span>→</span></a></div></section>
 <section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Связаться с нами</div><h2 class="serif">Расскажите<br>о своей задаче</h2><p style="color:#697478;font-size:14px;max-width:350px">Оставьте контакты и коротко опишите, что хотите исследовать. Мы свяжемся с вами и обсудим следующий шаг.</p></div><form class="form" id="leadform"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="contactway">Телефон или e-mail</label><input id="contactway" name="contact" placeholder="Как с вами связаться" required></div><div class="field full"><label for="service">Что вас интересует?</label><select id="service" name="service"><option>Анализ конкурентов</option><option>Анализ рынка</option><option>Анализ продвижения</option><option>Комплексный анализ бизнеса</option><option>Пока не определился(ась)</option></select></div><div class="field full"><label for="message">Кратко о задаче</label><textarea id="message" name="message" placeholder="Что хотите узнать или решить?"></textarea></div><button class="btn primary" type="submit">Отправить заявку <span>→</span></button><div class="form-note">Демонстрационная форма: отправка заявок пока не подключена. Перед запуском подключим защищённый приём заявок и согласие на обработку персональных данных.</div><div class="status" id="formstatus" role="status"></div></form></div></section>
@@ -263,5 +277,13 @@ document.querySelectorAll('[data-about-step]').forEach(button=>button.addEventLi
  document.getElementById('aboutStepDescription').textContent=aboutSteps[index]||aboutSteps[0];
 }));
 
+
+const autoStages=[['СБОР ДАННЫХ','СОБИРАЕМ ИНФОРМАЦИЮ'],['ПОИСК СВЯЗЕЙ','СОПОСТАВЛЯЕМ ФАКТЫ'],['АНАЛИТИЧЕСКИЕ ВЫВОДЫ','ВЫЯВЛЯЕМ ЗАКОНОМЕРНОСТИ'],['ТОЧКИ РОСТА','НАХОДИМ ВОЗМОЖНОСТИ']];
+let autoStageIndex=0;
+const autoStageLabel=document.getElementById('aboutAutoStage');
+const autoCaption=document.getElementById('aboutAutoCaption');
+if(autoStageLabel&&autoCaption&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ setInterval(()=>{autoStageIndex=(autoStageIndex+1)%autoStages.length;autoStageLabel.textContent=autoStages[autoStageIndex][0];autoCaption.textContent=autoStages[autoStageIndex][1];},4000);
+}
 </script>
 </body></html>
