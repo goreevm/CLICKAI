@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Демонстрационный диалоговый модуль КЛИКАЙ AI для сбора информации об одном конкуренте.">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#202630">
 <title>Анализ конкурентов — КЛИКАЙ AI</title>
 <link rel="stylesheet" href="/CLICKAI/assets/css/design-system.css">
 <style>
@@ -101,6 +101,43 @@ h1 em{font-style:normal;color:var(--orange)}
  .wrap{width:100%;padding:0}
  .report{display:block!important;max-width:none;background:#fff;color:#111;padding:0}
  .report-part{border-color:#ccc;break-inside:avoid}
+}
+
+/* Обновлённая фирменная палитра КЛИКАЙ AI */
+:root{
+ --page-bg:#202630;--surface:#29323C;--surface-raised:#35414A;--line:rgba(200,205,208,.24);
+ --text:#F3F1EB;--muted:#C8CDD0;--orange:#668C89;--bubble-bot:#303B43;
+ --bubble-user:#344B4A;--bubble-user-line:#668C89;--notice-bg:#303B43;--notice-text:#DCE2E0;
+ --report-bg:#F3F1EB;--report-text:#202630;
+}
+html[data-theme="light"]{
+ --page-bg:#F3F1EB;--surface:#fff;--surface-raised:#DCE2E0;--line:#C8CDD0;
+ --text:#202630;--muted:#697478;--bubble-bot:#ECEEEA;
+ --bubble-user:#DCE2E0;--bubble-user-line:#668C89;--notice-bg:#DCE2E0;--notice-text:#39464A;
+}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(102,140,137,.12),transparent 34%),var(--page-bg)}
+.brand span,.kicker,.sender,.status{color:#668C89}
+.avatar{background:rgba(102,140,137,.16);color:#668C89}
+.status{border-color:rgba(102,140,137,.5)}
+.progress-line{background:var(--surface-raised)}
+.progress-fill{background:#668C89}
+.user .sender{color:#668C89}
+.quick button:hover{border-color:#668C89}
+.composer textarea:focus{border-color:#668C89;box-shadow:0 0 0 3px rgba(102,140,137,.15)}
+.send,.action-primary,.report-actions .action-primary{background:#668C89;color:#fff}
+.send:hover,.action-primary:hover{filter:brightness(1.08)}
+.note{color:var(--muted)}
+.disclaimer{border-left-color:#668C89}
+.disclaimer strong{color:var(--text)}
+.report h2{color:#202630}
+.report-part h3{color:#668C89}
+.report-part{border-color:#C8CDD0}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 82% 0%,rgba(102,140,137,.10),transparent 34%),var(--page-bg);color:var(--text)}
+html[data-theme="light"] .card,html[data-theme="light"] .shell{background:var(--surface);border-color:var(--line)}
+html[data-theme="light"] .clickai-theme-toggle{border-color:#668C89;color:#202630}
+html[data-theme="dark"] .clickai-theme-toggle{border-color:#668C89;color:#F3F1EB}
+@media print{
+ .report-part h3{color:#668C89!important}
 }
 </style>
 </head>
