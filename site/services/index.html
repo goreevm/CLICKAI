@@ -77,6 +77,52 @@ html[data-theme="light"] .cta { background:#fff; border-color:#e2a27d; }
 html[data-theme="light"] .cta p { color:#625d55; }
 
 </style>  <link rel="stylesheet" href="/CLICKAI/assets/css/design-system.css">
+
+<style id="clickai-catalog-palette">
+:root{
+ --bg:#F3F1EB;--line:#C8CDD0;--text:#202630;--muted:#697478;
+ --orange:#668C89;--clickai-orange:#668C89;--champagne:#B9A889;
+ color-scheme:light;
+}
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#202630;--line:rgba(200,205,208,.22);--text:#F3F1EB;--muted:#C8CDD0;
+}
+body{background:var(--bg)!important;background-image:none!important;color:var(--text)!important}
+.top{border-color:var(--line)!important}
+.brand span,.kicker,.tag,.price{color:#668C89!important}
+.back,.catalog-nav .back{color:#668C89!important}
+.hero:after{border-color:rgba(102,140,137,.22)!important;box-shadow:0 0 90px rgba(102,140,137,.08)!important}
+.lead,.intro,.back{color:var(--muted)!important}
+.note{background:#DCE2E0!important;border-left-color:#668C89!important;color:#39464A!important}
+.section{border-color:var(--line)!important}
+.card{background:linear-gradient(145deg,#fff,#F3F1EB)!important;border-color:#C8CDD0!important;color:#202630!important}
+.card p,.card ul,.result{color:#596568!important}
+.card.featured{border-color:#668C89!important;box-shadow:inset 0 3px 0 #668C89!important}
+.card.featured:before{color:#668C89!important}
+.result{border-color:#DCE2E0!important}
+.service{background:#E8EAE5!important;border-color:#C8CDD0!important}
+.service p,.how p{color:#697478!important}
+.how article{border-color:#668C89!important}
+.how b{color:#668C89!important}
+.cta{background:#202630!important;border-color:#668C89!important;color:#F3F1EB!important}
+.cta p{color:#C8CDD0!important}
+.button{background:#668C89!important;color:#fff!important;box-shadow:none!important}
+.button:hover{filter:brightness(1.08)}
+footer{border-color:var(--line)!important;color:#697478!important}
+.site-footer-nav a{color:#668C89!important}
+.clickai-theme-toggle{border-color:#668C89!important;color:var(--text)!important;background:transparent!important}
+html[data-theme="dark"] body{background:#202630!important;color:#F3F1EB!important}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .intro,html[data-theme="dark"] .back{color:#C8CDD0!important}
+html[data-theme="dark"] .note{background:#303B43!important;color:#DCE2E0!important}
+html[data-theme="dark"] .card{background:linear-gradient(145deg,#303B43,#27313A)!important;border-color:#59666D!important;color:#F3F1EB!important}
+html[data-theme="dark"] .card p,html[data-theme="dark"] .card ul,html[data-theme="dark"] .result{color:#DCE2E0!important}
+html[data-theme="dark"] .result{border-color:rgba(200,205,208,.22)!important}
+html[data-theme="dark"] .service{background:#303B43!important;border-color:#59666D!important}
+html[data-theme="dark"] .service p,html[data-theme="dark"] .how p{color:#C8CDD0!important}
+html[data-theme="dark"] footer{color:#C8CDD0!important}
+@media(max-width:760px){.catalog-nav{gap:8px}.catalog-nav .back{font-size:10px}}
+</style>
 </head><body>
 <header class="wrap top"><a class="brand" href="/CLICKAI/">КЛИКАЙ <span>AI</span></a><nav class="catalog-nav" aria-label="Навигация каталога"><a href="/CLICKAI/">Главная</a><a href="#packages">Пакеты</a><a href="#services">Отдельные услуги</a><a href="#order">Как заказать</a><a class="back" href="/CLICKAI/analysis/competitors/">Демо анализа ↗</a></nav></header>
 <main class="wrap">
