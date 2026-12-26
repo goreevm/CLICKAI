@@ -260,7 +260,7 @@ body{font-size:17px;line-height:1.7}
   <div class="about-viz-bottom"><span id="aboutAutoCaption">СОБИРАЕМ ИНФОРМАЦИЮ</span><span class="auto-progress"><i></i></span></div>
 </div><div><div class="eyebrow">О КЛИКАЙ AI</div><h2 class="serif">За цифрами —<br>экспертиза</h2><p>КЛИКАЙ AI — аналитическое бюро, которое помогает предпринимателям и руководителям лучше понимать свой бизнес и рынок вокруг него.</p><p>Мы объединяем аналитический подход, современные инструменты и искусственный интеллект. Технологии помогают работать с данными, а экспертная проверка — превращать их в обоснованные выводы.</p><div class="values"><div class="value"><strong>Объективность</strong>Опираемся на данные, а не догадки.</div><div class="value"><strong>Понятность</strong>Объясняем сложное простым языком.</div><div class="value"><strong>Технологичность</strong>Используем ИИ как инструмент.</div><div class="value"><strong>Практичность</strong>Рекомендации для реальных задач.</div></div></div></div></section>
 <section class="cta"><div class="wrap cta-inner"><div><div class="eyebrow" style="color:#8eb3ae">Первый шаг к ясности</div><h2>Пора увидеть<br>больше.</h2><p>Расскажите, что происходит в вашем бизнесе и какие вопросы требуют ответа. Поможем определить подходящий формат анализа.</p></div><a class="btn primary" href="#contact">Обсудить задачу <span>→</span></a></div></section>
-<section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Связаться с нами</div><h2 class="serif">Расскажите<br>о своей задаче</h2><p style="color:#697478;font-size:14px;max-width:350px">Оставьте контакты и коротко опишите, что хотите исследовать. Мы свяжемся с вами и обсудим следующий шаг.</p></div><form class="form" id="leadform"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="contactway">Телефон или e-mail</label><input id="contactway" name="contact" placeholder="Как с вами связаться" required></div><div class="field full"><label for="service">Что вас интересует?</label><select id="service" name="service"><option>Анализ конкурентов</option><option>Анализ рынка</option><option>Анализ продвижения</option><option>Комплексный анализ бизнеса</option><option>Пока не определился(ась)</option></select></div><div class="field full"><label for="message">Кратко о задаче</label><textarea id="message" name="message" placeholder="Что хотите узнать или решить?"></textarea></div><button class="btn primary" type="submit">Отправить заявку <span>→</span></button><div class="form-note">Демонстрационная форма: отправка заявок пока не подключена. Перед запуском подключим защищённый приём заявок и согласие на обработку персональных данных.</div><div class="status" id="formstatus" role="status"></div></form></div></section>
+<section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Связаться с нами</div><h2 class="serif">Расскажите<br>о своей задаче</h2><p style="color:#697478;font-size:14px;max-width:350px">Оставьте контакты и коротко опишите, что хотите исследовать. Мы свяжемся с вами и обсудим следующий шаг.</p></div><form class="form" id="leadform" action="https://formspree.io/f/mkjbkvoz" method="POST"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="contactway">Телефон или e-mail</label><input id="contactway" name="contact" placeholder="Как с вами связаться" required></div><div class="field full"><label for="service">Что вас интересует?</label><select id="service" name="service"><option>Анализ конкурентов</option><option>Анализ рынка</option><option>Анализ продвижения</option><option>Комплексный анализ бизнеса</option><option>Пока не определился(ась)</option></select></div><div class="field full"><label for="message">Кратко о задаче</label><textarea id="message" name="message" placeholder="Что хотите узнать или решить?"></textarea></div><button class="btn primary" type="submit">Отправить заявку <span>→</span></button><input type="hidden" name="_subject" value="Новая заявка с сайта КЛИКАЙ AI"><div class="form-note">Форма подключена в тестовом режиме через Formspree. Пока не отправляйте реальные персональные данные клиентов: перед полноценным запуском нужно завершить настройку документов и проверить условия обработки данных.</div><div class="status" id="formstatus" role="status"></div></form></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#home"><img class="brand-mark" src="assets/clickai-emblem.webp" alt="" aria-hidden="true"><span class="brand-name">КЛИКАЙ <span>AI</span><small>АНАЛИТИЧЕСКОЕ БЮРО</small></span></a><div class="slogan">Больше понимания. Больше возможностей.</div></div><div class="footer-line"></div><div class="footer-bottom"><span>© 2026 КЛИКАЙ AI</span><span>АНАЛИЗ · СТРАТЕГИЯ · РОСТ</span><a href="#home">Наверх ↑</a></div></div></footer>
 <script>
@@ -269,7 +269,31 @@ menu.addEventListener('click',()=>{const open=links.classList.toggle('open');men
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.querySelectorAll('.service-toggle').forEach(button=>button.addEventListener('click',()=>{const panel=document.getElementById(button.getAttribute('aria-controls'));const willOpen=button.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.service-toggle').forEach(other=>{other.setAttribute('aria-expanded','false');document.getElementById(other.getAttribute('aria-controls')).classList.remove('open');});if(willOpen){button.setAttribute('aria-expanded','true');panel.classList.add('open');}}));
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{document.getElementById('service').value=link.dataset.service==='Анализ бизнеса'?'Комплексный анализ бизнеса':link.dataset.service;}));
-document.getElementById('leadform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formstatus').textContent='Спасибо! Форма пока демонстрационная: приём заявок ещё не подключён.';});
+const leadForm=document.getElementById('leadform');
+leadForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('formstatus');
+ const submitButton=leadForm.querySelector('button[type="submit"]');
+ const originalButtonText=submitButton.innerHTML;
+ submitButton.disabled=true;
+ submitButton.textContent='Отправляем…';
+ status.textContent='';
+ try{
+  const response=await fetch(leadForm.action,{method:'POST',body:new FormData(leadForm),headers:{'Accept':'application/json'}});
+  if(response.ok){
+   status.textContent='Заявка отправлена. Спасибо! Мы получили ваше сообщение.';
+   leadForm.reset();
+  }else{
+   const result=await response.json().catch(()=>({}));
+   status.textContent=result.errors?.map(error=>error.message).join(' ')||'Не удалось отправить заявку. Попробуйте ещё раз чуть позже.';
+  }
+ }catch(error){
+  status.textContent='Не удалось связаться с сервисом отправки. Проверьте подключение к интернету и попробуйте ещё раз.';
+ }finally{
+  submitButton.disabled=false;
+  submitButton.innerHTML=originalButtonText;
+ }
+});
 
 const aboutNodeContent={
  market:{label:'НАПРАВЛЕНИЕ 01 / РЫНОК',title:'Понимаем среду, в которой работает бизнес',text:'Изучаем спрос, тенденции, сегменты и изменения рынка, чтобы увидеть реальные возможности и ограничения.'},
